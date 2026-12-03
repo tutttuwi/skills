@@ -1,0 +1,162 @@
+category: data-visualization
+rules:
+  - id: DAT-01
+    title: 読者の比較に合ったグラフを選ぶ
+    principle: 何を読み取るかでデータの表し方を決める
+    rule: 大小は棒、連続的な変化は折れ線、二変量の関係は散布図、分布はヒストグラムなどを候補にする。正確な値を引くことが目的なら表を使う。
+    rationale: 順位、変化、分布、値の参照では、読み取りやすい位置、長さ、並び方が異なる。
+    when: グラフや表の形式を選ぶとき。
+    targets: [chart, slide, dashboard, document, web, app]
+    exceptions: 一つのグラフで問いが混在する場合は、問いごとの小図や、グラフと表を併用してよい。
+    severity: recommended
+    good: 支店間の配送件数は棒グラフ、配送日数の分布はヒストグラム、支店別の確定値は表で示す。
+    bad: 支店を任意の順で折れ線につなぎ、支店間に連続的な変化があるように見せる。
+    fix: 読者に答えてほしい問いを書き、グラフで使う位置や長さがその問いに対応する形式を選ぶ。
+    verify:
+      method: hybrid
+      check: 読者の問いとデータの型を照合し、グラフや表から答えを読み取れるか確認する。
+    sources: [i-digital-guide-charts, i-ons-choosing, i-tsutawaru-charts, i-data-to-viz-decision]
+  - id: DAT-02
+    title: 数量比較の棒は共通のゼロから伸ばす
+    principle: 棒の長さを数値の大きさに比例させる
+    rule: 値の大きさを棒の長さで比較する場合は、同じ線形尺度とゼロ基準で全ての棒を描く。負の値はゼロから反対方向に伸ばす。
+    rationale: 基準がゼロからずれると、読者が見る棒の長さの比が実際の数量の比と異なる。
+    when: 棒の全長で数量や差分を比較するとき。
+    targets: [chart, slide, dashboard, document, web, app]
+    exceptions: 区間棒やウォーターフォールは、端点や差分を明記したうえで、範囲や増減を表す形式として扱う。
+    severity: mandatory
+    good: 92件と100件を同じゼロから同じ尺度で描き、差が8件であることも示す。
+    bad: 92件と100件の棒を90件から伸ばして、長さを2対10に見せる。
+    fix: 棒の基準をゼロに戻す。微差が主題なら、共通軸のドットプロットや差の数値を用いる。
+    verify:
+      method: hybrid
+      check: 値軸の範囲と各棒の基準値を確認し、負値が反対側に伸びることと、表示された棒の長さの比を確かめる。
+    sources: [i-swd-zero, i-digital-guide-charts, i-data-to-viz-axis]
+  - id: DAT-03
+    title: 同じ値を比べるグラフでは尺度をそろえる
+    principle: 距離や傾きの比べ方に合う尺度を使う
+    rule: 同じ指標の比較パネルで、単位、表示範囲、目盛り、時間幅をそろえる。折れ線や散布図で狭い範囲を使う場合や、倍率を比べるために対数目盛りを使う場合は尺度を明記し、比較用の図にそろえて適用する。
+    rationale: パネルごとに尺度が変わると、同じ距離や傾きが別の差を表す。読者が差や推移を見比べるには共通の基準が要る。
+    when: 同じ指標を並べるとき、折れ線や散布図のゼロを含まない範囲を選ぶとき。
+    targets: [chart, slide, dashboard, document, web, app]
+    exceptions: 規模の比較をせず各系列固有の変化を読む図では、個別尺度であることを明記してよい。変化率を比較するなら基準時点をそろえた指数も使える。
+    severity: recommended
+    good: 各工場の湿度を比較する折れ線すべてに40〜60%の範囲を使い、両端と目盛りを表示する。
+    bad: 一方は0〜100%、他方は40〜45%の軸を使い、線の傾きだけで変動幅を比較する。
+    fix: 比較に使う軸をそろえる。狭い範囲が必要なら範囲を表示し、必要に応じて参照線や実値を添える。
+    verify:
+      method: hybrid
+      check: 同じ目盛りの区間がパネル間で同じ距離になるか照合し、切り詰めや対数目盛りが図中で判別できるか確認する。
+    sources: [i-swd-line, i-ons-axes, i-ons-panels, i-eu-log-axis]
+  - id: DAT-04
+    title: 系列名をデータの近くで読めるようにする
+    principle: 系列と名前を対応付ける手間を減らす
+    rule: 重なりを避けられる場合は線や点のそばに系列名を書く。凡例を使う場合はグラフの近くに置き、表示順や線種と対応させる。
+    rationale: 視線を遠くの凡例に往復させる回数が減り、データの比較に集中できる。
+    when: 複数の系列を同時に表示するとき。
+    targets: [chart, slide, dashboard, document, web, app]
+    exceptions: ラベルを直接置くとデータと重なる場合は、近接した凡例やパネル見出しを利用する。
+    severity: recommended
+    good: 二本の線の末尾に「通常便」「速達便」を配置し、片方を破線にする。
+    bad: 色の近い六本の線と、ページの端にある別順序の凡例で系列を対応させる。
+    fix: 直接ラベルを置ける余白を確保し、難しい場合は凡例とグラフの距離を縮め、系列に判別可能な線種や記号を加える。
+    verify:
+      method: visual
+      check: 任意の系列を選び、グレースケール表示でも対応する名前を一意に選べるか確認する。
+    sources: [i-swd-checklist, i-digital-guide-charts]
+  - id: DAT-05
+    title: 読み取りの目的で並び順を決める
+    principle: 読者が探す並びと比較する並びを選び分ける
+    rule: 順位を読むなら値順に、時間や段階の順序を読むならその順を保つ。複数の図を往復する場合はカテゴリ順を共通にする。
+    rationale: 並び順に意味があると、対象を探したり別の図と比較したりする負担が減る。
+    when: カテゴリのある図表や比較用のグラフを作るとき。
+    targets: [chart, slide, dashboard, document, web, app]
+    exceptions: 名称で特定の項目を探す一覧は、五十音順など検索しやすい並びにできる。
+    severity: recommended
+    good: 受付件数の多い拠点を見せる図は件数順にし、同じ拠点の応答時間の図でもその順を保つ。
+    bad: 同じ比較をする二つの図の拠点順が、入力データの到着順によって変わる。
+    fix: 順位、時間、照合、検索のうち優先する目的を決め、グラフの並べ替えを設定する。
+    verify:
+      method: hybrid
+      check: 軸ラベルを順に読み、期待するソートと図をまたぐカテゴリ対応を確かめる。
+    sources: [i-data-to-viz-order, i-swd-checklist, i-digital-guide-charts]
+  - id: DAT-06
+    title: 積み上げで比較する対象を確認する
+    principle: 比べたい項目に共通の基準を与える
+    rule: 積み上げは合計や全体に占める内訳を読む場合に使う。各内訳の大小を群間で比べる場合は、集合棒や同じ軸範囲の小図に分ける。
+    rationale: 積み上げの中段では、下にある項目の長さによって開始点が変わり、内訳の長さを比べにくい。
+    when: 地域別・期間別に複数の内訳を扱うとき。
+    targets: [chart, slide, dashboard, document, web, app]
+    exceptions: 比べる内訳が一つなら、全ての積み上げでその内訳を共通の基準に接する位置に置いてよい。
+    severity: recommended
+    good: 拠点ごとの問い合わせ総数と内訳は積み上げで示し、返品件数の差は返品だけを並べた棒で示す。
+    bad: 色分けされた積み上げ棒の三段目だけで、拠点間の返品件数の小さな差を判断させる。
+    fix: 比べたい系列を共通軸上に並べ、合計も必要なら合計値を別の図やラベルで示す。
+    verify:
+      method: hybrid
+      check: 読者が比較する区間の始点がそろうかを確認し、構成比では分母が同じ定義で合計が丸め誤差を除いて100%になるか照合する。
+    sources: [i-data-to-viz-stacking, i-ons-choosing, i-catalogue-stacked-bar]
+  - id: DAT-07
+    title: 読み取ってほしい差に根拠のある注記を付ける
+    principle: 重要な点に読者がたどり着けるようにする
+    rule: 説明する図では要点に関係する系列や点を強調し、比較基準や出来事が理解に必要なら該当箇所の近くに短く注記する。
+    rationale: 注目する箇所とその背景を同じ視野で読めると、読者は図から根拠を確認できる。
+    when: 比較結果、変化点、目標の達成状況などを報告するとき。
+    targets: [chart, slide, dashboard, document, web]
+    exceptions: 探索用の図では特定の結論を強調せず、選択中の項目や参照基準を示すだけでもよい。
+    severity: recommended
+    good: 出荷手続きの更新日に縦線を引き、その後の平均処理時間を明記する。
+    bad: 全ての点に赤い吹き出しを付け、どの変化が主題か読み取れない。
+    fix: 読者に伝える一つの読み取りを起点に考え、関係する点と比較の基準に絞って注記を置く。
+    verify:
+      method: hybrid
+      check: 注記が指す点や期間を原データと照合し、注記の内容を図から説明できるか確認する。
+    sources: [i-swd-checklist, i-swd-line, i-ons-line]
+  - id: DAT-08
+    title: 数値の対象・単位・期間・出典をたどれるようにする
+    principle: 数字が何を表すかを図から再確認できるようにする
+    rule: 指標の対象、単位、集計期間や基準時点を示し、出典と必要な定義へ到達できるようにする。比率では分母を示し、表示中の条件で結果が変わる場合は集計範囲も見せる。
+    rationale: 数値が同じでも、件数、累計、比率、対象期間の違いで評価が変わる。
+    when: 実データを共有したり、数値を根拠に意思決定を支えたりするとき。
+    targets: [chart, slide, dashboard, document, web, app]
+    exceptions: 単位や期間がタイトルで明確な場合は、軸に同じ情報を重ねなくてよい。詳細定義は図の近くから参照できればよい。
+    severity: mandatory
+    good: 「初回配送完了率（2026年4月、国内配送）」と示し、完了件数の分母、集計日、出典を注記から参照できる。
+    bad: 「完了率 72」とだけ表示し、期間、単位、対象の範囲が分からない。
+    fix: データ定義と集計条件を確認し、頻繁に必要な情報は図の近くに、詳しい出典は参照先に置く。
+    verify:
+      method: hybrid
+      check: 図から指標の対象、単位、期間、出典と比率の分母をたどり、表示値を元データまたは定義に照合する。
+    sources: [i-digital-guide-charts, i-nagoya-prepare]
+  - id: DAT-09
+    title: 欠測・推定・実測を区別する
+    principle: 観測した範囲と推定した範囲の境界を示す
+    rule: 定期計測の欠測箇所は空白や記号で表し、欠測をゼロ件として扱わない。推定や予測を示す場合は、実測と異なる線種や領域にし、推定の開始位置と意味を示す。
+    rationale: 欠測を埋めた線や実測と同色の予測は、観測が続いているように見える。
+    when: 欠測、補間、予測、未確定期間を含む時系列を可視化するとき。
+    targets: [chart, slide, dashboard, document, web, app]
+    exceptions: 補間が業務上必要な場合は、補間と明記し、補間した区間を実測値から視覚的に区別して表示する。
+    severity: mandatory
+    good: 3月の未集計は線を途切れさせ、6月以降の予測は破線で「予測」と記す。
+    bad: 未入力の月を0に置き換え、確定実績と予測を同じ実線で結ぶ。
+    fix: 元データで実測・欠測・推定の状態を確認して分け、表示と認識できるラベルをそれぞれ設定する。
+    verify:
+      method: hybrid
+      check: 欠測がある期間と予測開始日を元データに照合し、画面から実測と推定を見分けられるか確認する。
+    sources: [i-ons-line, i-swd-line]
+  - id: DAT-10
+    title: 判断を変える不確かさを示す
+    principle: 推定値の精度を読み取りに含める
+    rule: 推定の不確かさを無視すると順位や差の解釈が変わる場合は、値に区間を添え、何の区間かを説明する。
+    rationale: 点や棒だけを見ると、推定誤差を含む小さな差も確定した差のように見える。
+    when: 標本からの推定値や予測値を比較するとき。
+    targets: [chart, slide, dashboard, document, web]
+    exceptions: 不確かさが主要な判断を変えない場合は、注記や参照表で示してよい。
+    severity: recommended
+    good: 地区ごとの推定利用率に95%信頼区間を示し、僅差の順位は解釈に注意を要することを添える。
+    bad: 丸めると同じ値になる二つの推定値を、大きい順に並べて明確な差があると書く。
+    fix: 使用した推定方法を確認し、区間を添えた点や帯に置き換えて、本文の断定が妥当か見直す。
+    verify:
+      method: hybrid
+      check: 区間の上下限と定義を分析結果に照合し、読者に示す結論が得られた精度の範囲に収まるか確かめる。
+    sources: [i-ons-uncertainty]

@@ -1,0 +1,114 @@
+category: information
+rules:
+  - id: INF-01
+    title: 読者が答えを得たい問いを決める
+    principle: 読者の判断に必要な情報から設計する
+    rule: 着手時に想定読者・利用場面・読後にできるようにしたい判断や行動を書き、そのために答える問いを定める。
+    rationale: 読者の前提知識や使う場面が違うと、同じ題材でも必要な説明や指標が変わる。
+    when: 資料の企画時や、画面に載せる情報を選ぶとき。
+    targets: [slide, web, app, dashboard, document]
+    exceptions: 探索用の画面では、想定する代表的な探索課題を複数定めてよい。
+    severity: recommended
+    good: 当番担当者が朝の確認で遅延案件を見つけ、引き継ぎ先を判断できる。
+    bad: 案件データをできるだけたくさん掲載する。
+    fix: 読者、必要な判断、判断材料を一行ずつ書き、対応する項目を選び直す。
+    verify:
+      method: hybrid
+      check: 想定読者と問いを記録し、試作を見た読者が必要な答えを見つけられるか確かめる。
+    sources: [i-nagoya-prepare, i-digital-guide-requirements]
+  - id: INF-02
+    title: 説明スライドの主張を一つに絞る
+    principle: 一枚の説明を一つの読み取りに結びつける
+    rule: 説明スライドごとに持ち帰ってほしいことを一文にし、本文の各要素をその主張の根拠や具体例にする。
+    rationale: 独立した主張を同時に出すと、限られた発表時間でどの根拠を見ればよいか判断しにくい。
+    when: 口頭発表や、順に読ませる説明資料の各論を組み立てるとき。
+    targets: [slide]
+    exceptions: 目次、全体要約、比較一覧は、一覧性を優先して複数の項目をまとめてよい。
+    severity: recommended
+    good: 「確認工程の変更で出荷が一日早まった」を見出しにし、工程別の日数を示す。
+    bad: 一枚の中で出荷日の短縮、採用計画、拠点移転を同じ重みで説明する。
+    fix: 主張ごとにスライドを分け、根拠と結論が同じスライドにあることを確かめる。
+    verify:
+      method: hybrid
+      check: 各説明スライドの主張を一文で要約し、本文の要素がその文とどう関係するか確認する。
+    sources: [i-powerpoint-structure, i-nagoya-prepare]
+  - id: INF-03
+    title: 見出しで何が分かるか伝える
+    principle: 見出しで読者を目的の情報に案内する
+    rule: 説明する見出しには対象と要点を、検索や移動に使う見出しには内容を識別できる短い名前を入れる。
+    rationale: 見出しだけで内容を予測できれば、必要な箇所を選んで読める。
+    when: ページ、画面、スライド、節の見出しを付けるとき。
+    targets: [slide, web, app, dashboard, document]
+    exceptions: よく知られた定型の名称が入口として機能する場合は、その名称を維持する。
+    severity: recommended
+    good: 報告資料では「平日夕方に再配達が集中」、探索画面では「時間帯別の再配達率」と見出しを付ける。
+    bad: 「結果」「詳細」「その他」の見出しが続き、中身を開くまで区別できない。
+    fix: 見出しだけを並べ、節を区別する対象、期間、要点のうち必要なものを補う。
+    verify:
+      method: hybrid
+      check: 見出しだけを読んで探している情報の場所を指せるか、見出しの要点と本文が一致するか確認する。
+    sources: [i-powerpoint-structure, i-nagoya-design, i-digital-guide-charts]
+  - id: INF-04
+    title: 前提を使う順に並べる
+    principle: 読者が次の説明を理解できる順序にする
+    rule: 読者が必要になる箇所までに用語、条件、判断基準を示し、主張と根拠を本文中でたどれるようにする。
+    rationale: 必要な定義や判断基準を先に読めると、戻って読み直す手間が減る。
+    when: 前提知識が異なる読者に報告、提案、手順を説明するとき。
+    targets: [slide, web, app, dashboard, document]
+    exceptions: 緊急の案内や意思決定資料では、冒頭の要約で結論や行動を先に示し、直後に条件や根拠へ案内してよい。
+    severity: recommended
+    good: 「再配達」を定義してから率を比較し、対象日の一覧は該当する節から参照できる。
+    bad: 本文で「対象外を除く」と繰り返し、対象外の条件を最終ページの注記にだけ載せる。
+    fix: 理解に必要な前提を初出の近くに移し、詳しい説明への参照を付ける。
+    verify:
+      method: hybrid
+      check: 初見の読者のつもりで順に読み、必要な用語が初出までに説明され、主張の根拠をたどれるか確認する。
+    sources: [i-nagoya-prepare, i-nagoya-design]
+  - id: INF-05
+    title: 本筋と参照用の詳細を分ける
+    principle: 必要な詳細へいつでも移れるようにする
+    rule: 主要な読み取りに必要な情報を本文に置き、明細や計算手順は付録、展開欄、詳細画面などから参照できるようにする。
+    rationale: 読者は本筋を追いながら、必要になった時に詳細を確かめられる。
+    when: 読者によって必要な粒度が異なるときや、登壇用資料と配布用資料を兼ねるとき。
+    targets: [slide, web, app, dashboard, document]
+    exceptions: 安全上の条件や判断に直接影響する定義、申し込みの必須条件は本文に残す。
+    severity: recommended
+    good: 主要画面に障害件数と傾向を載せ、件数から個別の記録へ移れるようにする。
+    bad: 概況を確かめたい読者が数百件の一覧を最初から追う構成にする。
+    fix: 読者の主要な問いに答える内容を先に置き、根拠となる明細への入口を付ける。
+    verify:
+      method: hybrid
+      check: 詳細を閉じたまま主な問いに答えられ、必要な明細や定義までたどれることを確かめる。
+    sources: [i-nagoya-prepare, i-digital-guide-requirements]
+  - id: INF-06
+    title: 比較の観点と条件をそろえる
+    principle: 同じ問いに対する答えを同じ構造で示す
+    rule: 選択肢ごとに共通の比較項目を使い、期間、対象範囲、集計の違いが判断に影響する場合は近くに明記する。
+    rationale: 項目や条件がずれると、読者は違いが対象の差によるものか編集方法によるものか判断できない。
+    when: 候補、部門、変更前後などを比較して選択や評価を求めるとき。
+    targets: [slide, web, app, dashboard, document]
+    exceptions: 選択肢固有の重要事項は、共通項目の後に補記してよい。
+    severity: recommended
+    good: 各配送案を同一の荷物条件で比較し、費用、日数、追跡の有無を同じ順で記す。
+    bad: 案Aは月額、案Bは年額だけを掲げ、作業時間は案Aだけを記す。
+    fix: 比較項目の一覧を先に作り、条件をそろえて埋める。同条件にできない箇所には理由を添える。
+    verify:
+      method: hybrid
+      check: 各選択肢に同じ観点があるかを照合し、条件の違いを見落とさず説明できるか確かめる。
+    sources: [i-powerpoint-comparison, i-digital-guide-charts]
+  - id: INF-07
+    title: 判断や次の行動を明記する
+    principle: 読後に何を決めるか分かる状態にする
+    rule: 判断や対応を求める資料では、決めてほしいことや次にしてほしいことを本文に書き、必要に応じて担当・期限・判断条件を添える。
+    rationale: 読者によって結論の解釈が異なると、同じ説明を受けても対応がそろわない。
+    when: 承認、対応、選択などを求める報告や案内を作るとき。
+    targets: [slide, web, app, dashboard, document]
+    exceptions: 概況を知らせる資料や中立な探索画面は、特定の対応を指定する必要がない。
+    severity: recommended
+    good: 管理者は金曜までに、既存契約の範囲内で試行を始めるかを判断する。
+    bad: 分析結果を示した直後に「以上」で終了し、会議で何を決めるか示さない。
+    fix: 読者が取る行動を動詞で書き、対応の対象や条件が曖昧なら添える。
+    verify:
+      method: hybrid
+      check: 対象読者が、次にすることと判断に必要な根拠を資料から指せるか確かめる。
+    sources: [i-digital-guide-requirements, i-swd-checklist]

@@ -1,0 +1,8 @@
+presentation:
+  purpose: internal-review
+  audience: 窓口運営会議で導入可否を決める責任者
+  objective: 来所予約フォームを3窓口目に試験導入するか判断する
+  preset: flexible
+  theme: paper-ink
+  language: ja
+  aspect_ratio: "16:9"

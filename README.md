@@ -64,7 +64,11 @@ npm run link -- all                # 全 target
 
 - [get-know](./skills/productivity/get-know/SKILL.md): 貯めたナレッジを検索し、前にも同じ話があったかをすぐ答える
 - [setup-know](./skills/productivity/setup-know/SKILL.md): ナレッジ系スキルの共通基盤 (保存先の設定、PR/MR での公開)
+- [design-fundamentals](./skills/productivity/design-fundamentals/SKILL.md): 媒体・読み手に応じて原則と出典を選び、デザイン判断に使う
+- [design-review](./skills/productivity/design-review/SKILL.md): レンダリングと測定をもとに、指摘と改善案をまとめ、依頼された修正を再検証する
 - [marp-slides](./skills/productivity/marp-slides/SKILL.md): 資料の目的・テーマ・レイアウトを組み合わせ、Marp スライドを作成・検証する
+
+デザインのルールは [カテゴリ別索引](./skills/productivity/design-fundamentals/references/index.md)、比較と検証は [デザインスキルの検証記録](./tests/design-skills/RESULTS.md) を参照。
 
 ## スクリプト
 

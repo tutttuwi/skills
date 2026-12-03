@@ -26,3 +26,6 @@ jobs:
 
       - name: Check frontmatter
         run: npm run check-frontmatter
+
+      - name: Check design rule references
+        run: node tests/design-skills/check.mjs

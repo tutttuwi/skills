@@ -11,4 +11,6 @@
 
 - [get-know](./get-know/SKILL.md): 貯めたナレッジを検索し、前にも同じ話があったかをすぐ答える。
 - [setup-know](./setup-know/SKILL.md): ナレッジ系スキルの共通基盤。保存先を聞いて設定ファイルに登録し、リポジトリへの変更を PR/MR で公開する。
+- [design-fundamentals](./design-fundamentals/SKILL.md): 媒体と読み手に合うデザイン原則を選び、根拠を持って設計する。
+- [design-review](./design-review/SKILL.md): 既存の成果物を測定・目視し、具体的な改善案や修正結果を返す。
 - [marp-slides](./marp-slides/SKILL.md): 資料の目的・テーマ・レイアウトを組み合わせ、Marp スライドを作成・検証する。
