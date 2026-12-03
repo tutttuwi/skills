@@ -2,6 +2,8 @@
 
 SVG または PNG を資料の `assets/` に保存し、Marp から相対パスで参照する。編集可能な元データや仕様は `diagrams/` や `data/` に残す。ブラウザで動くグラフも、PDF・PNG・PPTX 向けには先に静的な素材に変換する。
 
+アイコン・写真・イラストの選定と出典記録は [素材の選び方](visual-assets.md) を参照する。
+
 | 表現 | 選び方 |
 | --- | --- |
 | Markdown / HTML + CSS | テキスト、表、カード、段組、注釈、KPI。既存クラスを使うとテーマを差し替えやすい |
@@ -13,7 +15,7 @@ SVG または PNG を資料の `assets/` に保存し、Marp から相対パス�
 | Vega-Lite | データ・集計・軸の設定を JSON で管理する比較・時系列・分布 |
 | ECharts | Sankey・ヒートマップ等。SSR で静的 SVG に出力するか、既存の生成方法を再利用する |
 | KaTeX | Marp の数式記法。数式の意味が分かるラベルや図を配置 |
-| Lucide / Iconify / Simple Icons | 意味のあるアイコンと技術ロゴ。セットを揃え、必要な SVG をローカルに保存 |
+| Lucide / Iconify / Simple Icons | 意味のあるアイコンと技術ロゴ。Lucide の頻出アイコンは [同梱一覧](visual-assets.md#同梱アイコン) からコピーできる |
 | Marp 標準のコード / Shiki | 通常は言語付きコードフェンス。独自強調が要る場合は Shiki の静的 HTML |
 | 実写 / 画像生成 | 製品の実物、利用場面、コンセプト。モックや仮想場面は区別して表示 |
 
