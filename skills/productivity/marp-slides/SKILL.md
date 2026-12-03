@@ -1,13 +1,15 @@
 ---
 name: marp-slides
-description: Use when the user asks for a Marp slide deck or a branded presentation in Markdown. Ask for missing briefing details, develop a narrative for the audience, and check the rendered slides.
+description: Use when the user asks for a Marp slide deck or a branded presentation in Markdown. Apply a registered design preset or supplied DESIGN.md or preview.html, ask for missing briefing details, and check the rendered slides.
 ---
 
 # Marp スライド作成
 
 確認済みの目的とブランドに沿って、編集可能な Marp Markdown と指定形式のスライドを作る。コマンド中の `$SKILL` はこの SKILL.md があるディレクトリの絶対パスとする。
 
-1. **構成や本文を書く前に**、[作成前のヒアリング](references/briefing.md) の項目を、依頼文・添付資料・既存の設定で埋める。今回の資料に当てはまる項目で、文脈から特定できず、選択も任されていないものはまとめて聞き、回答を待つ。必要な項目がそろったら、確認した条件を使って作成に進む。
+デザイン一覧の確認・登録・既定の変更は、[デザインプリセット](references/design-input.md#デザインプリセット) の手順で扱う。
+
+1. **構成や本文を書く前に**、[デザインの選択順](references/design-input.md#デザインの選択順) に従い、指定デザイン、プロジェクトの見本、または登録済みの既定デザインを選ぶ。[作成前のヒアリング](references/briefing.md) の項目を、依頼文・添付資料・既存の設定と選んだデザインで埋める。今回の資料に当てはまる項目で、文脈から特定できず、選択も任されていないものはまとめて聞き、回答を待つ。
 2. [目的・テーマの選択表](references/selection.md) で目的とプリセットを選ぶ。[デザインルール](references/design-rules.md) に従い、読者が最初に知りたいことから、理解・判断・行動に必要な順に見出しと根拠を並べる。テーマやレイアウトの明示指定を優先し、プリセットは構成の出発点にする。
 3. ページごとに主役と読み順を決めてから、[レイアウト一覧](references/layouts/index.md) の `layout.yaml` と `slide.md` を参照する。実例、数値、図の配置で関係が伝わるように組み替える。発表用は話す補足を発表者ノートに回し、投影面と全体の流れを推敲する。
 4. Node.js 22.18 以降を使い、依存が入っていなければ `npm ci --prefix "$SKILL"` を実行する。[設定例](examples/branded/presentation.yaml) を基に `presentation.yaml` を保存し、`resolve.ts --frontmatter` の出力を `deck.md` の先頭に置く。必要に応じて `assets/`、`diagrams/` を作る。[カードの作例](examples/branded/deck.md) と [図表の作り方](references/renderers.md) を参照する。数値と事実は根拠を確認し、不明な内容を明示する。
@@ -21,4 +23,4 @@ description: Use when the user asks for a Marp slide deck or a branded presentat
    ```
 
    対応する出力は `html,pdf,png,pptx`。既定は PDF と全ページの PNG。PPTX 指定時は通常の Marp 出力が画像ベースであることを伝える。HTML を共有する際は参照するローカル素材も一緒に渡す。
-6. [品質チェックリスト](references/quality-checklist.md) で PNG の一覧と各ページを確認する。内容のつながり、図の意味、文字の読みやすさを直し、再レンダリングして確認する。Markdown・素材・指定形式の出力パスを渡す。レンダリングや検証ができなかった場合は確認できた範囲を伝える。
+6. [品質チェックリスト](references/quality-checklist.md) で PNG の一覧と各ページを確認する。デザイン参照がある場合は、指定した色・書体・配置が代表ページに反映されているか比較する。必要な箇所を直して再レンダリングし、Markdown・素材・指定形式の出力パスを渡す。レンダリングや検証ができなかった場合は確認できた範囲を伝える。

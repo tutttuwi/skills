@@ -1,0 +1,32 @@
+default: paper-ink
+
+presets:
+  paper-ink:
+    description: 紙と朱。ヒラギノ角ゴシックと金の縦帯で、短い業務説明や提案を見せる
+    design: ../examples/design-reference/DESIGN.md
+    preview: ../examples/design-reference/preview.html
+    settings:
+      theme: paper-ink
+      aspect_ratio: "16:9"
+
+  cobalt-brief:
+    description: コバルト。淡い青の背景と色分けした比較で、技術解説や社内共有に使う
+    design: ../examples/branded/DESIGN.md
+    preview: ../examples/branded/preview.html
+    settings:
+      theme: modern
+      brand: cobalt
+      mode: light
+      contrast: high
+      aspect_ratio: "16:9"
+
+  plum-training:
+    description: プラム。深い紫の背景に実例・記入欄を置く、配布用の4:3研修資料
+    design: ../examples/plum-training/DESIGN.md
+    preview: ../examples/plum-training/preview.html
+    settings:
+      theme: friendly
+      brand: plum
+      mode: dark
+      contrast: high
+      aspect_ratio: "4:3"

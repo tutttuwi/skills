@@ -1,0 +1,16 @@
+presentation:
+  purpose: educational
+  objective: 初めて受付に立つスタッフが、次の担当が動ける交代メモを書き、対応後に完了を記録できる
+  audience: 地域シアターの受付に初めて立つスタッフ
+  preset: flexible
+  brand: plum
+  theme: friendly
+  mode: dark
+  contrast: high
+  language: ja
+  aspect_ratio: "4:3"
+  preferred_layouts:
+    - K11
+    - K12
+    - K05
+    - K06

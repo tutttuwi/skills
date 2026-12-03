@@ -36,6 +36,7 @@
 | [modern](themes/modern.css) | 薄紫の背景、丸いカード、控えめな影 | [見本](themes/previews/modern.png) |
 | [dark-tech](themes/dark-tech.css) | 紺の暗色背景、明るいミントのアクセント | [見本](themes/previews/dark-tech.png) |
 | [editorial](themes/editorial.css) | 紙色、明朝・セリフの見出し、細い罫線 | [見本](themes/previews/editorial.png) |
+| [paper-ink](themes/paper-ink.css) | 紙色と朱、ヒラギノ角ゴシック、細い罫線 | [見本](themes/previews/paper-ink.png) |
 | [bold](themes/bold.css) | 濃い紫と黄色、太い文字、強いコントラスト | [見本](themes/previews/bold.png) |
 | [friendly](themes/friendly.css) | 暖色背景、柔らかな紫、大きな角丸 | [見本](themes/previews/friendly.png) |
 | [monochrome](themes/monochrome.css) | 白黒とグレー、形状や線種で意味を区別 | [見本](themes/previews/monochrome.png) |

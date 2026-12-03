@@ -1,0 +1,8 @@
+presentation:
+  purpose: technical-guide
+  audience: 共用作業室を利用するスタッフ
+  objective: 貸し出した工具の返却場所と閉室時の確認方法が分かる
+  preset: flexible
+  theme: paper-ink
+  language: ja
+  aspect_ratio: "16:9"
