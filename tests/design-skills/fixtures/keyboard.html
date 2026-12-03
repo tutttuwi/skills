@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>予約の変更</title>
+<style>
+  body { padding: 2rem; color: #20272e; font: 17px/1.55 system-ui, sans-serif; }
+  button { padding: .45rem .8rem; color: #005676; background: #fff; border: 2px solid #05617d; font: inherit; }
+  button:focus-visible { outline: 3px solid #20272e; outline-offset: 3px; }
+  dialog { max-width: min(26rem, 80vw); padding: 1.5rem; border: 1px solid #20272e; }
+  dialog::backdrop { background: rgb(32 39 46 / 60%); }
+</style>
+<main>
+  <h1>予約の確認</h1>
+  <button type="button" id="open" aria-haspopup="dialog">予約を変更</button>
+  <dialog id="reservation" aria-labelledby="reservation-title">
+    <h2 id="reservation-title">予約の変更</h2>
+    <p>日時の変更は受付で承ります。</p>
+    <form method="dialog"><button id="close" autofocus>閉じる</button></form>
+  </dialog>
+</main>
+<script>
+  const dialog = document.querySelector("#reservation");
+  document.querySelector("#open").addEventListener("click", () => dialog.showModal());
+</script>
+</html>

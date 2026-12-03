@@ -15,6 +15,7 @@ const puppeteer = require("puppeteer-core");
 const fixture = fileURLToPath(new URL("fixtures/", import.meta.url));
 const comparisons = new URL("../../skills/productivity/design-fundamentals/examples/before-after/index.html",
   import.meta.url);
+const keyboard = new URL("fixtures/keyboard.html", import.meta.url);
 const output = mkdtempSync(join(tmpdir(), "design-skills-"));
 
 function runMarp(script, args) {
@@ -177,6 +178,59 @@ try {
   const typography = await page.$("#typography");
   assert.ok(typography);
   await typography.screenshot({ path: join(output, "typography-narrow.png") });
+
+  await open(keyboard.href);
+  const ax = await page.createCDPSession();
+  try {
+    await ax.send("Accessibility.enable");
+    async function accessibleElement(role, name) {
+      const { nodes } = await ax.send("Accessibility.getFullAXTree");
+      return nodes.find((node) => !node.ignored && node.role?.value === role && node.name?.value === name);
+    }
+
+    for (const [key, expectedId] of [["Tab", "open"], ["Enter", "close"], ["Escape", "open"]]) {
+      await page.keyboard.press(key);
+      const focused = await page.evaluate(() => {
+        const element = document.activeElement;
+        const { left, right, top, bottom, width, height } = element.getBoundingClientRect();
+        const style = getComputedStyle(element);
+        const center = document.elementFromPoint(left + width / 2, top + height / 2);
+        const hasOutline = style.outlineStyle !== "none" && parseFloat(style.outlineWidth) > 0 &&
+          style.outlineColor !== "rgba(0, 0, 0, 0)";
+        return {
+          id: element.id,
+          indicatorInViewport: element.matches(":focus-visible") && hasOutline &&
+            left >= 0 && top >= 0 && right <= innerWidth && bottom <= innerHeight && element.contains(center),
+          width,
+          height,
+        };
+      });
+      assert.equal(focused.id, expectedId, `Focus after ${key}`);
+      assert.ok(focused.indicatorInViewport && focused.width >= 24 && focused.height >= 24, `Target after ${key}`);
+      const modal = await accessibleElement("dialog", "予約の変更");
+      assert.equal(Boolean(modal), key === "Enter", `Modal tree after ${key}`);
+      const label = expectedId === "open" ? "予約を変更" : "閉じる";
+      const button = await accessibleElement("button", label);
+      assert.ok(button?.properties?.some(({ name, value }) => name === "focused" && value.value === true),
+        `Accessible focus after ${key}`);
+      if (modal) {
+        assert.ok(modal.properties?.some(({ name, value }) => name === "modal" && value.value === true));
+        await page.screenshot({ path: join(output, "keyboard-dialog.png") });
+      }
+    }
+    console.log("Keyboard and AX tree at 375px: Tab → open, Enter → close button, Escape → open");
+
+    await page.setViewport({ width: 375, height: 720, isMobile: true, hasTouch: true });
+    await open(keyboard.href);
+    await page.tap("#open");
+    assert.ok(await accessibleElement("dialog", "予約の変更"), "Modal opens on an emulated tap");
+    await page.tap("#close");
+    assert.ok(!(await accessibleElement("dialog", "予約の変更")), "Modal closes on an emulated tap");
+    console.log("Touch emulation at 375px: open and close");
+  } finally {
+    await ax.detach();
+  }
+
   console.log(JSON.stringify(evidence, null, 2));
   console.log(`Evidence saved in ${output}`);
 } finally {
