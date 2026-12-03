@@ -1,0 +1,98 @@
+category: shapes
+rules:
+  - id: SHP-01
+    title: 枠と面で意味のあるまとまりを示す
+    principle: 囲みは同じグループに含まれる範囲を示す。
+    rule: まず近接、余白、見出しで内容をまとめる。区切りがそれだけでは伝わりにくいときに、枠や背景面を追加する。
+    rationale: 囲みが多いと、実際のまとまりや読み順を見つけにくい。
+    when: 図解、ページ、画面の内容を複数のまとまりに分ける。
+    targets: [slide, web, app, dashboard, document, diagram]
+    exceptions: 入力領域や切り取り線など、位置や範囲を示す機能がある境界は維持する。
+    severity: recommended
+    good: 申請手順を余白と小見出しで区切り、本文と取り違えやすい注意事項だけを囲む。
+    bad: ページ、段落、見出し、箇条書きの各階層を同じ強さの線で囲む。
+    fix: 内容をまとめて見せる枠だけを残し、その他の区切りを余白や見出しで表す。
+    verify:
+      method: visual
+      check: 枠を一つずつ外して比較し、まとまりが曖昧になるところと必要な範囲を示すところに枠が残っているか確認する。
+    sources: [i-tsutawaru-diagram, u-fluent-shapes]
+  - id: SHP-02
+    title: 同じ役割に共通の形を使う
+    principle: 形の反復は、同じ役割や同じ種類を見分ける手掛かりになる。
+    rule: 同じ種類のボタン、入力欄、図形などに共通の形状と角丸を割り当てる。大きさや役割で変える場合は限られたパターンを繰り返し使う。
+    rationale: 要素ごとに形が変わると、見た目の差に意味があるかを読み手が判断しなければならない。
+    when: 同じ部品や同じ意味の図形が繰り返し現れる。
+    targets: [slide, web, app, dashboard, document, diagram]
+    exceptions: 画面端に接する面や分割ボタンなど、共有する境界を作る箇所では角の処理を変えられる。
+    severity: recommended
+    good: 申請カード群で外枠の形を揃え、カード内の操作には同じボタン形状を繰り返す。
+    bad: 同じ用途のカードが、角の丸さや線種だけを理由なく変えて並ぶ。
+    fix: 役割ごとに部品を並べ、別の意味を持たない形状の差を共通の形に揃える。
+    verify:
+      method: hybrid
+      check: 同じ役割を持つ部品を並べて角丸、輪郭、サイズ区分を照合し、例外の理由を説明できるか確認する。
+    sources: [u-fluent-shapes, i-tsutawaru-diagram]
+  - id: SHP-03
+    title: 影で面の重なりを示す
+    principle: 影の強さと向きは、面の前後関係を示す。
+    rule: 影を使う場合は、ポップオーバーなど実際に前へ出る面に優先して使い、同じ高さの面は同じ強さと向きに揃える。
+    rationale: 平面の要素に強い影を繰り返すと、前面にある操作や情報を見分けにくい。
+    when: 画面上の重なりや、図中の前後関係を伝える。
+    targets: [slide, web, app, dashboard, diagram]
+    exceptions: 写真や立体の構造を説明する図では、被写体や光源に沿った影を使用できる。
+    severity: recommended
+    good: 背景面と区別したい操作メニューに影を付け、同じ層のカードは同じ扱いにする。
+    bad: 順に読むだけの工程図で、すべての箱が強い影を持ち、前後の関係を誤解させる。
+    fix: 前面として伝えたい面を確認して影を割り当て、残りの影を弱めるか取り除く。
+    verify:
+      method: visual
+      check: 重なる面の前後を見た目から推定し、実際の操作対象や図の関係と一致するか確認する。
+    sources: [u-fluent-elevation, i-tsutawaru-diagram]
+  - id: SHP-04
+    title: 矢印の先端と接続部を見分けやすくする
+    principle: 矢印の形と配置は、対応する図形と方向を目でたどる手掛かりになる。
+    rule: 同じ種類の矢印は線幅と矢じりの大きさを揃える。矢じりは接続先の近くに置き、枠線やラベルとの重なりを避ける。
+    rationale: 矢じりの形が不揃いだったり、他の要素に隠れたりすると、線を追いにくくなる。
+    when: 図中に複数の矢印を配置する。
+    targets: [slide, document, diagram]
+    exceptions: 矢印の太さで量を表す場合は、量と太さの対応を決めて凡例に示す。
+    severity: recommended
+    good: 長さが異なる矢印でも矢じりを同じ大きさにし、接続先を指しながらラベルの文字を避ける。
+    bad: 矢印全体を拡大して長さを調節した結果、矢じりの大きさがばらつき、先端が図形の枠に埋もれる。
+    fix: 線と矢じりを共通スタイルに揃え、先端が隠れる箇所の余白や接続位置を調整する。
+    verify:
+      method: visual
+      check: 実際の出力寸法で、各矢印の方向と指している図形が、周囲の要素と混同せず分かるか確認する。
+    sources: [i-tsutawaru-diagram]
+  - id: SHP-05
+    title: 内容を隠す装飾を減らす
+    principle: 装飾の強さは、情報や操作の読み取りを妨げない範囲に収める。
+    rule: 装飾の枠線、影、グラデーション、立体効果を一つずつ確認し、情報のまとまり、階層、主題への注意に役立たない効果は抑える。
+    rationale: 明暗や輪郭の変化が増えるほど、文字や図の境界を安定して視認しにくい。
+    when: 図形、テンプレート、資料や画面に視覚効果を加える。
+    targets: [slide, web, app, dashboard, document, diagram, chart]
+    exceptions: 装飾が表紙やブランド表現の目的に沿う場合は、主題と必要な文字の読みやすさを保って使う。
+    severity: recommended
+    good: 複数工程を示す図を単色の面と矢印で構成し、重要な工程だけを強調する。
+    bad: 既定の図解に付いていた濃淡、光沢、影をそのまま使い、ラベルの一部が明るい面に埋もれる。
+    fix: 効果を外した表示と比較し、情報の読み取りや画面の目的に役立つものだけ戻す。
+    verify:
+      method: visual
+      check: 効果ありと効果なしを実寸で比べ、文字や境界が見えにくくなる箇所と強調が競合する箇所を特定する。
+    sources: [i-tsutawaru-diagram]
+  - id: SHP-06
+    title: 背景画像と文字の領域を調整する
+    principle: 細部や明暗の変化が多い背景上では、文字の読みやすさが位置によって変わる。
+    rule: 本文や操作ラベルには安定した背景を確保する。画像に文字を重ねる構成では、余白のある箇所に移すか、必要に応じて文字の背後に面を設ける。
+    rationale: 同じ文字色でも、背景の細部やトリミングの変化で一部の文字が消えて見えることがある。
+    when: 写真、イラスト、模様、透過面に文字や操作要素が重なる。
+    targets: [slide, web, app, dashboard, document, diagram, chart]
+    exceptions: 作品内の文字や元画像に写り込んだ文字をそのまま示す場合、必要な説明は画像の外に添えられる。
+    severity: recommended
+    good: 施設の写真で建物の全景を見せ、見出しと案内文を隣接する単色面に置く。
+    bad: スクロールや画面幅で写真の明部と暗部が切り替わる位置に、本文を固定で重ねる。
+    fix: 読みにくい箇所を特定し、配置をずらすか、画像の差し替え時にも読みやすさを保つ背景面を用意する。
+    verify:
+      method: visual
+      check: 実際の出力と代表的な画像・画面幅で、文字列の一部やアイコンが背景に埋もれないか確認する。
+    sources: [u-tsutawaru-images, u-apple-color]

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>デザインの比較例</title>
+<style>
+  :root { color: #20272e; background: #f5f4ee; font: 17px/1.55 "Hiragino Sans", "Noto Sans CJK JP", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { max-width: 72rem; margin: auto; padding: 2.25rem 1.25rem; }
+  h1, h2, h3, p, dl { margin: 0; }
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.4rem; margin-bottom: .7rem; }
+  section { margin-top: 2.2rem; padding-top: 1.15rem; border-top: 1px solid #b7b5ab; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  figure { margin: 0; background: #fff; border: 1px solid #cfcec5; }
+  figcaption { border-bottom: 1px solid #cfcec5; padding: .5rem .85rem; font-size: .9rem; }
+  .bad figcaption { color: #8d311e; }
+  .good figcaption { color: #176052; }
+  .sample { min-height: 8rem; padding: 1rem; }
+  .summary { margin-top: .55rem; }
+  dd { margin: 0; }
+  #proximity .group { display: flex; flex-direction: column; }
+  #proximity .category { font-weight: 700; }
+  #proximity .bad .group { gap: 20px; }
+  #proximity .good .group { gap: 2px; }
+  #proximity .good .group + .group { margin-top: 22px; }
+  #alignment .sample p { display: grid; grid-template-columns: 1fr 6rem; max-width: 17rem; }
+  #alignment .bad .sample p + p { margin-left: 21px; }
+  #alignment .good .sample p span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .status { margin: 0; padding-left: 1.25rem; }
+  .status li + li { margin-top: .55rem; }
+  .stamp { display: inline-block; margin-right: .45rem; color: #176052; border: 1px solid currentColor; padding: 0 .38rem; }
+  .warning { color: #8d311e; background: #f8e9e4; border-left: 4px solid currentColor; padding: .55rem .7rem; margin-bottom: .5rem; font-weight: 700; }
+  #hierarchy .good strong { display: block; font-size: 1.6rem; margin: .25rem 0 .6rem; }
+  #hierarchy .good small { color: #4b575c; }
+  #color .action { font: inherit; border: 2px solid #05617d; padding: .45rem .8rem; background: #fff; }
+  #color .bad .action { color: #a3a3a3; }
+  #color .good .action { color: #005676; font-weight: 700; }
+  #color .sample p { margin-top: .55rem; }
+  #typography .good strong { display: block; font-size: 1.15rem; }
+  #typography .good .measure { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  #typography .bad .sample { letter-spacing: .16em; line-height: 1.06; }
+  .card { border: 1px solid #a8b3af; background: #f1f7f5; }
+  #spacing .bad .card { padding: 3px 4px; }
+  #spacing .good .card { padding: 14px 16px; }
+  #spacing .good .card + .card { margin-top: 16px; }
+  svg { display: block; width: 100%; height: auto; font: 12px system-ui, sans-serif; }
+  svg .axis { stroke: #585f66; }
+  svg .bar { fill: #176052; }
+  @media (max-width: 38rem) { .pair { grid-template-columns: 1fr; } }
+</style>
+<main>
+<h1>同じ内容を、伝わる配置にする</h1>
+<p>各組の左右を比べ、間隔・端・色・基準線のどこが変わったかを見る。</p>
+
+<section id="proximity">
+  <h2>近接　ラベルと値を近づける</h2>
+  <div class="pair">
+    <figure class="bad"><figcaption>悪い例　値の直後に別の項目が続く</figcaption><div class="sample"><dl><div class="group"><dt class="category">受付</dt><dd>10:00</dd></div><div class="group"><dt class="category">開始</dt><dd>10:30</dd></div></dl></div></figure>
+    <figure class="good"><figcaption>良い例　項目ごとにひとまとまり</figcaption><div class="sample"><dl><div class="group"><dt class="category">受付</dt><dd>10:00</dd></div><div class="group"><dt class="category">開始</dt><dd>10:30</dd></div></dl></div></figure>
+  </div>
+  <p class="summary">ラベルと値の間隔を、項目同士の間隔より小さくする。PRN-01</p>
+</section>
+
+<section id="alignment">
+  <h2>整列　数量の位置をそろえる</h2>
+  <div class="pair">
+    <figure class="bad"><figcaption>悪い例　行ごとに読み始めが違う</figcaption><div class="sample"><p><span>紙コップ</span><span>40個</span></p><p><span>紙皿</span><span>8個</span></p></div></figure>
+    <figure class="good"><figcaption>良い例　品名の左端と数量の右端がそろう</figcaption><div class="sample"><p><span>紙コップ</span><span>40個</span></p><p><span>紙皿</span><span>8個</span></p></div></figure>
+  </div>
+  <p class="summary">同じ役割の情報を同じ軸に置き、数量は桁を追いやすくする。PRN-02</p>
+</section>
+
+<section id="repetition">
+  <h2>反復　同じ状態を同じ形で示す</h2>
+  <div class="pair">
+    <figure class="bad"><figcaption>悪い例　表記と位置がばらばら</figcaption><div class="sample"><ul class="status"><li><em>完了</em> 棚卸し</li><li>返却記録　[済]</li></ul></div></figure>
+    <figure class="good"><figcaption>良い例　状態表示が左にそろう</figcaption><div class="sample"><ul class="status"><li><span class="stamp">完了</span>棚卸し</li><li><span class="stamp">完了</span>返却記録</li></ul></div></figure>
+  </div>
+  <p class="summary">同じ意味のラベルは同じ語・位置・形にする。PRN-03</p>
+</section>
+
+<section id="contrast">
+  <h2>対比　行動に関わる注意を浮かせる</h2>
+  <div class="pair">
+    <figure class="bad"><figcaption>悪い例　注意と補足を同じ強さで表示</figcaption><div class="sample"><p>返却は17:00まで。</p><p>台帳は受付にあります。</p></div></figure>
+    <figure class="good"><figcaption>良い例　返却期限だけに視線が向く</figcaption><div class="sample"><p class="warning">返却は17:00まで。</p><p>台帳は受付にあります。</p></div></figure>
+  </div>
+  <p class="summary">必要な箇所に面・線・太さで意味の差を付ける。PRN-04</p>
+</section>
+
+<section id="hierarchy">
+  <h2>階層　結論から読み始められる</h2>
+  <div class="pair">
+    <figure class="bad"><figcaption>悪い例　日付から読み進めて場所を探す</figcaption><div class="sample"><p>6月15日・午後の回</p><p>受付は2階です</p><p>階段を上がって左側</p></div></figure>
+    <figure class="good"><figcaption>良い例　場所、条件、補足に強弱がある</figcaption><div class="sample"><strong>受付は2階です</strong><p>階段を上がって左側</p><small>6月15日・午後の回</small></div></figure>
+  </div>
+  <p class="summary">読者が先に知りたい情報に、大きさ・太さ・位置を与える。PRN-05</p>
+</section>
+
+<section id="color">
+  <h2>配色　ブランドの青を活かし、操作を読める色にする</h2>
+  <div class="pair">
+    <figure class="bad"><figcaption>悪い例　操作できるのに文字色が薄い</figcaption><div class="sample"><button class="action">予約を確定</button><p>次の画面で受付番号が表示されます。</p></div></figure>
+    <figure class="good"><figcaption>良い例　枠線にブランド色を残し、文字を濃くする</figcaption><div class="sample"><button class="action">予約を確定</button><p>次の画面で受付番号が表示されます。</p></div></figure>
+  </div>
+  <p class="summary">例のボタンは外観比較用。Webの適用条件では、背景と実際の文字色の比率を検証する。ACC-01</p>
+</section>
+
+<section id="typography">
+  <h2>文字組み　和文の中で用語と単位が読める</h2>
+  <div class="pair">
+    <figure class="bad"><figcaption>悪い例　すべてを詰めた一文</figcaption><div class="sample"><p>配送APIShippingAPI応答時間250ms（中央値）</p></div></figure>
+    <figure class="good"><figcaption>良い例　ラベルと測定値を分ける</figcaption><div class="sample"><p><strong>配送API（<span lang="en">Shipping API</span>）</strong>応答時間の中央値 <span class="measure">250 ms</span></p></div></figure>
+  </div>
+  <p class="summary">和欧の見た目を揃え、数値と単位を同じまとまりに置く。TYP-05</p>
+</section>
+
+<section id="spacing">
+  <h2>余白　枠の内側と、別のまとまりの間を分ける</h2>
+  <div class="pair">
+    <figure class="bad"><figcaption>悪い例　枠に接して塊が読みにくい</figcaption><div class="sample"><p class="card">確認　予約番号</p><p class="card">連絡　変更がある場合</p></div></figure>
+    <figure class="good"><figcaption>良い例　行動ごとに呼吸できる</figcaption><div class="sample"><p class="card">確認　予約番号</p><p class="card">連絡　変更がある場合</p></div></figure>
+  </div>
+  <p class="summary">外側はグループ間の関係、内側は枠と内容の距離を示す。LAY-02</p>
+</section>
+
+<section id="chart">
+  <h2>棒グラフ　数量の差に比例した長さにする</h2>
+  <div class="pair">
+    <figure class="bad"><figcaption>悪い例　80件で軸を切った棒</figcaption><div class="sample">
+      <svg viewBox="0 0 320 118" role="img" aria-label="縦の基準線が80件で、Aが84件、Bが92件">
+        <path class="axis" d="M60 8v80h216"/><rect class="bar" data-value="84" x="60" y="16" width="64" height="21"/><rect class="bar" data-value="92" x="60" y="54" width="192" height="21"/>
+        <text x="32" y="32">A</text><text x="32" y="70">B</text><text x="130" y="32">84</text><text x="257" y="70">92</text><text x="60" y="108">80件</text>
+      </svg>
+    </div></figure>
+    <figure class="good"><figcaption>良い例　0件を共通の基準にする</figcaption><div class="sample">
+      <svg viewBox="0 0 320 118" role="img" aria-label="共通の0件からの長さで、Aが84件、Bが92件を比較">
+        <path class="axis" d="M60 8v80h216"/><rect class="bar" data-value="84" x="60" y="16" width="168" height="21"/><rect class="bar" data-value="92" x="60" y="54" width="184" height="21"/>
+        <text x="32" y="32">A</text><text x="32" y="70">B</text><text x="233" y="32">84</text><text x="249" y="70">92</text><text x="60" y="108">0件</text>
+      </svg>
+    </div></figure>
+  </div>
+  <p class="summary">同じ8件差でも、非ゼロの基準から伸びる棒は差を大きく見せやすい。DAT-02</p>
+</section>
+</main>
+</html>

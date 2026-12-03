@@ -1,0 +1,1034 @@
+# 調査した公開ページ。status は本文の確認状況を示し、terms は利用条件の確認状況を示す。
+- id: f-tsutawaru-layout
+  site: 伝わるデザイン
+  title: レイアウト
+  url: https://tsutawarudesign.com/miyasuku4.html
+  reviewed: 2026-12-03
+  categories:
+    - principles
+    - layout
+  kind: 著者の実務解説
+  terms: 確認済み。無断複製や第三者提供のための加工・再利用を禁止。https://tsutawarudesign.com/policy.html
+  status: verified
+  note: 発表資料の外周と枠の内側の余白、関係する要素の配置、字面を見て行う整列の調整を本文で確認。
+- id: f-tsutawaru-fonts
+  site: 伝わるデザイン
+  title: フォントの選び方
+  url: https://tsutawarudesign.com/yomiyasuku2.html
+  reviewed: 2026-12-03
+  categories:
+    - typography
+  kind: 著者の実務解説
+  terms: 確認済み。無断複製や第三者提供のための加工・再利用を禁止。https://tsutawarudesign.com/policy.html
+  status: verified
+  note: ウェイトを選べる書体と和欧混植で字面、ベースライン、太さを合わせる考え方を本文で確認。
+- id: f-tsutawaru-text
+  site: 伝わるデザイン
+  title: 文字組み
+  url: https://tsutawarudesign.com/yomiyasuku4.html
+  reviewed: 2026-12-03
+  categories:
+    - typography
+  kind: 著者の実務解説
+  terms: 確認済み。無断複製や第三者提供のための加工・再利用を禁止。https://tsutawarudesign.com/policy.html
+  status: verified
+  note: 文字サイズ、行間、字間、一行に収まる文字量を調整する理由を本文で確認。媒体に依存する寸法は一般則に移していない。
+- id: f-tsutawaru-paragraphs
+  site: 伝わるデザイン
+  title: 箇条書きと段落
+  url: https://tsutawarudesign.com/yomiyasuku5.html
+  reviewed: 2026-12-03
+  categories:
+    - typography
+  kind: 著者の実務解説
+  terms: 確認済み。無断複製や第三者提供のための加工・再利用を禁止。https://tsutawarudesign.com/policy.html
+  status: verified
+  note: 箇条書きの字下げ、段落の開始位置、句や項目のまとまりを保つ改行の考え方を本文で確認。
+- id: f-tsutawaru-punctuation
+  site: 伝わるデザイン
+  title: 約物と単位
+  url: https://tsutawarudesign.com/yomiyasuku6.html
+  reviewed: 2026-12-03
+  categories:
+    - typography
+  kind: 著者の実務解説
+  terms: 確認済み。無断複製や第三者提供のための加工・再利用を禁止。https://tsutawarudesign.com/policy.html
+  status: verified
+  note: 和文の括弧、句読点、数値と単位の視覚的な扱いを本文で確認。SI の記法には BIPM の資料を参照。
+- id: f-figma-ui
+  site: Figma
+  title: "UI design best practices: 7 principles + how to apply them"
+  url: https://www.figma.com/resource-library/ui-design-principles/
+  reviewed: 2026-12-03
+  categories:
+    - principles
+    - layout
+  kind: 公式の実務ガイド
+  terms: 記事の再利用を許諾する条件は未確認。サービス規約は確認済み。https://www.figma.com/legal/tos/
+  status: verified
+  note: UI の視覚的なコントラスト、近接、整列、一貫した内側の余白と間隔を本文で確認。
+- id: f-figma-hierarchy
+  site: Figma
+  title: What is visual hierarchy?
+  url: https://www.figma.com/resource-library/what-is-visual-hierarchy/
+  reviewed: 2026-12-03
+  categories:
+    - principles
+    - typography
+  kind: 公式の実務ガイド
+  terms: 記事の再利用を許諾する条件は未確認。サービス規約は確認済み。https://www.figma.com/legal/tos/
+  status: verified
+  note: 利用者と閲覧状況の把握、重要度に応じた大きさや配置、媒体に応じた視認性の調整を本文で確認。
+- id: f-figma-consistency
+  site: Figma
+  title: What are the Design Consistency Principles?
+  url: https://www.figma.com/resource-library/consistency-in-design/
+  reviewed: 2026-12-03
+  categories:
+    - principles
+    - typography
+  kind: 公式の実務ガイド
+  terms: 記事の再利用を許諾する条件は未確認。サービス規約は確認済み。https://www.figma.com/legal/tos/
+  status: verified
+  note: 同じ種類の要素の文字や配置を繰り返すことと、意図的な変更による強調を本文で確認。
+- id: f-figma-responsive
+  site: Figma
+  title: "Responsive website design: Key components + how to use them"
+  url: https://www.figma.com/resource-library/responsive-website-design/
+  reviewed: 2026-12-03
+  categories:
+    - layout
+  kind: 公式の実務ガイド
+  terms: 記事の再利用を許諾する条件は未確認。サービス規約は確認済み。https://www.figma.com/legal/tos/
+  status: verified
+  note: Flexible layouts 節で、表示幅に応じて列や部品を組み替え、折り返しと間隔を調整する方法を確認。
+- id: f-figma-spacing
+  site: Figma
+  title: "Design systems 102: How to build your design system — Layout and spacing"
+  url: https://static.figma.com/uploads/b45ca996363483a82c3ab9ef6e3bcf072ade549c#page=16
+  reviewed: 2026-12-03
+  categories:
+    - layout
+  kind: 公式の実務ガイド
+  terms: 資料の再利用を許諾する条件は未確認。サービス規約は確認済み。https://www.figma.com/legal/tos/
+  status: verified
+  note: 公式 PDF のレイアウトと余白の節で、グリッドと一貫した余白単位を使う考え方を確認。
+- id: f-laws-proximity
+  site: Laws of UX
+  title: Law of Proximity
+  url: https://lawsofux.com/law-of-proximity/
+  reviewed: 2026-12-03
+  categories:
+    - principles
+  kind: 著者の実務解説
+  terms: 確認済み。サイトの明示条件は CC BY-NC-ND 4.0。https://lawsofux.com/info/
+  status: verified
+  note: 近い要素が関連する一群と見なされやすく、間隔が関係の認識に使えることを本文で確認。
+- id: f-laws-similarity
+  site: Laws of UX
+  title: Law of Similarity
+  url: https://lawsofux.com/law-of-similarity/
+  reviewed: 2026-12-03
+  categories:
+    - principles
+  kind: 著者の実務解説
+  terms: 確認済み。サイトの明示条件は CC BY-NC-ND 4.0。https://lawsofux.com/info/
+  status: verified
+  note: 外見の共通点が、離れた要素の役割や分類を伝えるという説明を本文で確認。
+- id: f-laws-region
+  site: Laws of UX
+  title: Law of Common Region
+  url: https://lawsofux.com/law-of-common-region/
+  reviewed: 2026-12-03
+  categories:
+    - principles
+  kind: 著者の実務解説
+  terms: 確認済み。サイトの明示条件は CC BY-NC-ND 4.0。https://lawsofux.com/info/
+  status: verified
+  note: 共通の境界や背景がグループへの所属を伝えるという説明を本文で確認。
+- id: f-ixdf-similarity
+  site: Interaction Design Foundation
+  title: What is the Law of Similarity?
+  url: https://assets.interaction-design.org/literature/topics/law-of-similarity
+  reviewed: 2026-12-03
+  categories:
+    - principles
+  kind: 公式の教育資料
+  terms: サイトの著作権条項は確認済み。ページ内の一部図に CC BY-SA 4.0 表示あり。本文全体の再利用許諾は未確認。https://assets.interaction-design.org/about/terms-of-use
+  status: verified
+  note: 形、大きさ、色などが似た要素が一群に見えるという説明と、ナビゲーションなどへの応用を本文で確認。
+- id: f-nng-visual
+  site: Nielsen Norman Group
+  title: 5 Principles of Visual Design in UX
+  url: https://www.nngroup.com/articles/principles-visual-design/
+  reviewed: 2026-12-03
+  categories:
+    - principles
+    - typography
+  kind: 著者の実務解説
+  terms: 確認済み。オンライン転載や翻訳には別途ライセンスを案内。https://www.nngroup.com/copyright-and-reprint-info/
+  status: verified
+  note: 相対的な大きさ、視覚的な階層、視覚的な重みの配分、コントラスト、ゲシュタルトの説明を本文で確認。
+- id: f-butterick-body
+  site: Butterick’s Practical Typography
+  title: Typography in ten minutes
+  url: https://practicaltypography.com/typography-in-ten-minutes.html
+  reviewed: 2026-12-03
+  categories:
+    - typography
+  kind: 著者の実務解説
+  terms: 確認済み。本文の複製には著者の書面による許諾が必要。https://practicaltypography.com/legal.html
+  status: verified
+  note: 本文の文字サイズ、行間、行長を先に決める考え方を確認。欧文向けの具体的な数値は和文に転用していない。
+- id: f-jlreq-mixed
+  site: W3C
+  title: 日本語組版処理の要件 3.2.6 プロポーショナルな欧字を用いた和欧文混植処理
+  url: https://www.w3.org/TR/jlreq/#handling_of_western_text_in_japanese_text_using_proportional_western_fonts
+  reviewed: 2026-12-03
+  categories:
+    - typography
+  kind: W3C Working Group Note
+  terms: 確認済み。W3C Software and Document License 2015。https://www.w3.org/copyright/software-license-2015/
+  status: verified
+  note: 横組と縦組で和文とプロポーショナルな欧文を混植する要件を本文で確認。
+- id: f-jlreq-breaks
+  site: W3C
+  title: 日本語組版処理の要件 3.1.7 行頭禁則・3.1.8 行末禁則
+  url: https://www.w3.org/TR/jlreq/#characters_not_starting_a_line
+  reviewed: 2026-12-03
+  categories:
+    - typography
+  kind: W3C Working Group Note
+  terms: 確認済み。W3C Software and Document License 2015。https://www.w3.org/copyright/software-license-2015/
+  status: verified
+  note: 句読点や閉じ括弧を行頭に置かず、開き括弧を行末に置かない日本語組版の扱いを確認。
+- id: f-bipm-units
+  site: Bureau International des Poids et Mesures
+  title: The International System of Units (SI), 9th edition § 5.4.3
+  url: https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf#page=34
+  reviewed: 2026-12-03
+  categories:
+    - typography
+  kind: SI の公式文書
+  terms: 確認済み。CC BY 4.0。https://www.bipm.org/en/publications/si-brochure
+  status: verified
+  note: 数値と単位記号の間隔、平面角の例外、摂氏の扱いを公式 PDF の 5.4.3 節で確認。
+- id: f-refactoring-space
+  site: Refactoring UI
+  title: Start with too much white space
+  url: https://refactoring-ui.nyc3.cdn.digitaloceanspaces.com/Refactoring%20UI%20-%20Start%20with%20too%20much%20white%20space.pdf#page=7
+  reviewed: 2026-12-03
+  categories:
+    - layout
+  kind: 著者による公式公開サンプル
+  terms: 本文や図の再利用許諾は未確認。販売ページで確認できたライセンス説明は付属アイコンが対象。https://refactoringui.com/
+  status: verified
+  note: 公式公開サンプルで、要素の周囲に余裕を持たせてから用途に応じて間隔を調整する説明を確認。
+- id: f-refactoring-full
+  site: Refactoring UI
+  title: Refactoring UI 購入版
+  url: https://refactoringui.com/
+  reviewed: 2026-12-03
+  categories:
+    - principles
+    - typography
+    - layout
+  kind: 有料の著者書籍
+  terms: 書籍本文と図の再利用許諾は未確認。
+  status: unverified
+  note: 公式販売ページで章一覧を確認。公開サンプル以外の購入版本文は閲覧しておらず、ルールの根拠から除外。
+- id: u-apple-color
+  site: Apple Human Interface Guidelines
+  title: Color
+  url: https://developer.apple.com/design/human-interface-guidelines/color
+  reviewed: 2026-12-03
+  categories:
+    - color
+    - shapes
+  kind: 公式設計ガイド
+  terms: 確認済み。Apple HIG ページが示す Apple Website Terms of Use の Content 条項。 https://www.apple.com/legal/internet-services/terms/site.html
+  status: verified
+  note: 同じ色の意味の一貫性、色以外の手掛かり、ライト・ダーク、背景の影響、機器・照明、文化差を公式ページの DocC データとあわせて確認。
+- id: u-apple-buttons
+  site: Apple Human Interface Guidelines
+  title: Buttons
+  url: https://developer.apple.com/design/human-interface-guidelines/buttons
+  reviewed: 2026-12-03
+  categories:
+    - components
+  kind: 公式設計ガイド
+  terms: 確認済み。Apple HIG ページが示す Apple Website Terms of Use の Content 条項。 https://www.apple.com/legal/internet-services/terms/site.html
+  status: verified
+  note: 操作を伝えるラベルと、同じボタン群の中の視覚的な優先順位を公式ページの DocC データとあわせて確認。
+- id: u-apple-alerts
+  site: Apple Human Interface Guidelines
+  title: Alerts
+  url: https://developer.apple.com/design/human-interface-guidelines/alerts
+  reviewed: 2026-12-03
+  categories:
+    - components
+  kind: 公式設計ガイド
+  terms: 確認済み。Apple HIG ページが示す Apple Website Terms of Use の Content 条項。 https://www.apple.com/legal/internet-services/terms/site.html
+  status: verified
+  note: 割り込みが必要な用途、タイトルと操作結果、取消の扱いを公式ページの DocC データとあわせて確認。
+- id: u-apple-tab-bars
+  site: Apple Human Interface Guidelines
+  title: Tab bars
+  url: https://developer.apple.com/design/human-interface-guidelines/tab-bars
+  reviewed: 2026-12-03
+  categories:
+    - components
+  kind: 公式設計ガイド
+  terms: 確認済み。Apple HIG ページが示す Apple Website Terms of Use の Content 条項。 https://www.apple.com/legal/internet-services/terms/site.html
+  status: verified
+  note: トップレベルの移動先、セクション移動時の表示、タブのラベルを公式ページの DocC データで確認。
+- id: u-material-roles
+  site: Android Developers / Material Design 3
+  title: Material Design 3 in Compose — Color scheme
+  url: https://developer.android.com/develop/ui/compose/designsystems/material3#color-scheme
+  reviewed: 2026-12-03
+  categories:
+    - color
+  kind: 公式実装ガイド
+  terms: 確認済み。Android Developers の Content License は、特記がなければドキュメントを Apache 2.0 とする。 https://developer.android.com/license
+  status: verified
+  note: ライト・ダークの色スキーム、前景色と背景面のペア、一次・二次・三次の色の役割を本文と実装例で確認。
+- id: u-dads-color
+  site: デジタル庁デザインシステムβ版
+  title: カラー（概要）
+  url: https://design.digital.go.jp/dads/foundations/color/
+  reviewed: 2026-12-03
+  categories:
+    - color
+  kind: 公式設計ガイド
+  terms: 確認済み。サイト文書はデザインシステム本体の利用条件（出典表示、編集・加工の明示）を参照。 https://design.digital.go.jp/dads/introduction/notices/
+  status: verified
+  note: 機能色と装飾色の扱い、成功・エラー・警告などのセマンティックカラーを確認。
+- id: u-dads-color-a11y
+  site: デジタル庁デザインシステムβ版
+  title: カラー（アクセシビリティ）
+  url: https://design.digital.go.jp/dads/foundations/color/accessibility/
+  reviewed: 2026-12-03
+  categories:
+    - color
+    - accessibility
+  kind: 公式設計ガイド
+  terms: 確認済み。サイト文書はデザインシステム本体の利用条件（出典表示、編集・加工の明示）を参照。 https://design.digital.go.jp/dads/introduction/notices/
+  status: verified
+  note: 前景色と背景色を合わせて指定する理由、色の区別が難しい場合の扱い、情報を色だけで区別しない方針を確認。
+- id: u-dads-button
+  site: デジタル庁デザインシステムβ版
+  title: ボタン（使い方）
+  url: https://design.digital.go.jp/dads/components/button/usage/
+  reviewed: 2026-12-03
+  categories:
+    - components
+  kind: 公式設計ガイド
+  terms: 確認済み。サイト文書はデザインシステム本体の利用条件（出典表示、編集・加工の明示）を参照。 https://design.digital.go.jp/dads/introduction/notices/
+  status: verified
+  note: ボタンの重要度、主操作と補助操作の視覚的な差、操作の文脈単位を確認。
+- id: u-dads-table
+  site: デジタル庁デザインシステムβ版
+  title: テーブル／データテーブル（使い方）
+  url: https://design.digital.go.jp/dads/components/table/usage/
+  reviewed: 2026-12-03
+  categories:
+    - components
+  kind: 公式設計ガイド
+  terms: 確認済み。サイト文書はデザインシステム本体の利用条件（出典表示、編集・加工の明示）を参照。 https://design.digital.go.jp/dads/introduction/notices/
+  status: verified
+  note: 見出しセルの区別、数値等の右寄せ、セル結合を最小限にする扱いを確認。
+- id: u-dads-input
+  site: デジタル庁デザインシステムβ版
+  title: インプットテキスト（使い方）
+  url: https://design.digital.go.jp/dads/components/input-text/usage/
+  reviewed: 2026-12-03
+  categories:
+    - components
+  kind: 公式設計ガイド
+  terms: 確認済み。サイト文書はデザインシステム本体の利用条件（出典表示、編集・加工の明示）を参照。 https://design.digital.go.jp/dads/introduction/notices/
+  status: verified
+  note: 項目ラベル、要否、事前の入力条件、エラーの箇所と訂正方法を確認。
+- id: u-dads-breadcrumb
+  site: デジタル庁デザインシステムβ版
+  title: パンくずナビゲーション（概要）
+  url: https://design.digital.go.jp/dads/components/breadcrumb/
+  reviewed: 2026-12-03
+  categories:
+    - components
+  kind: 公式設計ガイド
+  terms: 確認済み。サイト文書はデザインシステム本体の利用条件（出典表示、編集・加工の明示）を参照。 https://design.digital.go.jp/dads/introduction/notices/
+  status: verified
+  note: ページ階層の現在地と上位ページへの移動、進行段階との用途の違いを確認。
+- id: u-dads-breadcrumb-usage
+  site: デジタル庁デザインシステムβ版
+  title: パンくずナビゲーション（使い方）
+  url: https://design.digital.go.jp/dads/components/breadcrumb/usage/
+  reviewed: 2026-12-03
+  categories:
+    - components
+  kind: 公式設計ガイド
+  terms: 確認済み。サイト文書はデザインシステム本体の利用条件（出典表示、編集・加工の明示）を参照。 https://design.digital.go.jp/dads/introduction/notices/
+  status: verified
+  note: 表示幅を超えるナビゲーションの扱いと、端末別の配置を確認。
+- id: u-fluent-shapes
+  site: Microsoft Fluent 2 Design System
+  title: Shapes
+  url: https://fluent2.microsoft.design/shapes
+  reviewed: 2026-12-03
+  categories:
+    - shapes
+  kind: 公式設計ガイド
+  terms: 確認済み。Fluent 2 のフッターが示す Microsoft Terms of Use の文書利用条件。 https://www.microsoft.com/en-us/legal/terms-of-use
+  status: verified
+  note: 形の種類、面と輪郭、役割に応じた角丸、共有する境界や画面端での例外を確認。
+- id: u-fluent-elevation
+  site: Microsoft Fluent 2 Design System
+  title: Elevation
+  url: https://fluent2.microsoft.design/elevation
+  reviewed: 2026-12-03
+  categories:
+    - shapes
+  kind: 公式設計ガイド
+  terms: 確認済み。Fluent 2 のフッターが示す Microsoft Terms of Use の文書利用条件。 https://www.microsoft.com/en-us/legal/terms-of-use
+  status: verified
+  note: 影の向きと強さ、面の距離の関係を確認。
+- id: u-fluent-card
+  site: Microsoft Fluent 2 Design System
+  title: React Card
+  url: https://fluent2.microsoft.design/components/web/react/core/card/usage
+  reviewed: 2026-12-03
+  categories:
+    - components
+  kind: 公式コンポーネントガイド
+  terms: 確認済み。Fluent 2 のフッターが示す Microsoft Terms of Use の文書利用条件。 https://www.microsoft.com/en-us/legal/terms-of-use
+  status: verified
+  note: カードに一つの概念や対象をまとめる構造、複数操作とカード全体を使う単一操作の扱いを確認。
+- id: u-fluent-field
+  site: Microsoft Fluent 2 Design System
+  title: React Field
+  url: https://fluent2.microsoft.design/components/web/react/core/field/usage
+  reviewed: 2026-12-03
+  categories:
+    - components
+  kind: 公式コンポーネントガイド
+  terms: 確認済み。Fluent 2 のフッターが示す Microsoft Terms of Use の文書利用条件。 https://www.microsoft.com/en-us/legal/terms-of-use
+  status: verified
+  note: ラベル、補足情報、入力値の検証と訂正の案内を確認。
+- id: u-atlassian-badge
+  site: Atlassian Design System
+  title: Badge — Usage
+  url: https://atlassian.design/components/badge/usage
+  reviewed: 2026-12-03
+  categories:
+    - components
+  kind: 公式コンポーネントガイド
+  terms: 確認済み。ADS License は文書も対象とし、Atlassian 製品と連携するアドオン向けの利用を規定。 https://atlassian.design/license
+  status: verified
+  note: 件数や指標の用途、数値と状態ラベルの使い分け、強調が必要な通知の例を確認。
+- id: u-atlassian-lozenge
+  site: Atlassian Design System
+  title: Lozenge — Usage
+  url: https://atlassian.design/components/lozenge/usage
+  reviewed: 2026-12-03
+  categories:
+    - components
+  kind: 公式コンポーネントガイド
+  terms: 確認済み。ADS License は文書も対象とし、Atlassian 製品と連携するアドオン向けの利用を規定。 https://atlassian.design/license
+  status: verified
+  note: 状態ラベルの意味と色、状態を表示する部品と操作できる部品の区別を確認。
+- id: u-carbon-table
+  site: IBM Carbon Design System
+  title: Data table — Guidelines
+  url: https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines
+  reviewed: 2026-12-03
+  categories:
+    - components
+  kind: 公式コンポーネントガイド
+  terms: 未確認。IBM 一般利用条件と Carbon の Certificate of Originality は確認したが、Carbon の公開ガイド文書に直接適用される再利用条件は特定できず。 https://www.ibm.com/legal/terms https://www.carbondesignsystem.com/support/certificate-of-originality
+  status: verified
+  note: 見出しと行でデータを整理する構造、列のソート、密度の扱いを確認。
+- id: u-carbon-list
+  site: IBM Carbon Design System
+  title: Structured list — Guidelines
+  url: https://www.carbondesignsystem.com/building-blocks/core/components/structured-list/guidelines
+  reviewed: 2026-12-03
+  categories:
+    - components
+  kind: 公式コンポーネントガイド
+  terms: 未確認。IBM 一般利用条件と Carbon の Certificate of Originality は確認したが、Carbon の公開ガイド文書に直接適用される再利用条件は特定できず。 https://www.ibm.com/legal/terms https://www.carbondesignsystem.com/support/certificate-of-originality
+  status: verified
+  note: 読み取りやすい行構造、閲覧のみと選択可能なリストの使い分けを確認。
+- id: u-carbon-modal
+  site: IBM Carbon Design System
+  title: Modal — Guidelines
+  url: https://www.carbondesignsystem.com/building-blocks/core/components/modal/guidelines
+  reviewed: 2026-12-03
+  categories:
+    - components
+  kind: 公式コンポーネントガイド
+  terms: 未確認。IBM 一般利用条件と Carbon の Certificate of Originality は確認したが、Carbon の公開ガイド文書に直接適用される再利用条件は特定できず。 https://www.ibm.com/legal/terms https://www.carbondesignsystem.com/support/certificate-of-originality
+  status: verified
+  note: 作業を中断して短い対応を求める場面、タイトルと操作、長い内容で別ページを検討する点を確認。
+- id: u-tsutawaru-color
+  site: 伝わるデザイン
+  title: 配色
+  url: https://tsutawarudesign.com/miyasuku5.html
+  reviewed: 2026-12-03
+  categories:
+    - color
+  kind: 制作者による実務解説
+  terms: 確認済み。サイトポリシーの「コンテンツの再利用について」に著作権と再利用時の問い合わせを記載。 https://tsutawarudesign.com/policy.html
+  status: verified
+  note: 背景色、文字色、強調色の使い分け、強調に必要な少数の色、明るさの近い色の見え方を確認。
+- id: u-tsutawaru-cud
+  site: 伝わるデザイン
+  title: 配色のバリアフリー
+  url: https://tsutawarudesign.com/universal1.html
+  reviewed: 2026-12-03
+  categories:
+    - color
+  kind: 制作者による実務解説
+  terms: 確認済み。サイトポリシーの「コンテンツの再利用について」に著作権と再利用時の問い合わせを記載。 https://tsutawarudesign.com/policy.html
+  status: verified
+  note: 色覚シミュレーション、明度差、直接ラベル、線種、パターン、投影やグレースケールでの読み取りを確認。
+- id: u-tsutawaru-images
+  site: 伝わるデザイン
+  title: 画像と写真
+  url: https://tsutawarudesign.com/miyasuku2.html
+  reviewed: 2026-12-03
+  categories:
+    - shapes
+  kind: 制作者による実務解説
+  terms: 確認済み。サイトポリシーの「コンテンツの再利用について」に著作権と再利用時の問い合わせを記載。 https://tsutawarudesign.com/policy.html
+  status: verified
+  note: 画像と文字が重なる場合の読みやすさと、背景を簡素にする考え方を確認。
+- id: u-m3-roles-page
+  site: Material Design 3
+  title: Color roles
+  url: https://m3.material.io/styles/color/the-color-system/key-colors-tones
+  reviewed: 2026-12-03
+  categories:
+    - color
+  kind: 公式設計ガイド
+  terms: 未確認。m3.material.io のガイド本文に適用される条件は取得できず。
+  status: unverified
+  note: 検索インデックスに本文の記載があるが、直接閲覧では JavaScript 実行を求める表示のみを取得。前景と背景面の組や強調の根拠は Android Developers の公式資料（u-material-roles）で確認。
+- id: u-m3-nav-page
+  site: Material Design 3
+  title: Navigation bar — Guidelines
+  url: https://m3.material.io/components/navigation-bar/guidelines
+  reviewed: 2026-12-03
+  categories:
+    - components
+  kind: 公式コンポーネントガイド
+  terms: 未確認。m3.material.io のガイド本文に適用される条件は取得できず。
+  status: unverified
+  note: 直接閲覧では JavaScript 実行を求める表示のみを取得。タブ、階層、現在地は Apple HIG とデジタル庁の該当ページで確認。
+- id: u-m3-shape-page
+  site: Material Design 3
+  title: Shape — Overview
+  url: https://m3.material.io/styles/shape/overview
+  reviewed: 2026-12-03
+  categories:
+    - shapes
+  kind: 公式設計ガイド
+  terms: 未確認。m3.material.io のガイド本文に適用される条件は取得できず。
+  status: unverified
+  note: 直接閲覧では公式ページの本文を取得できず。形の反復と角丸の扱いは Fluent 2 の Shapes で確認。
+- id: i-powerpoint-structure
+  site: パワポ研
+  title: スライドの構成要素とレイアウトの構造
+  url: https://note.com/powerpoint_jp/n/n9a8fd26ee181
+  reviewed: 2026-12-03
+  categories:
+    - information
+  kind: 公開解説
+  terms: note利用規約（https://terms.help-note.com/hc/ja/articles/44943817565465）では投稿者が著作権を保有。記事中の企業資料には別の権利者がいる。
+  status: verified
+  note: 見出しと主張の役割、本文を支える証拠、掲載内容の絞り込みの解説を確認。
+- id: i-powerpoint-comparison
+  site: パワポ研
+  title: 見せ方がおしゃれなパワポの「比較」スライド９選
+  url: https://note.com/powerpoint_jp/n/n612694b96484
+  reviewed: 2026-12-03
+  categories:
+    - information
+  kind: 公開事例集
+  terms: note利用規約（https://terms.help-note.com/hc/ja/articles/44943817565465）では投稿者が著作権を保有。企業の事例画像は別権利。
+  status: verified
+  note: 選択肢ごとに共通の観点を使い、評価理由を補う比較例の解説を確認。
+- id: i-powerpoint-flow
+  site: パワポ研
+  title: カッコいいパワポの「フローチャート」スライド９選
+  url: https://note.com/powerpoint_jp/n/nf57434bd50ee
+  reviewed: 2026-12-03
+  categories:
+    - diagrams
+  kind: 公開事例集
+  terms: note利用規約（https://terms.help-note.com/hc/ja/articles/44943817565465）では投稿者が著作権を保有。企業の事例画像は別権利。
+  status: verified
+  note: 業務プロセスを描く粒度、接続線の起点と終点の説明を確認。
+- id: i-powerpoint-shapes
+  site: パワポ研
+  title: パワポの図形機能を使ったスライド例と編集方法
+  url: https://note.com/powerpoint_jp/n/nad1375008892
+  reviewed: 2026-12-03
+  categories:
+    - diagrams
+  kind: 公開解説
+  terms: note利用規約（https://terms.help-note.com/hc/ja/articles/44943817565465）では投稿者が著作権を保有。企業の事例画像は別権利。
+  status: verified
+  note: ロジックツリーのコネクタ、タイムラインとロードマップの説明を確認。
+- id: i-powerpoint-matrix
+  site: パワポ研
+  title: カッコいいパワポの「マトリックス」スライド９選
+  url: https://note.com/powerpoint_jp/n/na3237006af1c
+  reviewed: 2026-12-03
+  categories:
+    - diagrams
+  kind: 公開事例集
+  terms: note利用規約（https://terms.help-note.com/hc/ja/articles/44943817565465）では投稿者が著作権を保有。企業の事例画像は別権利。
+  status: verified
+  note: 二軸と各象限の意味を具体化するパターンの解説を確認。
+- id: i-powerpoint-paid
+  site: パワポ研
+  title: パワーポイント素材スライドテンプレート集の製品本体
+  url: https://powerpointjp.stores.jp/items/6688a980d8e56a0a613d9097
+  reviewed: 2026-12-03
+  categories:
+    - information
+    - diagrams
+    - data-visualization
+  kind: 有料テンプレート
+  terms: 販売ページを確認。購入後のファイルに付随する条件は不明。
+  status: unverified
+  note: 公開の商品情報と紹介記事を確認。製品ファイル本体は購入が必要なため未確認。
+- id: i-nagoya-design
+  site: 名古屋大学 高等教育研究センター
+  title: プレゼンテーション資料をデザインする
+  url: https://web.cshe.nagoya-u.ac.jp/asg/designpresentation.html
+  reviewed: 2026-12-03
+  categories:
+    - information
+  kind: 大学公式ガイド
+  terms: 大学広報サイトの規定（https://www.nagoya-u.ac.jp/contact/sitepolicy.html）は確認。研究センターのガイド固有の再利用条件は不明。
+  status: verified
+  note: 投影資料とポスターの違い、論理構成、見出し、情報量と全体の流れの説明を確認。
+- id: i-nagoya-prepare
+  site: 名古屋大学 教養教育院・高等教育研究センター
+  title: 効果的なプレゼンテーションを準備する
+  url: https://web.cshe.nagoya-u.ac.jp/resources/asg/prepareeffectivepresentation/PrepareEffectivePresentation.pdf#page=2
+  reviewed: 2026-12-03
+  categories:
+    - information
+    - data-visualization
+  kind: 大学公式ガイドPDF
+  terms: 大学広報サイトの規定（https://www.nagoya-u.ac.jp/contact/sitepolicy.html）は確認。研究センターのガイド固有の再利用条件は不明。
+  status: verified
+  note: 聴衆の把握、順序の設計、口頭・投影・配布資料の使い分け、グラフの軸と単位の記載を確認。
+- id: i-nagoya-tact
+  site: 名古屋大学附属図書館
+  title: 学会発表はこれでばっちり！ 研究プレゼンのキホン
+  url: https://www.nul.nagoya-u.ac.jp/support/guidance/on_demand/2025_prr/
+  reviewed: 2026-12-03
+  categories:
+    - information
+  kind: 認証付き大学公式講座
+  terms: 動画教材の再利用条件は不明。
+  status: unverified
+  note: 紹介と受講条件を確認。講座本編へのアクセスには対象機関のアカウントが必要。
+- id: i-tsutawaru-diagram
+  site: 伝わるデザイン
+  title: 図解と描画
+  url: https://tsutawarudesign.com/miyasuku3.html
+  reviewed: 2026-12-03
+  categories:
+    - diagrams
+    - shapes
+  kind: 著作者による公開解説
+  terms: サイトポリシー（https://tsutawarudesign.com/policy.html）に制作者の著作権と、複製や加工・再利用に関する問い合わせ条件がある。
+  status: verified
+  note: 概念同士の関係、フローチャート、矢印の役割と形状の一貫性について本文を確認。角丸の形、矢印の役割、余白や枠による区切り、影・立体効果・グラデーションの調整を確認。
+- id: i-tsutawaru-charts
+  site: 伝わるデザイン
+  title: 表とグラフ
+  url: https://tsutawarudesign.com/miyasuku1.html
+  reviewed: 2026-12-03
+  categories:
+    - data-visualization
+  kind: 著作者による公開解説
+  terms: サイトポリシー（https://tsutawarudesign.com/policy.html）に制作者の著作権と、複製や加工・再利用に関する問い合わせ条件がある。
+  status: verified
+  note: 表とグラフの使い分けやグラフの主要形式ごとの比較と表示上の工夫を確認。
+- id: i-tsutawaru-slide
+  site: 伝わるデザイン
+  title: プレゼン資料
+  url: https://tsutawarudesign.com/sakurei2.html
+  reviewed: 2026-12-03
+  categories:
+    - information
+  kind: 公開作例
+  terms: サイトポリシー（https://tsutawarudesign.com/policy.html）に制作者の著作権と、複製や加工・再利用に関する問い合わせ条件がある。
+  status: verified
+  note: 本文は試作例の紹介で、修正プロセスの解説は未完成と明記。作例画像はルールの根拠に使用していない。
+- id: i-microsoft-diagrams
+  site: Microsoft Learn
+  title: Create architecture design diagrams
+  url: https://learn.microsoft.com/en-us/azure/well-architected/architect-role/design-diagrams
+  reviewed: 2026-12-03
+  categories:
+    - diagrams
+  kind: 企業公式ガイド
+  terms: Microsoft Learnの利用規約（https://learn.microsoft.com/en-us/legal/termsofuse）を確認。個別ページや素材の別条件は不明。
+  status: verified
+  note: 対象範囲、抽象度、接続ラベル、コンテキスト図とシーケンス図の用途を確認。
+- id: i-catalogue-flow
+  site: The Data Visualisation Catalogue
+  title: Flow Chart
+  url: https://datavizcatalogue.com/methods/flow_chart.html
+  reviewed: 2026-12-03
+  categories:
+    - diagrams
+  kind: 著作者による形式解説
+  terms: 著作権表示を確認。本文・図版の再利用条件は不明。
+  status: verified
+  note: 開始、終了、作業、分岐、進行方向を表す記号の説明を確認。
+- id: i-catalogue-network
+  site: The Data Visualisation Catalogue
+  title: Network Diagram
+  url: https://datavizcatalogue.com/methods/network_diagram.html
+  reviewed: 2026-12-03
+  categories:
+    - diagrams
+  kind: 著作者による形式解説
+  terms: 著作権表示を確認。本文・図版の再利用条件は不明。
+  status: verified
+  note: ノードと接続線、方向の有無、密度が高いときの可読性について確認。
+- id: i-catalogue-tree
+  site: The Data Visualisation Catalogue
+  title: Tree Diagram
+  url: https://datavizcatalogue.com/methods/tree_diagram.html
+  reviewed: 2026-12-03
+  categories:
+    - diagrams
+  kind: 著作者による形式解説
+  terms: 著作権表示を確認。本文・図版の再利用条件は不明。
+  status: verified
+  note: 起点や枝、末端といった階層の構造を確認。
+- id: i-catalogue-timeline
+  site: The Data Visualisation Catalogue
+  title: Timeline
+  url: https://datavizcatalogue.com/methods/timeline.html
+  reviewed: 2026-12-03
+  categories:
+    - diagrams
+  kind: 著作者による形式解説
+  terms: 著作権表示を確認。本文・図版の再利用条件は不明。
+  status: verified
+  note: 時間尺度を備えた年表と、出来事の順序を中心にした年表の説明を確認。
+- id: i-catalogue-brainstorm
+  site: The Data Visualisation Catalogue
+  title: Brainstorm / Mind Map
+  url: https://datavizcatalogue.com/methods/brainstorm.html
+  reviewed: 2026-12-03
+  categories:
+    - diagrams
+  kind: 著作者による形式解説
+  terms: 著作権表示を確認。本文・図版の再利用条件は不明。
+  status: verified
+  note: 中心となる主題から概念の関連を連想で広げる用途を確認。
+- id: i-catalogue-stacked-bar
+  site: The Data Visualisation Catalogue
+  title: Stacked Bar Graph
+  url: https://datavizcatalogue.com/methods/stacked_bar_graph.html
+  reviewed: 2026-12-03
+  categories:
+    - data-visualization
+  kind: 著作者による形式解説
+  terms: 著作権表示を確認。本文・図版の再利用条件は不明。
+  status: verified
+  note: 積み上げ棒の全体と内訳、実数と100%表示の用途を確認。
+- id: i-swd-zero
+  site: Storytelling with Data
+  title: bar charts must have a zero baseline
+  url: https://www.storytellingwithdata.com/blog/2012/09/bar-charts-must-have-zero-baseline
+  reviewed: 2026-12-03
+  categories:
+    - data-visualization
+  kind: 著作者による公開解説
+  terms: 書籍ダウンロード資料には利用説明がある（https://www.storytellingwithdata.com/book/downloads）。ブログ記事固有の再利用条件は不明。
+  status: verified
+  note: 棒の長さによる量の比較、ゼロから外したときの歪み、折れ線での例外を確認。
+- id: i-swd-line
+  site: Storytelling with Data
+  title: What is a line graph?
+  url: https://www.storytellingwithdata.com/blog/2020/3/24/what-is-a-line-graph
+  reviewed: 2026-12-03
+  categories:
+    - data-visualization
+  kind: 著作者による公開解説
+  terms: 書籍ダウンロード資料には利用説明がある（https://www.storytellingwithdata.com/book/downloads）。ブログ記事固有の再利用条件は不明。
+  status: verified
+  note: 折れ線の対象データ、値軸の範囲、参照線、注記、予測と実測の表示差を確認。
+- id: i-swd-checklist
+  site: Storytelling with Data
+  title: a pre-publication checklist for effective data visualization
+  url: https://www.storytellingwithdata.com/blog/my-pre-publication-checklist-for-an-effective-graph
+  reviewed: 2026-12-03
+  categories:
+    - information
+    - data-visualization
+  kind: 著作者による公開解説
+  terms: 書籍ダウンロード資料には利用説明がある（https://www.storytellingwithdata.com/book/downloads）。ブログ記事固有の再利用条件は不明。
+  status: verified
+  note: 読み取りの要約と行動、直接ラベルと凡例、比較に適した並びの説明を確認。
+- id: i-data-to-viz-decision
+  site: From Data to Viz
+  title: About the Data to Viz Project
+  url: https://www.data-to-viz.com/about.html
+  reviewed: 2026-12-03
+  categories:
+    - data-visualization
+  kind: 著作者による形式選択ガイド
+  terms: 公開リポジトリ（https://github.com/holtzy/data_to_viz）のMITライセンスを確認。第三者データや素材の条件は別途確認が必要。
+  status: verified
+  note: 入力データの形式と可視化する目的を組み合わせて形式を選ぶ考え方を確認。
+- id: i-data-to-viz-axis
+  site: From Data to Viz
+  title: To cut or not to cut (the Y axis)
+  url: https://www.data-to-viz.com/caveat/cut_y_axis.html
+  reviewed: 2026-12-03
+  categories:
+    - data-visualization
+  kind: 著作者による公開解説
+  terms: 公開リポジトリ（https://github.com/holtzy/data_to_viz）のMITライセンスを確認。第三者データや素材の条件は別途確認が必要。
+  status: verified
+  note: 棒グラフの基準値を変えたときの歪みと代替案を確認。
+- id: i-data-to-viz-order
+  site: From Data to Viz
+  title: Why you should order your data
+  url: https://www.data-to-viz.com/caveat/order_data.html
+  reviewed: 2026-12-03
+  categories:
+    - data-visualization
+  kind: 著作者による公開解説
+  terms: 公開リポジトリ（https://github.com/holtzy/data_to_viz）のMITライセンスを確認。第三者データや素材の条件は別途確認が必要。
+  status: verified
+  note: 入力順と値順で、カテゴリの大小を比較しやすいかが変わる説明を確認。
+- id: i-data-to-viz-stacking
+  site: From Data to Viz
+  title: The issue with stacking
+  url: https://www.data-to-viz.com/caveat/stacking.html
+  reviewed: 2026-12-03
+  categories:
+    - data-visualization
+  kind: 著作者による公開解説
+  terms: 公開リポジトリ（https://github.com/holtzy/data_to_viz）のMITライセンスを確認。第三者データや素材の条件は別途確認が必要。
+  status: verified
+  note: 積み上げの基準位置が変わることで内訳の比較が難しくなる例と代替表現を確認。
+- id: i-digital-guide
+  site: デジタル庁
+  title: ダッシュボードデザインの実践ガイドブックとデザインテンプレート
+  url: https://www.digital.go.jp/resources/dashboard-guidebook
+  reviewed: 2026-12-03
+  categories:
+    - information
+    - data-visualization
+  kind: 政府公式配布ページ
+  terms: コピーライトポリシー（https://www.digital.go.jp/copyright-policy）に特記のない掲載コンテンツへのPDL1.0適用と出典記載方法がある。
+  status: verified
+  note: 正式版の発行日、配布資料、目的、活用例とテンプレートの案内を確認。
+- id: i-digital-guide-requirements
+  site: デジタル庁
+  title: ダッシュボードデザインの実践ガイドブック（2026年3月31日更新）第2・3章
+  url: https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/1948e3cd-736a-4378-9e31-039b08d11106/2a3a0ebc/20260331_resources_dashboard-guidebook_guidebook_02.pdf#page=1
+  reviewed: 2026-12-03
+  categories:
+    - information
+  kind: 政府公式ガイドPDF
+  terms: コピーライトポリシー（https://www.digital.go.jp/copyright-policy）にPDL1.0適用と出典記載の条件がある。本文にはデジタル庁の著作権表示がある。
+  status: verified
+  note: PDF本文の目的の定義（10ページ）、載せる情報の整理（17〜18ページ）を確認。
+- id: i-digital-guide-charts
+  site: デジタル庁
+  title: ダッシュボードデザインの実践ガイドブック（2026年3月31日更新）第4章
+  url: https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/1948e3cd-736a-4378-9e31-039b08d11106/2a3a0ebc/20260331_resources_dashboard-guidebook_guidebook_02.pdf#page=28
+  reviewed: 2026-12-03
+  categories:
+    - information
+    - data-visualization
+  kind: 政府公式ガイドPDF
+  terms: コピーライトポリシー（https://www.digital.go.jp/copyright-policy）にPDL1.0適用と出典記載の条件がある。本文にはデジタル庁の著作権表示がある。
+  status: verified
+  note: PDF本文の形式選択（30ページ）、定義と出典（41ページ）、タイトルと凡例（45〜46ページ）、ゼロ基準と色以外の識別（47ページ）を確認。
+- id: i-digital-guide-text
+  site: デジタル庁
+  title: ダッシュボードデザインの実践ガイドブック（2026年3月31日更新）代替テキスト
+  url: https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/1948e3cd-736a-4378-9e31-039b08d11106/e7f7ad2f/20260331_resources_dashboard-guidebook_guidebook_02.txt
+  reviewed: 2026-12-03
+  categories:
+    - information
+    - data-visualization
+  kind: 政府公式ガイド代替テキスト
+  terms: サイト共通のコピーライトポリシーは確認。ファイル内の個別表記は不明。
+  status: unverified
+  note: 公式配布ページのリンクを開いたが取得できなかった。同じ版のPDF本文を確認済み。
+- id: i-ons-choosing
+  site: Office for National Statistics
+  title: Choosing a chart type
+  url: https://service-manual.ons.gov.uk/data-visualisation/chart-types/choosing-a-chart-type
+  reviewed: 2026-12-03
+  categories:
+    - data-visualization
+  kind: 英国統計局公式ガイド
+  terms: ページ脚注に特記を除きOpen Government Licence v3.0と表記。
+  status: verified
+  note: 比較させたい関係による形式選択、基準のそろえ方と積み上げの用途を確認。
+- id: i-ons-axes
+  site: Office for National Statistics
+  title: Axes and gridlines
+  url: https://service-manual.ons.gov.uk/data-visualisation/guidance/axes-and-gridlines
+  reviewed: 2026-12-03
+  categories:
+    - data-visualization
+  kind: 英国統計局公式ガイド
+  terms: ページ脚注に特記を除きOpen Government Licence v3.0と表記。
+  status: verified
+  note: ゼロを含めない折れ線、比較図間で使う同一の軸尺度、比較基準を示す目盛りを確認。
+- id: i-ons-panels
+  site: Office for National Statistics
+  title: Small multiple charts
+  url: https://service-manual.ons.gov.uk/data-visualisation/chart-types/small-multiple-charts
+  reviewed: 2026-12-03
+  categories:
+    - data-visualization
+  kind: 英国統計局公式ガイド
+  terms: ページ脚注に特記を除きOpen Government Licence v3.0と表記。
+  status: verified
+  note: 並べた各パネルで使う共通の軸、指数への変換、比較しやすいグループ分けを確認。
+- id: i-ons-line
+  site: Office for National Statistics
+  title: Line chart
+  url: https://service-manual.ons.gov.uk/data-visualisation/chart-types/line-chart
+  reviewed: 2026-12-03
+  categories:
+    - data-visualization
+  kind: 英国統計局公式ガイド
+  terms: ページ脚注に特記を除きOpen Government Licence v3.0と表記。
+  status: verified
+  note: 時間幅が不規則なデータと欠測に対する表示、比較対象や出来事の補足を確認。
+- id: i-ons-uncertainty
+  site: Office for National Statistics
+  title: Showing uncertainty in charts
+  url: https://service-manual.ons.gov.uk/data-visualisation/guidance/showing-uncertainty-in-charts
+  reviewed: 2026-12-03
+  categories:
+    - data-visualization
+  kind: 英国統計局公式ガイド
+  terms: ページ脚注に特記を除きOpen Government Licence v3.0と表記。
+  status: verified
+  note: 不確かさを示すと解釈が変わる条件と、区間や帯の表現を確認。
+- id: i-eu-log-axis
+  site: data.europa.eu
+  title: Logarithmic scales
+  url: https://data.europa.eu/apps/data-visualisation-guide/logarithmic-scales
+  reviewed: 2026-12-03
+  categories:
+    - data-visualization
+  kind: EU公式ガイド
+  terms: eu academyの著作権表示を確認。ページ固有の再利用条件は不明。掲載作例には個別の出典がある。
+  status: verified
+  note: 対数目盛りの明示、倍率で読めるラベル、示したい変化と尺度の関係を確認。
+- id: w-wcag
+  site: W3C
+  title: Web Content Accessibility Guidelines (WCAG) 2.2
+  url: https://www.w3.org/TR/WCAG22/
+  reviewed: 2026-12-03
+  categories:
+    - accessibility
+  kind: W3C勧告
+  terms: W3C Document Licenseの適用を確認。 https://www.w3.org/copyright/document-license-2023/
+  status: verified
+  note: 文字・非文字、入力、フォーカス、意味、テキスト間隔の達成基準と適合レベルを確認。
+- id: w-contrast
+  site: W3C WAI
+  title: "Understanding SC 1.4.3: Contrast (Minimum)"
+  url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+  reviewed: 2026-12-03
+  categories:
+    - accessibility
+    - color
+  kind: 規格の非規範解説
+  terms: W3C著作権。個別転載条件の確認対象外。本文・図版の転載なし。
+  status: verified
+  note: 通常・大きな文字の比率、除外対象、閾値の扱いを確認。
+- id: w-nontext
+  site: W3C WAI
+  title: "Understanding SC 1.4.11: Non-text Contrast"
+  url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+  reviewed: 2026-12-03
+  categories:
+    - accessibility
+    - color
+  kind: 規格の非規範解説
+  terms: W3C著作権。個別転載条件の確認対象外。本文・図版の転載なし。
+  status: verified
+  note: 部品の識別用情報、図の必要部分、隣接色の条件を確認。
+- id: w-target
+  site: W3C WAI
+  title: "Understanding SC 2.5.8: Target Size (Minimum)"
+  url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+  reviewed: 2026-12-03
+  categories:
+    - accessibility
+  kind: 規格の非規範解説
+  terms: W3C著作権。個別転載条件の確認対象外。本文・図版の転載なし。
+  status: verified
+  note: 24 CSS pxと、円で確認する間隔例外を含む例外を確認。
+- id: w-wcag2ict
+  site: W3C
+  title: Guidance on Applying WCAG 2 to Non-Web Information and Communications Technologies (WCAG2ICT)
+  url: https://www.w3.org/TR/wcag2ict/
+  reviewed: 2026-12-03
+  categories:
+    - accessibility
+  kind: W3C Group Note
+  terms: W3C Document Licenseの適用を確認。 https://www.w3.org/copyright/document-license-2023/
+  status: verified
+  note: 非Web文書・ソフトウェアへ基準を読み替える際の補助文書。Webの規範に対する適合とは区別する。
+- id: w-motion
+  site: W3C WAI
+  title: "Understanding SC 2.3.3: Animation from Interactions"
+  url: https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html
+  reviewed: 2026-12-03
+  categories:
+    - accessibility
+  kind: 規格の非規範解説
+  terms: W3C著作権。個別転載条件の確認対象外。本文・図版の転載なし。
+  status: verified
+  note: AAA基準の適用範囲、無効化可能性と不可欠な動きの例外を確認。
+- id: w-apg-dialog
+  site: W3C WAI
+  title: Dialog (Modal) Pattern
+  url: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
+  reviewed: 2026-12-03
+  categories:
+    - accessibility
+    - components
+  kind: 公式実装ガイド
+  terms: フッターにWAIの許諾案内とpermissive licenseの記載あり。 https://www.w3.org/WAI/about/using-wai-material/
+  status: verified
+  note: フォーカスの移動、Tab循環、閉じる操作と名前・役割を確認。
+- id: w-alt
+  site: W3C WAI
+  title: An alt Decision Tree
+  url: https://www.w3.org/WAI/tutorials/images/decision-tree/
+  reviewed: 2026-12-03
+  categories:
+    - accessibility
+    - shapes
+  kind: 公式実装チュートリアル
+  terms: フッターにWAIの許諾案内とpermissive licenseの記載あり。 https://www.w3.org/WAI/about/using-wai-material/
+  status: verified
+  note: 情報・装飾・操作・複雑な図で代替の扱いが異なることを確認。

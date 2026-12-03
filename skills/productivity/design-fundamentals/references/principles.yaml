@@ -1,0 +1,130 @@
+category: principles
+rules:
+  - id: PRN-01
+    title: 関連する要素を近づける
+    principle: 近接した要素は、同じまとまりとして知覚されやすい。
+    rule: 見出しと対応する本文、ラベルと値、図とキャプションの間隔を、それぞれ隣のまとまりまでの間隔より小さくする。
+    rationale: 距離から対応関係が分かると、読み手がラベルや説明の参照先を取り違えにくい。
+    when: 繰り返し配置する見出し、数値、画像、入力欄などがあるとき。
+    targets: [slide, web, app, dashboard, document, diagram, chart]
+    exceptions: 行列や引き出し線が対応関係をすでに明示している場合は、その構造に合わせる。
+    severity: recommended
+    good: 図のすぐ下にキャプションを置き、次の図との間は広めに空ける。
+    bad: 前の図と次の図のちょうど中間にキャプションを置く。
+    fix: 対応する要素を先に組にし、組同士を離す。
+    verify:
+      method: hybrid
+      check: 対応する要素との距離と隣の要素との距離を比べ、見た目でも組が判別できることを確かめる。
+    sources: [f-laws-proximity, f-tsutawaru-layout, f-figma-ui]
+  - id: PRN-02
+    title: 関係に応じて基準線を揃える
+    principle: 共通の端やベースラインは、要素の関係と読む方向を伝える。
+    rule: 同じ列や段に属する要素を共通の端またはベースラインに揃え、別の役割の要素は配置上の違いが分かるようにする。
+    rationale: 目の移動先が予測しやすくなり、行や列を追いやすくなる。
+    when: 見出しと本文、複数行のラベル、比較する欄などを配置するとき。
+    targets: [slide, web, app, dashboard, document, diagram, chart]
+    exceptions: 短い表紙タイトルや中央を起点とする図は、構成に合う中央軸に揃える。
+    severity: recommended
+    good: 縦に並ぶ節見出しとその本文の開始位置を共通の基準線に揃える。
+    bad: 同じ階層の見出しが節ごとに数ミリずつ異なる位置から始まる。
+    fix: 文章の開始位置、列の端、文字のベースラインなど、関係ごとに共通の基準線を選ぶ。
+    verify:
+      method: hybrid
+      check: ガイドを当てて共通の軸を確認し、実際の表示でも読み始めの位置を見失わないか確認する。
+    sources: [f-tsutawaru-layout, f-figma-ui]
+  - id: PRN-03
+    title: 同じ役割には同じ見た目を使う
+    principle: 共通する視覚的な特徴は、同じ分類や役割を示す。
+    rule: 同じ階層の見出し、同じ種類の操作、同じ意味の状態表示に、それぞれ一貫した文字、形、位置のパターンを使う。
+    rationale: 既出のパターンを手がかりに、次に現れる要素の意味を予測できる。
+    when: 複数画面や複数ページに同じ機能や構成要素が繰り返し現れるとき。
+    targets: [slide, web, app, dashboard, document, diagram, chart]
+    exceptions: 注目を促す例外状態は、文言で状態を示したうえで、意図的に既存パターンと区別してよい。
+    severity: recommended
+    good: 設定画面の各セクションで、同じ用途の見出しに同じスタイルを使う。
+    bad: 同じ階層の見出しが、ある画面では下線、別の画面では強調色、さらに別の画面では小さい太字になっている。
+    fix: 役割と見た目の対応を整理し、同じ役割に共通スタイルを適用する。
+    verify:
+      method: hybrid
+      check: 同じ役割の要素を画面やページをまたいで抜き出し、用途に関係しないスタイル差がないか見比べる。
+    sources: [f-laws-similarity, f-ixdf-similarity, f-figma-consistency]
+  - id: PRN-04
+    title: 異なる意味には見分けられる差をつける
+    principle: はっきり区別できる外見の差は、意味や役割の違いを可視化する。
+    rule: 読み分けが必要な隣接要素には、太さ、形、枠、ラベルなど、閲覧条件に合った差を設ける。
+    rationale: 見た目が似た要素の差を探す負担が減り、異なる選択肢や状態を見分けやすくなる。
+    when: 同じ領域に違う役割の操作、比較対象、情報状態が並ぶとき。
+    targets: [slide, web, app, dashboard, document, diagram, chart]
+    exceptions: 意味も振る舞いも等価な選択肢を比較するときは、状況に応じて等しい見た目を保つ。
+    severity: recommended
+    good: フォームの確認画面で、「申請する」は塗りのボタン、「入力に戻る」はテキストボタンにする。
+    bad: 役割の異なる操作の見た目が、ほぼ同じ色味の背景の違いだけになっている。
+    fix: 役割が伝わるラベルを選び、背景の有無や枠などで外見も区別する。
+    verify:
+      method: visual
+      check: 画面や紙面を実際の大きさで見て、役割が異なる要素を瞬時に見分けられるか確かめる。
+    sources: [f-nng-visual, f-figma-ui]
+  - id: PRN-05
+    title: 重要度を視覚的な順序に反映する
+    principle: 大きさ、太さ、位置などの違いは、情報を読む順序を伝える。
+    rule: 主情報、補足情報、参照情報に優先順位をつけ、まず強調する要素と、その次に読ませる要素が分かるように整える。
+    rationale: 目に留まる順序と情報の重要度が揃うと、読み手が必要な内容に早く到達できる。
+    when: 強調したい要素が複数あるとき、または構成を一目で把握してほしいとき。
+    targets: [slide, web, app, dashboard, document, diagram, chart]
+    exceptions: 同じ重要度で比較する数値や候補には、同じ視覚上の重みを与える。
+    severity: recommended
+    good: 障害状況の画面で、現在の影響範囲を大きく表示し、集計条件をその下に置く。
+    bad: 影響範囲、集計条件、部署名をすべて同じ大きな太字で表示する。
+    fix: 最初に見るべき要素を定め、競合する補足のサイズや太さを調整する。
+    verify:
+      method: visual
+      check: 通常の閲覧条件で短時間見たとき、先に見えた要素と次に見えた要素が意図した順序に合うか確かめる。
+    sources: [f-figma-hierarchy, f-nng-visual]
+  - id: PRN-06
+    title: 読み手が得るべき情報を先に決める
+    principle: 視覚的な構成は、読み手の目的と利用状況に合わせる。
+    rule: ページ、画面、スライド、図ごとに、読み手が最初に理解することか次に取る行動を一文で定め、コンテンツの選択と順序に反映する。
+    rationale: 伝えたいことが定まると、何を上に置くか、何を詳しく説明するかを判断できる。
+    when: 新規作成時、または要素の多い画面や資料を整理するとき。
+    targets: [slide, web, app, dashboard, document, diagram, chart]
+    exceptions: 参照用途で入口が複数あるときは、目的別の入口を用意し、それぞれで読み手が得る情報を定める。
+    severity: recommended
+    good: 在庫管理画面の先頭に、担当者が対応する「発注が必要な商品」を置く。
+    bad: 在庫管理画面の先頭に、利用頻度の低い倉庫基本情報を大きく置く。
+    fix: 読み手、使う場面、その場で行う判断を言語化し、判断に使う要素から並べ直す。
+    verify:
+      method: visual
+      check: 想定読者が表示の冒頭を見て、この場で分かることか次に行うことを説明できるか確かめる。
+    sources: [f-figma-hierarchy]
+  - id: PRN-07
+    title: 必要なまとまりだけを境界で示す
+    principle: 同じ境界や背景に含まれる要素は、ひとまとまりに見える。
+    rule: 間隔だけで所属が伝わりにくい場合は、共通の背景や枠で対象の範囲を示す。
+    rationale: 要素が入り組んでいても、同じ単位として扱う情報の範囲が分かる。
+    when: カード、設定項目、比較パネルなどでグループの境界を説明するとき。
+    targets: [slide, web, app, dashboard, document, diagram]
+    exceptions: 間隔や明確な見出しだけで所属が伝わる場合は、その手がかりを使う。
+    severity: recommended
+    good: 配送方法の名前、料金、到着見込みを一つの領域に収め、それぞれの配送方法を比較できるようにする。
+    bad: 配送方法の名前だけが囲われ、同じ選択肢に属する料金と到着見込みが別の枠に入っている。
+    fix: 枠や背景の対象範囲を、読み手が一緒に判断する要素に合わせる。
+    verify:
+      method: visual
+      check: 枠や背景を見て想定したまとまりを指し示せるか、入れ子の境界が所属を曖昧にしていないか確認する。
+    sources: [f-laws-region, f-tsutawaru-layout]
+  - id: PRN-08
+    title: 画面全体の視覚的な重みを配分する
+    principle: 面積、密度、濃淡、色などの重みが、全体の安定感と注目位置を左右する。
+    rule: 画面や紙面の全体を見て、重い要素が意図した位置にあり、補助要素の集まりが主情報の邪魔をしていないか確認する。
+    rationale: 個々の要素の見栄えが揃っていても、情報が片側に集中すると意図した箇所へ視線が向かいにくい。
+    when: 大きな図、濃い面、複数の情報群を同時に置くとき。
+    targets: [slide, web, app, dashboard, document, diagram, chart]
+    exceptions: 扉や発表の導入で意図的に片側へ視線を集める場合は、非対称のままでよい。
+    severity: recommended
+    good: 左側に大きな写真を置き、右側の結論と説明が同時に見える幅と余白を確保する。
+    bad: 内容よりも欄外の濃い帯が強く目立ち、片側に不要な重さが集中している。
+    fix: 濃い面の面積や濃さを調整し、必要に応じて要素の位置や空間配分を見直す。
+    verify:
+      method: visual
+      check: 全体を縮小して眺め、先に目が行く位置と重みの偏りが構成意図に合うか確かめる。
+    sources: [f-nng-visual, f-figma-ui]

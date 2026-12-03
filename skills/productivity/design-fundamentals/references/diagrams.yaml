@@ -1,0 +1,130 @@
+category: diagrams
+rules:
+  - id: DIA-01
+    title: 業務フローは開始点・分岐・到達先を示す
+    principle: 図の指示だけで次の手順を選べるようにする
+    rule: 開始と終了を示し、各工程を動作で書く。分岐する矢印に判断条件を付け、戻りや中断の到達先も明示する。
+    rationale: 矢印の移動先と選ぶ条件を一緒に読めると、通常時も例外時も手順を再現できる。
+    when: 作業手順や申請の処理経路を説明するとき。
+    targets: [diagram, slide, document, web, app]
+    exceptions: 一方向の概略図で全工程を展開する必要がない場合は、主要な始点と終点を示し、例外の詳細へ案内してよい。
+    severity: recommended
+    good: 「資料がそろった」から審査へ、「不足あり」から差し戻し連絡へ進む。
+    bad: 審査の箱から二方向へ線が伸びるが、どちらを通る条件か分からない。
+    fix: 工程図を実際の手順と照合し、分岐の条件と各経路の行き先を矢印に沿って補う。
+    verify:
+      method: hybrid
+      check: 開始点から通常経路と主要な例外経路をたどり、各分岐で次の行き先を一意に選べるか確認する。
+    sources: [i-catalogue-flow, i-tsutawaru-diagram, i-powerpoint-flow]
+  - id: DIA-02
+    title: システム図は範囲と接続内容を示す
+    principle: 読者が構成要素の責務と境界を把握できるようにする
+    rule: 対象範囲、主要な構成要素、範囲外の主体を示し、主要な接続に方向とやり取りの内容を付ける。
+    rationale: 構成要素を並べるだけでは、どこまでが対象で、何をどこに渡すか判断できない。
+    when: システム、サービス、設備の構成や連携を説明するとき。
+    targets: [diagram, slide, document, web]
+    exceptions: 用語の定義や詳しい構成図が別にある場合は、概要図には連携を理解するために必要な要素を残す。
+    severity: recommended
+    good: 配送システムの境界内に進捗管理を置き、境界外の配送会社へ「出荷依頼」を送る矢印を付ける。
+    bad: 社内サービスと外部事業者の境界がなく、「連携」の矢印で全てを結ぶ。
+    fix: 図の対象を決めて境界に名前を付け、接続ごとに図が扱うデータや操作を確認して記述する。
+    verify:
+      method: hybrid
+      check: 代表的な接続を一つ選び、図から送信元、受信先、接続内容、境界をまたぐかどうかを答えられるか確認する。
+    sources: [i-microsoft-diagrams]
+  - id: DIA-03
+    title: シーケンス図で送信者・受信者・順序を追えるようにする
+    principle: 参加者間で起こる出来事を時間順に記述する
+    rule: 一つの場面を選び、参加者を並べて各メッセージの発信者、受信者、内容、発生順を示す。判断に関わる待ちや失敗も明記する。
+    rationale: 同じ構成でも、どの応答を待つかによって結果と障害の起き方が変わる。
+    when: 通知、決済、予約など、複数の参加者のやり取りを説明するとき。
+    targets: [diagram, slide, document, web]
+    exceptions: 概要向けには主経路に絞ってよい。例外が結論に関わる場合は分岐を描くか対応する図へ案内する。
+    severity: recommended
+    good: 「予約を仮確保」「決済を依頼」「決済結果を受信」「確定メール送信」を送受信先とともに順に示す。
+    bad: 決済結果より上に確定メールを配置しているが、実際にどちらが先か読み取れない。
+    fix: 一つの場面について出来事を時系列で書き出し、図の矢印に当てはめる。
+    verify:
+      method: hybrid
+      check: 上から順にやり取りを読み、実際の順序と一致し、待つ応答と後続の処理を特定できるか確かめる。
+    sources: [i-microsoft-diagrams]
+  - id: DIA-04
+    title: 関係図では線の意味を区別する
+    principle: 結び付きの種類と向きを読み取れるようにする
+    rule: 各線に関係の名前を付けるか、種類ごとに線の形と凡例を決める。方向のある関係には起点と終点が分かる矢印を付ける。
+    rationale: 委託、共有、依存などを一律の線で結ぶと、実際とは異なる関係を読み取られる。
+    when: 組織間、機能間、用語間など複数の結び付きを示すとき。
+    targets: [diagram, slide, document, web]
+    exceptions: 全ての線が同じ意味なら、その意味を図の説明に一度書けばよい。
+    severity: recommended
+    good: 発注者から受託者への線に「作業を委託」、共同の設備との無向線に「共同利用」と記す。
+    bad: 同じ形の矢印を委託、報告、共同作業の三つに使い、意味の説明を付けない。
+    fix: 関係の種類と向きを一覧にし、ラベルを付けて線の交差で接続先が紛らわしい箇所を直す。
+    verify:
+      method: visual
+      check: 任意の線を選び、両端、向きの有無、関係の種類を一意に読み取れるか確認する。
+    sources: [i-catalogue-network, i-microsoft-diagrams, i-tsutawaru-diagram]
+  - id: DIA-05
+    title: 階層図の枝は何の親子関係かを明らかにする
+    principle: 親子の各段に同じ分類の意味を保つ
+    rule: 起点を示し、枝が所属、内訳、分解のどれを指すか説明する。一つの親から出る項目には同じ分類基準を使う。
+    rationale: 階層と役割、量、時系列を混ぜると、枝を下るたびに意味が変わり全体を把握しにくくなる。
+    when: 組織構造、概念の分類、KPIや費用の内訳を示すとき。
+    targets: [diagram, slide, document, web]
+    exceptions: 複数の親を持つことが本質的な分類は、関係図にするか、共有項目であることを明示する。
+    severity: recommended
+    good: 運営費の下に人件費、設備費、委託費を置き、設備費の下に保守費と賃借費を置く。
+    bad: 設備費の直下に保守費、来年度、保守担当者を同列で並べる。
+    fix: 各枝を文章に直し、親子をつなぐ意味が変わった箇所は図を分けるか見出しで区切る。
+    verify:
+      method: hybrid
+      check: 一つの親の直下を任意に選び、全てを同じ分類基準で説明できるか確認する。
+    sources: [i-catalogue-tree, i-powerpoint-shapes]
+  - id: DIA-06
+    title: 時間図では間隔が期間を表すか明示する
+    principle: 出来事の順序と経過した時間を区別できるようにする
+    rule: 経過時間や期間を比較する図では日付・時間単位を示し、軸上の距離を実際の時間に対応させる。順序だけの図では順序図であることを示す。
+    rationale: 間隔の意味が曖昧だと、読者は期間の長さや余裕を誤って判断する。
+    when: 沿革、ロードマップ、イベントの履歴、工程の期間を示すとき。
+    targets: [diagram, slide, document, web, dashboard]
+    exceptions: 長期の空白を縮める場合は、軸の省略位置を表示し、区間をまたぐ長さがそのまま期間の差にならないことを伝える。
+    severity: recommended
+    good: 日付軸上で一週間と一か月の工程の棒を異なる長さで描く。
+    bad: 検討にかかる二日間と開発にかかる三か月間を同じ長さで描き、所要時間の比較に使う。
+    fix: 図の目的を順序の説明か期間の比較か決め、順序の注記を付けるか時間軸で描き直す。
+    verify:
+      method: hybrid
+      check: 実際の日付差と図上の距離を任意の二区間で照合する。順序図では間隔の意味が本文から分かるか確認する。
+    sources: [i-catalogue-timeline, i-powerpoint-shapes]
+  - id: DIA-07
+    title: マトリクスの軸と判定基準を定義する
+    principle: 読者が配置の根拠を説明できるようにする
+    rule: 両軸に比較の観点と方向または分類名を付け、境界が判断を変える場合は閾値や分類条件も書く。
+    rationale: 軸や境界に意味がなければ、同じ象限に入った理由や、境界に近い項目の扱いが曖昧になる。
+    when: 二つの観点で項目を分類し、優先順位や位置づけの議論をするとき。
+    targets: [diagram, slide, document, web, dashboard]
+    exceptions: 定性的な分類では、数値目盛りの代わりに判断基準と判断主体を示せる。
+    severity: recommended
+    good: 効果は短縮時間、工数は延べ作業日数とし、5時間以上・3人日以内の交差に優先候補を置く。
+    bad: 軸の両端に「高・低」だけを書き、各項目が入る象限の根拠が分からない。
+    fix: 軸の定義と閾値を書き、各項目を基準に照らして置き直す。
+    verify:
+      method: hybrid
+      check: 任意の項目について、行・列または象限への配置を図中の基準から説明できるか確認する。
+    sources: [i-powerpoint-matrix]
+  - id: DIA-08
+    title: 概念図は問いと関係を言葉にする
+    principle: 形が伝える概念上のつながりを説明できるようにする
+    rule: 図で答える問いを定め、必要な概念と関係を選ぶ。因果、包含、例示は言葉で区別し、形や距離に意味を持たせる場合はその意味を示す。
+    rationale: 同じ箱や矢印でも意味は読み手によって異なり、仮説が確定事項に見えることがある。
+    when: 文章だけでは全体像や概念同士の関係を追いにくいとき。
+    targets: [diagram, slide, document, web]
+    exceptions: 発散的なアイデア出しでは連想で結んでよい。共有時にマインドマップであることを伝える。
+    severity: recommended
+    good: 「継続率が落ちる背景」を中心に、観測した事実と検証中の要因をラベルで区別する。
+    bad: 関連が見つかった二つの要素を無注釈の矢印で結び、原因と結果のように見せる。
+    fix: 図から読み取れる各関係を文章にし、確認できた範囲に合わせて線とラベルを書き換える。
+    verify:
+      method: visual
+      check: 読者が主要な関係とその確からしさを文章にでき、図の意図と一致するか確かめる。
+    sources: [i-tsutawaru-diagram, i-catalogue-brainstorm]

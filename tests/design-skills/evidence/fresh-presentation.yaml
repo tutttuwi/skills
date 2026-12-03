@@ -1,0 +1,11 @@
+presentation:
+  purpose: executive
+  audience: 施設責任者
+  objective: 7月22日から来館予約フォームを3窓口目で試験導入するか決める
+  preset: flexible
+  theme: paper-ink
+  language: ja
+  aspect_ratio: "16:9"
+  preferred_layouts:
+    - D01
+    - L01

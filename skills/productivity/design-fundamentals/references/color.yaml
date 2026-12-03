@@ -1,0 +1,114 @@
+category: color
+rules:
+  - id: COL-01
+    title: 色の役割を揃える
+    principle: 同じ意味は同じ色の役割で伝える。
+    rule: 成功・注意・失敗・選択・操作など、実際に使う意味を洗い出し、画面やページをまたいで対応を揃える。テーマが変わっても色の役割は維持する。
+    rationale: 先に読んだページや使った画面で覚えた意味を、その後も使える。
+    when: 複数の状態、操作、系列を色分けする。
+    targets: [slide, web, app, dashboard, document, diagram, chart]
+    exceptions: 意味の対応が資料やロケールによって変わる場合は、その範囲で一貫させ、凡例やラベルで明示する。
+    severity: recommended
+    good: 複数の管理画面で、処理失敗には同じエラー用の色と「失敗」ラベルを使う。
+    bad: 同じ画面で、注意を表す橙をクリックできる見出しにも多用する。
+    fix: 成功・注意・失敗・選択・操作の色を一覧にして、意味が衝突する箇所から割り当てを見直す。
+    verify:
+      method: hybrid
+      check: 同じ意味の要素を複数のページや状態で照合し、配色の対応のずれと、隣接する役割間の混同を調べる。
+    sources: [u-apple-color, u-dads-color]
+  - id: COL-02
+    title: 必須情報に色以外の手掛かりを付ける
+    principle: 色を識別できることを、意味を読み取る前提にしない。
+    rule: 色で伝える状態、操作対象、系列や分類に、文字、形、線種、パターンなど、同じ意味を示す手掛かりを併用する。
+    rationale: 色覚の違いやモノクロ表示があっても、情報や操作の区別を保てる。
+    when: 色の違いから判断してもらうことがある。
+    targets: [slide, web, app, dashboard, document, diagram, chart]
+    exceptions: 意味を担わない純粋な装飾は対象外。
+    severity: mandatory
+    good: 入力エラーに具体的なメッセージを添え、折れ線には系列名と異なる線種を添える。
+    bad: 表のセルを緑と赤で塗り分けるだけで、利用可否を伝える。
+    fix: セルに「利用可」「利用不可」を表示する。系列には直接ラベル、線種、または凡例と対応する記号を追加する。
+    verify:
+      method: visual
+      check: 色の差を取り除いた表示でも、値の属する系列、状態、操作可能箇所をそれぞれ特定できるか確認する。
+    sources: [u-apple-color, u-dads-color-a11y, u-tsutawaru-cud]
+  - id: COL-03
+    title: 前景色と背景色を組で定義する
+    principle: 色の見え方は重なる面と表示環境の組み合わせで決まる。
+    rule: 文字とアイコンの色は、載せる背景と組で指定する。複数テーマがある場合は各テーマで組を定義し、選択時などの背景が変わる状態にも割り当てる。
+    rationale: 前景と背景を別々に決めると、テーマや状態が切り替わったときに読みにくい組み合わせが生まれやすい。
+    when: 文字やアイコンを複数の面、テーマ、操作状態で使用する。
+    targets: [slide, web, app, dashboard, document, diagram, chart]
+    exceptions: 標準の部品が組を提供する場合はその組を使い、変更を加えた箇所と実際に表示する状態を確認する。
+    severity: recommended
+    good: 選択した行には選択面用の背景色と文字色を一緒に適用し、ダークテーマにも対応する組を用意する。
+    bad: ダークテーマでも入力欄だけライトテーマの背景を保ったまま、文字色を一律で明るくする。
+    fix: 使用中の面と状態を列挙し、各面に対応する前景色を指定してレンダリングを確認する。
+    verify:
+      method: hybrid
+      check: 各テーマと状態で実際に組になる色を抽出し、未指定の組や意図しない組がないか確認する。コントラストの判定はアクセシビリティの基準に従う。
+    sources: [u-material-roles, u-apple-color, u-dads-color-a11y]
+  - id: COL-04
+    title: 強調色を優先事項に使う
+    principle: 色の目立ち方で、読む順序や次の行動を伝える。
+    rule: 背景や補足情報の色は控えめにし、最初に見るべき要点や主操作に目立つ色を割り当てる。
+    rationale: 複数箇所が同じ強さで目立つと、目的の情報を見つけるのに時間がかかる。
+    when: 要素の優先順位を色でも表したい。
+    targets: [slide, web, app, dashboard, document, diagram, chart]
+    exceptions: 複数の系列を同等に比較する場面では、いずれかを強調する必要はない。
+    severity: recommended
+    good: 売上報告では、本文や補助線の色を抑え、説明対象の期間にだけ強調色を使う。
+    bad: 各見出し、脚注、補助線、注目データがすべて強い色で競う。
+    fix: その画面やページの優先事項を定め、役割上必要な配色を残しながら、補助要素の彩度や面積を抑える。
+    verify:
+      method: visual
+      check: 全体を一目見たときに先に目を引く箇所を挙げ、意図した要点や主操作と一致しているか確認する。
+    sources: [u-material-roles, u-tsutawaru-color]
+  - id: COL-05
+    title: 色覚の違いによる見分けやすさを確認する
+    principle: 色見本で離れて見える配色も、実際に隣接すると区別が難しくなることがある。
+    rule: 状態色や系列色を選ぶときは、実際の背景・線幅・記号サイズで、対象となる色覚のシミュレーションを確認する。混同する箇所は明度差や境界も調整する。
+    rationale: 色による案内が機能すると、文字や形の手掛かりを毎回探す負担が減る。
+    when: 色分けが読み取りを補助する状態表示、図解、グラフ、マップがある。
+    targets: [slide, web, app, dashboard, document, diagram, chart]
+    exceptions: 色の正確な再現が必要な写真やデータは、原色を保って補足図、凡例、別チャンネルなどを添えられる。
+    severity: recommended
+    good: 隣接する折れ線を色覚シミュレーションで確認し、見分けにくい色の明度を調整した上で線種も変える。
+    bad: パレットの色見本だけを見て、交差する細い線も識別できると判断する。
+    fix: 実際の出力で色が近づく場所を特定し、明度や境界を調整してから COL-02 の手掛かりを確認する。
+    verify:
+      method: visual
+      check: 関連する色覚シミュレーションで、隣接箇所や線の交差部の区別を確認する。
+    sources: [u-dads-color-a11y, u-tsutawaru-cud]
+  - id: COL-06
+    title: 実際の出力条件で配色を確認する
+    principle: 閲覧機器や出力方法が変わると色と階層の見え方も変わる。
+    rule: 想定される投影、印刷、閲覧機器で配色を確認する。白黒配布やコピーが想定される場合は、白黒の成果物そのものを確認する。
+    rationale: 編集画面で分かれて見えた薄い塗り、線、文字が、投影やコピーで同化することがある。
+    when: 投影、印刷、コピー、画面共有、複数機器での閲覧を予定している。
+    targets: [slide, web, app, dashboard, document, diagram, chart]
+    exceptions: 実機や会場を使える前は想定に近い条件で検証し、未確認の条件を記録する。
+    severity: recommended
+    good: 投影用の工程図を会場の後方から確認する。白黒配布版では、工程の区切りと参照線が識別できることを確認する。
+    bad: 編集用モニターの拡大表示で判断し、印刷で消える薄い補助線に読み取りを依存させる。
+    fix: 判別しにくい箇所の明度差、線幅、ラベルを調整する。必要なら配布先に合わせた出力を用意する。
+    verify:
+      method: visual
+      check: 実際の出力寸法と閲覧距離で、文字、線、注目箇所、グループの境界を識別できるか確認する。
+    sources: [u-apple-color, u-tsutawaru-cud]
+  - id: COL-07
+    title: 利用地域で色の意味を確かめる
+    principle: 色の連想は利用者の文化や分野の慣習に左右される。
+    rule: 状態や増減を表す色は、対象地域と業務分野で期待される意味を確認する。色の対応が変わる場合も、言葉や記号で意味を明示する。
+    rationale: 使い慣れた配色との食い違いは、一見したときの解釈を逆転させる場合がある。
+    when: 複数地域で配布する、または既存の慣習がある分野で使う。
+    targets: [slide, web, app, dashboard, document, diagram, chart]
+    exceptions: 既存の製品や規格で対応が決まっている場合は、それに合わせて凡例やラベルを用意する。
+    severity: recommended
+    good: 取引レポートに増減の符号と項目名を表示し、利用地域の取引サービスの慣習に合わせて色を確認する。
+    bad: 赤字の数値だけを示し、誰もが同じ方向の変化として読むと想定する。
+    fix: 増減や状態を符号や文字で明示し、ロケールごとに配色が適切か確認する。
+    verify:
+      method: visual
+      check: 対象地域の製品や担当者と見比べ、色とラベルから想定どおりの意味を判断できるか確認する。
+    sources: [u-apple-color]

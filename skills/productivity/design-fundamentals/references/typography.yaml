@@ -1,0 +1,130 @@
+category: typography
+rules:
+  - id: TYP-01
+    title: 本文の読みやすさから文字サイズを決める
+    principle: 本文の見かけの大きさと線の太さは、読む距離と出力条件に左右される。
+    rule: 本文を想定する端末、投影距離、印刷寸法で試し、本文が読める大きさと太さを定めてから、見出しと注記の文字サイズを決める。
+    rationale: 同じ指定サイズでも、書体、画面、閲覧距離によって読める大きさは変わる。
+    when: 本文が複数行あるとき、または印刷や投影を含む複数の媒体に出すとき。
+    targets: [slide, web, app, dashboard, document, diagram, chart]
+    exceptions: 拡大して詳しく読む媒体でも、通常表示で読み進めるための見出しと視点の手がかりを確保する。
+    severity: recommended
+    good: 会場の後方から投影した本文を確認し、入り切らない説明を次のスライドに分ける。
+    bad: 作成画面の拡大表示だけで確認し、必要な説明を詰め込むために本文を一律に小さくする。
+    fix: 最も厳しい想定条件で本文を表示し、読みにくい場合は内容、配置、書体、サイズを調整する。
+    verify:
+      method: visual
+      check: 想定する端末、紙面、会場距離で、代表的な本文と注記を読み取れるか確認する。
+    sources: [f-tsutawaru-text, f-butterick-body, f-figma-hierarchy]
+  - id: TYP-02
+    title: 文字スタイルを役割ごとに決める
+    principle: 文字のサイズとウェイトの反復で、構造が分かる。
+    rule: 見出し、本文、補足などの役割ごとに文字スタイルを定め、役割の違いが出るようサイズやウェイトを選ぶ。
+    rationale: 文字の組み合わせが揃うと、読み手は新しい章でも同じ視覚パターンから構造を把握できる。
+    when: タイトル、節見出し、本文、注記が複数ある成果物を作るとき。
+    targets: [slide, web, app, dashboard, document, diagram, chart]
+    exceptions: 一つの用途しかない短いラベルでは、必要な文字スタイルだけを使う。
+    severity: recommended
+    good: 節見出しと本文をそれぞれ一つのスタイルに割り当て、注記は独立したスタイルで表す。
+    bad: 同じ階層の節見出しの書体やポイント数を、各ページで空き具合に応じて個別に変える。
+    fix: 文字の役割を洗い出して既存のスタイルに割り当て、足りない役割だけを追加する。
+    verify:
+      method: hybrid
+      check: スタイルの割り当てを調べ、出力を見たときにも節の階層と本文の境目が分かるか確かめる。
+    sources: [f-tsutawaru-fonts, f-figma-consistency, f-nng-visual]
+  - id: TYP-03
+    title: 次の行を見失わない本文幅にする
+    principle: 行の長さは、次の行の先頭へ視線を戻しやすいかどうかに影響する。
+    rule: 複数行の説明文は、対象言語や書体に合わせて行の長さを調整し、広い画面でも読みやすい本文幅を保つ。
+    rationale: 過度に長い行は次の行を見失いやすく、細すぎる段は改行が増えて内容を追いにくい。
+    when: 長文の段落、説明欄、注釈文などを配置するとき。
+    targets: [slide, web, app, dashboard, document]
+    exceptions: 表のセル、見出し、固定幅の引用、コードには、それぞれの用途に合った幅を選ぶ。
+    severity: recommended
+    good: 広い画面では説明文の列幅に上限を設け、狭い画面では使える幅に合わせて折り返す。
+    bad: 大型モニターで段落の一行がウィンドウいっぱいまで伸び、次の行を探すのに視線を大きく戻す。
+    fix: 段落の幅を整え、複数の画面幅で代表的な和文と欧文を実際に読む。
+    verify:
+      method: visual
+      check: 狭い幅と広い幅で代表的な段落を読み、行の始めに戻りやすく、細かすぎる改行が続いていないか確認する。
+    sources: [f-tsutawaru-text, f-butterick-body]
+  - id: TYP-04
+    title: 行間で行を追いやすくする
+    principle: 行間は、上下の文字を区別しつつ、一つの段落として読める幅に調整する。
+    rule: 本文の行間は複数行を表示して決め、書体、文字サイズ、行長が変わる場合は実際の出力で見直す。
+    rationale: 行間が狭いと上下が干渉し、広すぎると行同士のつながりが弱まる。
+    when: 複数行の本文、説明、吹き出しを組むとき。
+    targets: [slide, web, app, dashboard, document, diagram, chart]
+    exceptions: 一行の数字表示や短い見出しには、前後の内容やコンポーネントに合う行高を使う。
+    severity: recommended
+    good: 二行以上の本文を並べて調整し、狭い端末で日本語と英数字が混ざっても行が追えることを確かめる。
+    bad: 本文を枠に収めるため、どの文字サイズでも行高を同じ固定値にする。
+    fix: まず段落の行間を見直し、収まらない場合は領域の高さや文章量を調整する。
+    verify:
+      method: visual
+      check: 行が重ならず、連続する行を一つの段落として自然に読めるか複数行のサンプルで確認する。
+    sources: [f-tsutawaru-text, f-butterick-body]
+  - id: TYP-05
+    title: 和文と欧文の字面を揃える
+    principle: 同じ指定サイズでも、和文と欧文の見かけの大きさや位置は異なる。
+    rule: 和文に英語や数字が混ざる場合は、代表的な混在文で字面の大きさ、ウェイト、ベースラインの釣り合いを確かめる。
+    rationale: 文字種が変わるたびに太さや高さが大きく変わると、意図しない強調が生まれ、読みにくくなる。
+    when: 日本語の説明、見出し、ラベルに英単語、製品名、数字が含まれるとき。
+    targets: [slide, web, app, dashboard, document, diagram, chart]
+    exceptions: コードや識別子など区別したい文字列は、その役割を示すスタイルを使う。
+    severity: recommended
+    good: 同じ行に「API の応答時間は 120 ms」と表示し、英数字が浮いたり極端に細くなったりしない書体で仕上げる。
+    bad: 日本語部分の太さは維持したまま、フォールバックした英数字だけが極端に小さく細く表示される。
+    fix: まず日本語書体に含まれる欧文を試し、必要に応じて字面と太さが近い欧文書体を選ぶ。
+    verify:
+      method: visual
+      check: 実機やPDFで日本語、英大文字と小文字、数字が混ざる文字列を見て、意図しない大きさや位置の差を確かめる。
+    sources: [f-tsutawaru-fonts, f-jlreq-mixed]
+  - id: TYP-06
+    title: 日本語の句読点と括弧の扱いを揃える
+    principle: 約物の種類と改行位置には、文の構造を伝える働きがある。
+    rule: 和文の句読点と括弧は媒体内で表記を揃え、閉じ括弧や句読点が行頭、開き括弧が行末に孤立する箇所を確認する。
+    rationale: 約物が所属する文や語から離れると、読みの区切りを取り違えやすい。
+    when: 日本語の段落、短いタイトル、引用、折り返すラベルを組むとき。
+    targets: [slide, web, app, dashboard, document, diagram, chart]
+    exceptions: 引用原文、コード、固有名は原表記を優先する。ぶら下げ組みなど媒体の組版規定がある場合はその規定に従う。
+    severity: recommended
+    good: 本文で「、」「。」と全角の丸括弧を一貫して使い、画面幅が変わっても閉じ括弧が次行に残らない。
+    bad: 同じ段落で句点の表記が揺れ、固定改行によって次の行の先頭に閉じ括弧が残る。
+    fix: 文書の表記方針に揃え、組版機能で禁則処理を行い、固定レイアウトでは問題箇所の文言や幅を調整する。
+    verify:
+      method: hybrid
+      check: 表記の混在箇所を検索し、出力結果の行頭と行末を確認する。
+    sources: [f-tsutawaru-punctuation, f-jlreq-breaks]
+  - id: TYP-07
+    title: 数値と単位の対応を明確にする
+    principle: 数値は、単位と適用範囲が明らかになって初めて比較や判断に使える。
+    rule: 数値に適用される単位を近くに明示し、同種の値の表記を揃える。SI の記法を採る場合は、規定の例外を除いて数値と単位記号の間を空ける。
+    rationale: 単位や倍率の読み違いを防ぎ、同じ指標の値を比較しやすくする。
+    when: 測定値、KPI、表、凡例、軸ラベルを表示するとき。
+    targets: [slide, web, app, dashboard, document, diagram, chart]
+    exceptions: 表や軸で全値が同じ単位なら、列見出しや軸ラベルに単位をまとめてよい。SI の平面角の度・分・秒の記号は数値に続ける。
+    severity: recommended
+    good: 本文で「24 °C」と表記し、単位が共通の表では「気温（°C）」を列見出しに置く。
+    bad: 「最高 24、最低 18」と表示し、摂氏か華氏かが見出しや周辺にも書かれていない。
+    fix: 指標ごとの単位と適用範囲を確認し、括弧付き見出しや値の隣に入れる。意味を保ったまま同じ記法に揃える。
+    verify:
+      method: hybrid
+      check: 数値ごとに単位と倍率を特定でき、適用される表記規定に合うか確認する。
+    sources: [f-tsutawaru-punctuation, f-bipm-units]
+  - id: TYP-08
+    title: 段落と箇条書きの区切りを明示する
+    principle: 段落の区切りと箇条書きの字下げは、話題と項目の境界を示す。
+    rule: 段落には役割に合う間隔または字下げを使い、複数行にわたる箇条書きの続きは項目の本文開始位置に揃える。
+    rationale: どこで話題や項目が切り替わるかが分かり、拾い読みでも読み違えにくい。
+    when: 連続する段落や複数行になり得る箇条書きを配置するとき。
+    targets: [slide, web, app, dashboard, document]
+    exceptions: 脚注や索引などに既定の組版がある場合は、項目境界が伝わる既定スタイルを使う。
+    severity: recommended
+    good: 項目の二行目が行頭記号の右で本文と揃い、新しい項目だけが行頭記号から始まる。
+    bad: 一つの項目の折り返しが行頭記号の真下に置かれ、別の項目のように読める。
+    fix: 段落とリストの書式を適用し、スペースや手入力の改行で整えた箇所を設定による字下げに置き換える。
+    verify:
+      method: hybrid
+      check: 複数行の項目と隣接する段落を使い、続きの行と新しい項目を見分けられるか確認する。
+    sources: [f-tsutawaru-paragraphs]

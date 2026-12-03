@@ -1,0 +1,114 @@
+category: layout
+rules:
+  - id: LAY-01
+    title: 外周に読める余白を取る
+    principle: 外周の余白が、内容と表示範囲の境界を分ける。
+    rule: 重要な文字、図、操作を、投影や印刷の端、画面の端、端末の安全領域から離す。
+    rationale: 内容が窮屈に見えるのを防ぎ、切り落としや端末による隠れを避けやすい。
+    when: 表示面や紙面の端に近い位置へ内容を配置するとき。
+    targets: [slide, web, app, dashboard, document, diagram, chart]
+    exceptions: 断ち切りの背景や写真は端まで伸ばしてよい。理解に必要な内容は出力範囲で見える位置に置く。
+    severity: recommended
+    good: スライドの背景色だけを端まで伸ばし、見出しと注記は外周の共通マージンの内側に配置する。
+    bad: ページ下部の重要な注記が投影時にスクリーン外へはみ出す。
+    fix: 出力の可視領域から必要な外周の余白を定め、残りの領域で情報量と配置を調整する。
+    verify:
+      method: hybrid
+      check: ガイドや安全領域と照合し、端末、印刷、投影などの実際の出力で重要な内容が切れていないか確認する。
+    sources: [f-tsutawaru-layout, f-refactoring-space]
+  - id: LAY-02
+    title: 枠内の余白を内容に合わせる
+    principle: 枠と内容の間隔が、入れ物と中身の区別を明確にする。
+    rule: カード、ボタン、図の囲みなどに内側の余白を設け、内容の長さや行数が増えても内縁に触れないようにする。
+    rationale: 文字と枠が近づきすぎると図形が干渉し、文字列や枠の範囲を読み取りにくい。
+    when: 文字や図を、境界線または背景を持つ領域に配置するとき。
+    targets: [slide, web, app, dashboard, document, diagram, chart]
+    exceptions: カード上部から断ち切る画像など、輪郭まで接することを意図した面はその役割に合う配置にする。
+    severity: recommended
+    good: 説明文が二行に増えても、カードが伸びて上下の余白を保つ。
+    bad: 長いラベルの末尾がボタンの枠に接し、一部が切れている。
+    fix: 内側の余白を設定し、文字量に合わせて領域を伸ばすか自然に折り返す。
+    verify:
+      method: hybrid
+      check: 最も長い実用的なラベルを入れて枠内の余白を測り、見た目でも文字と枠が干渉していないか確かめる。
+    sources: [f-tsutawaru-layout, f-figma-ui, f-refactoring-space]
+  - id: LAY-03
+    title: 同じ用途の余白は共通の値を使う
+    principle: 余白の規則が、繰り返す構成に同じリズムを与える。
+    rule: 行内、部品間、セクション間などに用いる間隔を少数の値にまとめ、同じ用途には既存の値やテンプレートを使う。
+    rationale: 用途による間隔差が読み取れ、ページやコンポーネントを増やしても細かなずれが生まれにくい。
+    when: 同じ種類の要素が複数の画面、ページ、スライドにあるとき。
+    targets: [slide, web, app, dashboard, document, diagram]
+    exceptions: 光学補正や限られた組版領域で別の値が必要なら、使う箇所と理由を明確にする。
+    severity: recommended
+    good: 同じ種類のカード間とセクション間に、それぞれ定義済みの余白を適用する。
+    bad: 各カードの間隔を手作業で合わせ、同じ列でも差が少しずつ蓄積している。
+    fix: 間隔の用途を洗い出し、同じ用途を共通の余白値またはレイアウト設定に揃える。
+    verify:
+      method: hybrid
+      check: 繰り返し箇所の余白値やスタイルを調べ、代表的なページで不規則なずれが見えないか確認する。
+    sources: [f-figma-spacing, f-figma-ui]
+  - id: LAY-04
+    title: 繰り返す列に共通のグリッドを使う
+    principle: 共通の列幅と列間隔が、複数の情報列に対応関係を作る。
+    rule: ページや画面をまたいで繰り返す内容の開始位置、列幅、列間隔を定め、要素をその列に沿って配置する。
+    rationale: 列を安定させると、読む位置を移しても同じ種類の情報を見つけやすい。
+    when: 比較パネル、カード一覧、本文と補足欄、複数ページの様式を設計するとき。
+    targets: [slide, web, app, dashboard, document, diagram]
+    exceptions: 見開きの大きな図、全幅の表紙要素などは、必要に応じて複数列にまたがってよい。
+    severity: recommended
+    good: 同じ種類の資料で、図が二列、本文が残りの列を使う共通レイアウトを使う。
+    bad: 下の段だけ異なる列幅を使い、同じ種類のカードが上下で対応して見えない。
+    fix: 列の基準位置と間隔を定め、各部品の開始列とまたぐ列数を揃える。
+    verify:
+      method: hybrid
+      check: 対象幅のグリッドを重ね、繰り返す部品の端が意図した列に沿い、列間の距離が揃うか確認する。
+    sources: [f-figma-spacing, f-figma-ui]
+  - id: LAY-05
+    title: 画面幅に合わせてまとまりを組み替える
+    principle: 幅が変わっても、情報のまとまりと読む順序は維持できる。
+    rule: 横並びが狭い画面に収まらない場合は、内容が読める幅を確保して縦積みや折り返しへ切り替える。
+    rationale: 内容の切れや重なりを避けつつ、関連する要素を一緒に読める。
+    when: 同じ画面が異なる幅の端末やウィンドウで表示されるとき。
+    targets: [web, app, dashboard]
+    exceptions: 地図や広い表など二次元の関係が欠かせない場合は、領域内の移動や別表示で閲覧できるようにする。
+    severity: recommended
+    good: 広い画面では写真と説明を横に並べ、狭い画面では写真の直下に対応する説明を置く。
+    bad: 三列を維持したまま各列を細くし、見出しが一文字ずつ折り返される。
+    fix: 内容が読みづらくなる幅を確認し、その手前で列数や配置を切り替える。
+    verify:
+      method: hybrid
+      check: 対応する狭い幅、広い幅、切り替え付近で、内容のはみ出しと読み順の変化を確認する。
+    sources: [f-figma-responsive, f-figma-ui]
+  - id: LAY-06
+    title: 見かけの端のずれを補正する
+    principle: 枠や座標が揃っていても、字面や不規則な輪郭の端はずれて見えることがある。
+    rule: ガイド上の整列を出発点とし、文字や図形の輪郭により揃って見えない箇所を、出力上の見え方に合わせて必要な範囲で補正する。
+    rationale: 読み手が見る端を揃えると、画面や紙面の基準線が伝わりやすい。
+    when: 大きさの違う見出し、余白を含むアイコン、輪郭が不規則なイラストを揃えるとき。
+    targets: [slide, web, app, dashboard, document, diagram, chart]
+    exceptions: 入力欄や表のセルなど、境界自体が比較や操作の手がかりになる場合は、共通の境界位置を優先する。
+    severity: optional
+    good: 余白を含む画像の配置を調整し、絵の見える端と本文の開始位置が揃うようにする。
+    bad: テキストボックスの左端だけを揃え、見出しの字面が本文より内側に見えている。
+    fix: ガイドと内容の輪郭を見比べ、画像内の余白や文字の配置を調整する。
+    verify:
+      method: visual
+      check: ガイドを外して実寸で見たとき、並ぶ要素が同じ軸に沿って見えるか確かめる。
+    sources: [f-tsutawaru-layout]
+  - id: LAY-07
+    title: 詰まったレイアウトは内容と領域を調整する
+    principle: 文字や図とその周囲に余裕があると、情報を見つけて読み始めやすい。
+    rule: 内容が詰まる場合は、繰り返しの削減、説明の分割、領域の拡張を試し、読める文字の大きさと情報のまとまりを保つ。
+    rationale: 要素を一律に縮小して収めると、必要な情報まで見つけにくくなり、読みにくさが残る。
+    when: スライドや紙面が窮屈なとき、または［一覧］や［詳細］の表示に文字量が増えたとき。
+    targets: [slide, web, app, dashboard, document, diagram, chart]
+    exceptions: 比較表や参照用ダッシュボードなど情報密度が必要な場合は、比較の単位と読み取れる大きさを保って密度を上げる。
+    severity: recommended
+    good: 一枚に収めていた調査結果を概要と詳細に分け、それぞれの説明と図に余裕を持たせる。
+    bad: 本文、軸ラベル、注記をすべて一律に縮めて一枚に押し込む。
+    fix: 読み手の目的に沿って内容を整理し、再配置したあとに表示領域の余裕を確認する。
+    verify:
+      method: visual
+      check: 通常の閲覧条件で、最初に読む箇所を見つけやすく、本文と図を無理なく追えるか確認する。
+    sources: [f-tsutawaru-layout, f-refactoring-space]
