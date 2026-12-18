@@ -1,0 +1,5 @@
+interface:
+  display_name: "Task Log"
+  short_description: "タスクへの対応内容 (調査・方針と理由・結果・未確認事項) をObsidianのタスクノートに追記する"
+policy:
+  allow_implicit_invocation: false
