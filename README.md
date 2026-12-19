@@ -59,6 +59,7 @@ npm run link -- all                # 全 target
 
 - [put-know](./skills/productivity/put-know/SKILL.md): 会話で得た学びをナレッジとして登録する (リポジトリは PR/MR、ローカルはファイル)
 - [output-from-know](./skills/productivity/output-from-know/SKILL.md): ナレッジから記事を生成し、指定リポジトリのディレクトリへ PR/MR で出力する
+- [task-log](./skills/productivity/task-log/SKILL.md): タスクへの対応内容を、Obsidian のタスクノートに「対応記録」として追記し、意思決定を見返せるようにする
 
 ### Model-invoked
 
