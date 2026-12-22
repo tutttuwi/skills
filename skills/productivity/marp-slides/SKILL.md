@@ -29,14 +29,14 @@ description: Use when the user asks for a Marp slide deck or a branded presentat
 
 1. **要件定義**: [デザインの選択順](references/design-input.md#デザインの選択順) で使うデザインを選び、[作成前のヒアリング](references/briefing.md) の項目を依頼文・添付資料・既存の設定で埋める。特定できず、任されてもいない項目はまとめて聞き、回答を待つ。[目的・テーマの選択表](references/selection.md) で目的とプリセットの候補を選ぶ。
 2. **情報収集・分析**: [企画の進め方](references/planning.md#情報収集と分析) に沿って元資料やWeb情報を集める。事実と推測を分け、数値・日付・固有名詞を照合し、出典と参照箇所を記録する。
-3. **ストーリー設計**: 全体の結論と論理展開を決める。[ストーリー設計](references/planning.md#ストーリー設計) の型と資料プリセットは出発点にする。
+3. **ストーリー設計**: 全体の結論と論理展開を決める。[ストーリー設計](references/planning.md#ストーリー設計) の型と資料プリセットは出発点にする。章立てとページ範囲、[目次スライド](references/planning.md#目次スライド) の有無も決める。
 4. **スライド単位の設計**: 各ページの結論、説明内容、表現形式、必要な画像・図表、参照元を決める。Skill ツールで `design-fundamentals` を呼び、情報設計に必要な項目を選ぶ。Skill ツールがない環境では登録済みの同名スキルを開き、未導入なら [Marp のデザインルール](references/design-rules.md) を使う。表現は [素材の選び方](references/visual-assets.md) と [レイアウト一覧](references/layouts/index.md) から選ぶ。
 
 [plan.md のひな型](references/plan-template.md) を使って資料のディレクトリに保存する。
 
 ### 承認ゲート
 
-[方向性の提示](references/planning.md#方向性の提示と承認) に沿って要約を会話に載せ、承認を求めてターンを終える。修正の指示だけなら `plan.md` を直し、変わった点を示して再び確認する。承認と明確な修正指示が一緒に届いたら、反映してそのまま進む。承認されたら `plan.md` の状態を「承認済み」に更新し、次へ進む。
+[方向性の提示](references/planning.md#方向性の提示と承認) に沿って目次案を含む要約を会話に載せ、承認を求めてターンを終える。修正の指示だけなら `plan.md` を直し、変わった点を示して再び確認する。承認と明確な修正指示が一緒に届いたら、反映してそのまま進む。承認されたら `plan.md` の状態を「承認済み」に更新し、次へ進む。
 
 ## 作る・仕上げる
 
