@@ -64,6 +64,7 @@ npm run link -- all                # 全 target
 
 ### Model-invoked
 
+- [app-improve](./skills/engineering/app-improve/SKILL.md): 既存アプリの不具合と改善点を自分で探し、確かめて選別し、段階ごとのレビューを経て PR/MR まで進める。仕様の判断が要る改善は提案で止める
 - [auto-implement](./skills/engineering/auto-implement/SKILL.md): チケットなどの情報から、要件の確認、worktree での実装、PR/MR の作成、チケットとの相互リンク、レビュー対応までを自律的に進める
 - [review-loop](./skills/engineering/review-loop/SKILL.md): 実装者とは別のエージェントが PR/MR をレビューし、サマリ 1 件と指摘ごとのスレッドを投稿する。人間の確認が必要な点だけが残るまで、修正と再レビューを繰り返す
 - [playbook-setup](./skills/engineering/playbook-setup/SKILL.md): プレイブックの取得、テーラリング、工程・ゲート・作業項目の状態管理
