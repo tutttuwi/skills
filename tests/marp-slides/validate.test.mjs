@@ -51,11 +51,12 @@ test('SVG の文字が表示時に 16px 未満なら、終了コードを変え�
     figure('<text x="100" y="100" font-size="24"><tspan font-size="12">小さい一部</tspan></text>'),
     figure('<text x="100" y="100" font-size="16">十分な文字</text>'),
     figure('<text x="100" y="100" font-size="12" visibility="hidden">見えない文字</text>'),
+    figure('<text x="100" y="100" font-size="24">見える文字<tspan font-size="9" visibility="hidden">隠し</tspan></text>'),
   ]);
   assert.equal(status, 0, output);
   assert.match(output, /注意 1枚目: .*16px.*縮んだ文字/);
   assert.match(output, /注意 2枚目: .*16px.*小さい一部/);
-  assert.doesNotMatch(output, /[34]枚目: .*16px/);
+  assert.doesNotMatch(output, /[345]枚目: .*16px/);
 });
 
 test('SVG の文字どうしが重なれば、終了コードを変えずに注意する', async () => {
@@ -67,4 +68,18 @@ test('SVG の文字どうしが重なれば、終了コードを変えずに注�
   assert.equal(status, 0, output);
   assert.match(output, /注意 1枚目: .*重なっています.*AAAA.*BBBB/);
   assert.doesNotMatch(output, /[23]枚目: .*重なっています/);
+});
+
+test('行の高さが大きいフォントの2行ラベルと、斜めの平行なラベルは、重なりとみなさない', async () => {
+  // Noto Sans CJK JP と同じ ascent / descent を、手元にあるフォントで再現する
+  const local = ['Hiragino Sans', 'Arial', 'Liberation Sans', 'DejaVu Sans'].map((name) => `local("${name}")`).join(', ');
+  const font = `<style>@font-face { font-family: Tall; src: ${local}; ascent-override: 116%; descent-override: 28.8%; }</style>`;
+  const { status, output } = await validate('apart', [
+    font + figure('<g font-family="Tall" font-size="24"><text x="100" y="100">AAAA</text><text x="100" y="130">BBBB</text></g>'),
+    figure('<g transform="rotate(-45 300 200)" font-size="24"><text x="200" y="200">AAAAAAAA</text><text x="200" y="250">BBBBBBBB</text></g>'),
+    font + figure('<g font-family="Tall" font-size="24"><text x="100" y="100">AAAA</text><text x="100" y="110">BBBB</text></g>'),
+  ]);
+  assert.equal(status, 0, output);
+  assert.doesNotMatch(output, /[12]枚目: .*重なっています/);
+  assert.match(output, /注意 3枚目: .*重なっています/);
 });

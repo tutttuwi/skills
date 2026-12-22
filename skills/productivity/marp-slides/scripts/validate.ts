@@ -123,14 +123,31 @@ try {
 
           const svgTexts = [...slide.querySelectorAll<SVGTextElement>('svg text')].filter((text) =>
             text.textContent?.trim() && getComputedStyle(text).visibility !== 'hidden');
-          const boxes = svgTexts.map((text) => text.getBoundingClientRect());
+          // 行の高さはフォントで変わるため、字形が入る範囲 (ベースラインの上 0.88em、下 0.12em) に縮めて比べる。
+          // 斜めの文字は外接矩形が字形よりずっと大きくなるので、重なりの対象から外す
+          const pen = document.createElement('canvas').getContext('2d')!;
+          const boxes = svgTexts.map((text) => {
+            const matrix = text.getScreenCTM();
+            if (!matrix || Math.abs(matrix.b) > 0.01 || Math.abs(matrix.c) > 0.01) return null;
+            const { fontStyle, fontWeight, fontSize, fontFamily } = getComputedStyle(text);
+            pen.font = `${fontStyle} ${fontWeight} ${fontSize} ${fontFamily}`;
+            const { fontBoundingBoxAscent, fontBoundingBoxDescent } = pen.measureText(text.textContent!);
+            const em = Number.parseFloat(fontSize);
+            const box = text.getBoundingClientRect();
+            return {
+              left: box.left,
+              right: box.right,
+              top: box.top + Math.max(0, fontBoundingBoxAscent - em * 0.88) * matrix.d,
+              bottom: box.bottom - Math.max(0, fontBoundingBoxDescent - em * 0.12) * matrix.d,
+            };
+          });
           const excerpt = (text: Element) => text.textContent!.trim().replace(/\s+/g, ' ').slice(0, 46);
           svgTexts.forEach((text, i) => {
             const matrix = text.getScreenCTM();
             const scale = matrix ? Math.hypot(matrix.c, matrix.d) : 1;
             for (const part of [text, ...text.querySelectorAll('tspan')]) {
               const ownText = [...part.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim());
-              if (!ownText || !part.getBoundingClientRect().width) continue;
+              if (!ownText || !part.getBoundingClientRect().width || getComputedStyle(part).visibility === 'hidden') continue;
               const size = Number.parseFloat(getComputedStyle(part).fontSize) * scale;
               // 縮尺の計算で出る端数は、16px ちょうどとみなす
               if (size < minSvgTextSize - 0.01) {
@@ -138,8 +155,10 @@ try {
               }
             }
             for (let j = i + 1; j < boxes.length; j++) {
-              const overlapX = Math.min(boxes[i].right, boxes[j].right) - Math.max(boxes[i].left, boxes[j].left);
-              const overlapY = Math.min(boxes[i].bottom, boxes[j].bottom) - Math.max(boxes[i].top, boxes[j].top);
+              const [a, b] = [boxes[i], boxes[j]];
+              if (!a || !b) continue;
+              const overlapX = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+              const overlapY = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
               if (overlapX > 2 && overlapY > 2) {
                 notes.add(`SVG の文字どうしが重なっています 「${excerpt(text)}」と「${excerpt(svgTexts[j])}」`);
               }
