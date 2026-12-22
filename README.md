@@ -83,6 +83,7 @@ npm run link -- all                # 全 target
 | コマンド | 内容 |
 | --- | --- |
 | `npm run check` | 全 `SKILL.md` の frontmatter を検証 (CI でも実行) |
+| `npm run test:marp` | `marp-slides` の検証と見本のテスト。先に `npm ci --prefix skills/productivity/marp-slides` を実行する。Chrome が必要 (CI でも実行) |
 | `npm test` | スキルに同梱したスクリプトのテスト (CI でも実行) |
 | `npm run list` | `SKILL.md` の一覧を表示 |
 | `npm run link` | ローカルのスキルディレクトリへリンク |
