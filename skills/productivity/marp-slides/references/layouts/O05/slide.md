@@ -5,7 +5,7 @@ size: 16:9
 lang: ja
 ---
 
-<div class="closing">
+<div class="closing-layout">
   <div>
     <p class="eyebrow">まとめ</p>
     <h1>5月の1会場で、<br><span class="marker">事前登録</span><span class="particle">を</span>試す</h1>

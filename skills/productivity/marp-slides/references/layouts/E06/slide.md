@@ -5,6 +5,8 @@ size: 16:9
 lang: ja
 ---
 
+<!-- _class: "fill" -->
+
 ## 一人の利用者は複数の申請を持てる
 
 <div class="figure">

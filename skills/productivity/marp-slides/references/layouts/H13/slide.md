@@ -5,6 +5,8 @@ size: 16:9
 lang: ja
 ---
 
+<!-- _paginate: false -->
+
 ![bg](../cover.svg)
 
 <div class="photo-panel">

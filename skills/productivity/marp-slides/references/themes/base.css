@@ -155,8 +155,7 @@ section .band {
   box-decoration-break: clone;
 }
 section .eyebrow { margin: 0 0 10px; color: var(--accent); font-size: 21px; font-weight: 700; letter-spacing: .06em; }
-section .numbered { display: flex; align-items: baseline; gap: 20px; }
-section .numbered > .no { flex: none; color: var(--accent); font-size: 1.35em; font-weight: 800; font-variant-numeric: tabular-nums; }
+section .numbered > .no { display: inline-block; margin-inline-end: .35em; color: var(--accent); font-size: 1.35em; font-weight: 800; font-variant-numeric: tabular-nums; }
 section .badge {
   display: inline-block;
   padding: 4px 14px;
@@ -218,10 +217,12 @@ section .definitions dt { margin: 0; font-style: normal; }
 section.hero .metric { font-size: 168px; }
 section ol.timeline.vertical { list-style: none; padding-inline-start: 28px; }
 section .checks { list-style: none; padding: 0; }
-section .checks li { position: relative; display: flex; align-items: center; gap: 20px; }
+section .checks li { position: relative; padding-inline-start: 1.65em; }
 section .checks li::before {
   content: "";
-  flex: none;
+  position: absolute;
+  top: calc(.5lh - .525em);
+  left: 0;
   box-sizing: border-box;
   width: 1.05em;
   height: 1.05em;
@@ -232,7 +233,7 @@ section .checks li.done::before { border-color: var(--accent); background: var(-
 section .checks li.done::after {
   content: "";
   position: absolute;
-  top: 50%;
+  top: .5lh;
   left: .36em;
   width: .26em;
   height: .5em;
@@ -272,27 +273,30 @@ section .agenda li small { font-size: 22px; }
 section .agenda li.current { background: var(--surface); box-shadow: inset 8px 0 var(--accent); font-weight: 700; }
 section.chapter { justify-content: center; padding: 64px 72px; background: var(--accent); color: var(--paper); }
 section.chapter > .chapter-no { margin: auto 0 8px !important; font-size: 150px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
-section.chapter h1, section.chapter strong { color: inherit; }
+section.chapter :is(h1, strong, small, .label, .eyebrow) { color: inherit; }
 section.chapter h1 { font-size: 64px; margin-bottom: 14px; }
 section.chapter .lead { margin: 0 0 auto; font-size: 29px; }
 section.chapter .steps { display: flex; gap: 14px; margin: 0; padding: 0; list-style: none; }
 section.chapter .steps li { flex: 1; margin: 0; padding-top: 14px; border-top: 3px solid color-mix(in srgb, var(--paper) 45%, transparent); font-size: 21px; }
 section.chapter .steps li.current { border-top: 9px solid var(--paper); padding-top: 8px; font-weight: 700; }
-section.chapter::after, section.chapter footer { color: var(--paper); }
-section .profile { flex: 1; display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 56px; align-items: center; }
-section .profile .portrait { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); background: var(--surface); }
-section .profile h2 { margin: 0 0 6px; padding: 0; border: 0; font-size: 54px; text-decoration: none; }
-section .profile .role { margin-bottom: 26px; color: var(--muted); font-size: 25px; }
-section .profile .definitions { margin: 0; padding-top: 24px; border-top: 2px solid var(--line); grid-template-columns: 130px minmax(0, 1fr); }
-section[data-size="4:3"] .profile { grid-template-columns: 270px minmax(0, 1fr); gap: 36px; }
-section .closing { flex: 1; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 56px; align-items: center; }
-section .closing h1 { font-size: 58px; line-height: 1.25; }
-section .closing .contact { padding: 32px; border-top: 8px solid var(--accent); background: var(--surface); }
-section .closing .contact p { font-size: 24px; overflow-wrap: anywhere; }
-section .closing .contact img { display: block; width: 180px; height: 180px; margin-bottom: 16px; }
+section.chapter::after, section.chapter header, section.chapter footer { color: var(--paper); }
+section .profile-layout { flex: 1; display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 56px; align-items: center; }
+section .profile-layout .portrait { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); background: var(--surface); }
+section .profile-layout h2 { margin: 0 0 6px; padding: 0; border: 0; font-size: 54px; text-decoration: none; }
+section .profile-layout .role { margin-bottom: 26px; color: var(--muted); font-size: 25px; }
+section .profile-layout .definitions { margin: 0; padding-top: 24px; border-top: 2px solid var(--line); grid-template-columns: 130px minmax(0, 1fr); }
+section[data-size="4:3"] .profile-layout { grid-template-columns: 270px minmax(0, 1fr); gap: 36px; }
+section .closing-layout { flex: 1; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+section .closing-layout h1 { font-size: 58px; line-height: 1.25; }
+section .closing-layout .contact { padding: 32px; border-top: 8px solid var(--accent); background: var(--surface); }
+section .closing-layout .contact p { font-size: 24px; overflow-wrap: anywhere; }
+section .closing-layout .contact img { display: block; width: 180px; height: 180px; margin-bottom: 16px; }
+section[data-size="4:3"] .closing-layout { gap: 32px; }
+section[data-size="4:3"] .closing-layout .contact { padding: 28px 22px; }
+section[data-size="4:3"] .closing-layout .contact p { font-size: 22px; }
 section[data-size="4:3"].cover-page { --panel: 24%; padding-inline-start: 52px; }
 section[data-size="4:3"].cover-page h1 { font-size: 52px; }
-section[data-size="4:3"].chapter h1, section[data-size="4:3"] .closing h1 { font-size: 46px; }
+section[data-size="4:3"].chapter h1, section[data-size="4:3"] .closing-layout h1 { font-size: 46px; }
 
 /* 料金表・推奨列 */
 section .plans { flex: 0 1 auto; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 22px; align-items: center; }
@@ -340,14 +344,17 @@ section .steps-arrow p { padding-inline-start: 32px; font-size: 25px; }
 section[data-size="4:3"] .steps-arrow .head { font-size: 26px; padding-inline: 48px 30px; }
 section[data-size="4:3"] .steps-arrow .head small { font-size: 16px; white-space: nowrap; }
 section :is(.steps-arrow, .steps-rise, .steps-icon) p { word-break: auto-phrase; }
-section .steps-rise { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 14px; align-items: end; margin: 0; padding: 0; list-style: none; }
+section .steps-rise { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 14px; align-items: end; margin: 0; padding: 0 0 28px; list-style: none; }
 section .steps-rise li { box-sizing: border-box; margin: 0; padding: 22px; border-top: 7px solid var(--accent); background: var(--surface); }
 section .steps-rise li:nth-child(1) { height: 46%; }
 section .steps-rise li:nth-child(2) { height: 64%; }
 section .steps-rise li:nth-child(3) { height: 82%; }
-section .steps-rise li:nth-child(4) { height: 100%; }
+section .steps-rise li:nth-child(4) { height: 88%; }
+section .steps-rise li:first-child:nth-last-child(3) { height: 52%; }
+section .steps-rise li:first-child:nth-last-child(3) + li { height: 76%; }
+section .steps-rise li:last-child { height: 100%; }
 section .steps-rise li:last-child { background: var(--accent); color: var(--paper); }
-section .steps-rise li:last-child :is(h3, .label) { color: inherit; }
+section .steps-rise li:last-child :is(h3, strong, small, .label) { color: inherit; }
 section .steps-rise p { font-size: 24px; }
 section .steps-icon { gap: 40px; }
 section .steps-icon li { position: relative; margin: 0; text-align: center; }
@@ -359,7 +366,7 @@ section .steps-icon .label { margin-bottom: 4px; }
 
 /* 写真。scrim は文字側だけを暗くし、被写体の明るさを残す。
    Marp は背景画像つきページを複数の層に分けるため、文字の層の背景として描く */
-section.scrim { justify-content: flex-end; padding: 64px 72px; color: #fff; }
+section.scrim { justify-content: flex-end; padding: 64px 72px; background-color: #1b1f24; color: #fff; }
 section.scrim.from-left { justify-content: center; padding-inline-end: 44%; }
 section.scrim[data-marpit-advanced-background="content"] {
   background: linear-gradient(0deg, rgb(0 0 0 / .86) 0%, rgb(0 0 0 / .68) 38%, transparent 78%) !important;
@@ -367,7 +374,8 @@ section.scrim[data-marpit-advanced-background="content"] {
 section.scrim.from-left[data-marpit-advanced-background="content"] {
   background: linear-gradient(90deg, rgb(0 0 0 / .86) 0%, rgb(0 0 0 / .68) 48%, transparent 82%) !important;
 }
-section.scrim :is(h1, h2, strong, small, footer, .source) { color: #fff; }
+section.scrim :is(h1, h2, h3, strong, small, header, footer, .source, .label, .eyebrow) { color: #fff; }
+section.scrim header, section.scrim footer, section.scrim::after { color: #fff; text-shadow: 0 0 6px rgb(0 0 0 / .8); }
 section.scrim h1 { margin-bottom: 14px; font-size: 68px; }
 section .photo-panel { align-self: flex-start; max-width: 56%; margin-top: auto !important; padding: 34px 40px; background: var(--paper); color: var(--ink); }
 section .photo-panel h1 { font-size: 50px; margin-bottom: 12px; }
