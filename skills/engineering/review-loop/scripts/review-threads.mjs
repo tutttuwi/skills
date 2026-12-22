@@ -7,6 +7,7 @@
 //   review-threads.mjs resolve --pr <URL> --thread <ID>
 //
 // list は、次に使うレビュー回数 (nextRound)、投稿済みサマリ、スレッドを返す。
+// スレッドの findingId は指摘の ID。人間が始めたスレッドでは null。
 // post はサマリ 1 件と、指摘ごとに 1 スレッドを投稿する。本文に埋めた目印で
 // 投稿済みを見分けるので、途中で失敗しても同じファイルで再実行できる。
 import { readFileSync } from "node:fs";
@@ -14,6 +15,7 @@ import { parseArgs } from "node:util";
 import { locate } from "./lib/diff.mjs";
 import {
   findingBody,
+  findingIdOf,
   markers,
   nextRound,
   parseSummary,
@@ -50,7 +52,7 @@ function pendingVerifications(review, threads) {
       ...entry,
       isReplied: byId
         .get(entry.threadId)
-        .comments.some((c) => c.body.includes(markers.verify(review.round))),
+        .comments.some((c) => c.body.trimEnd().endsWith(markers.verify(review.round))),
       isResolved: byId.get(entry.threadId).isResolved,
     }))
     .filter((v) => !v.isReplied || (v.status !== "not_fixed" && !v.isResolved));
@@ -67,7 +69,7 @@ function post(client, values) {
   }
   client.assertCanPost();
   const threads = client.getThreads();
-  const threadText = threads.flatMap((t) => t.comments.map((c) => c.body)).join("\n");
+  const postedIds = new Set(threads.map(findingIdOf));
   const summaries = getSummaries(client);
   const posted = summaries.find((s) => s.round === review.round);
   if (posted && posted.headSha !== review.headSha) {
@@ -76,7 +78,7 @@ function post(client, values) {
     );
   }
   const hasSummary = posted !== undefined;
-  const isPosted = (f) => threadText.includes(markers.finding(f.id));
+  const isPosted = (f) => postedIds.has(f.id);
   const files = client.getFiles();
   const placed = review.findings
     .filter((f) => !isPosted(f))
@@ -111,7 +113,9 @@ const commands = {
     print({
       nextRound: nextRound(summaries, threads),
       summaries,
-      threads: threads.filter((t) => !values.unresolved || !t.isResolved),
+      threads: threads
+        .filter((t) => !values.unresolved || !t.isResolved)
+        .map((t) => ({ findingId: findingIdOf(t), ...t })),
     });
   },
   post,

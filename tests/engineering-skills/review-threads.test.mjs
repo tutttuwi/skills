@@ -223,3 +223,16 @@ test("GitHub: 送信していないレビューが残っていれば、触らず
   assert.match(stderr, /送信していないレビュー.*example\.com/);
   assert.equal(writes.length, 0);
 });
+
+test("本文に引用された目印を、投稿済みの指摘やサマリと取り違えない", () => {
+  const quoting = `引用: ${markers.finding("R1-01")} と ${markers.finding("R9-01")}\n\n${markers.finding("R1-02")}\n`;
+  const human = `この目印は何? ${markers.finding("R1-01")} を見て`;
+  const routes = githubRoutes({
+    threads: [thread("T1", quoting), thread("T2", human)],
+    reviews: [{ body: `${markers.summary(8)} について` }],
+  });
+  const listed = JSON.parse(run(["list", "--pr", GITHUB_PR], routes).stdout);
+  assert.deepEqual(listed.threads.map((t) => t.findingId), ["R1-02", null]);
+  assert.equal(listed.nextRound, 2);
+  assert.deepEqual(JSON.parse(post(GITHUB_PR, REVIEW, routes).stdout).skipped, []);
+});

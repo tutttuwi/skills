@@ -86,7 +86,9 @@ export const markers = {
   verify: (round) => `<!-- review-loop:verify:${round} -->`,
 };
 
-const SUMMARY_PATTERN = /<!-- review-loop:summary:(\d+) -->/;
+// 目印は本文の末尾にあるものだけを読む。指摘の本文に目印が引用されることがあるため。
+const SUMMARY_PATTERN = /<!-- review-loop:summary:(\d+) -->\s*$/;
+const FINDING_PATTERN = /<!-- review-loop:finding:(R\d+-\d+) -->\s*$/;
 const HEAD_LABEL = "対象コミット: ";
 
 /** 投稿済みのサマリから、回数と対象コミットを読む。サマリでなければ null。 */
@@ -97,10 +99,12 @@ export function parseSummary(body) {
   return { round: Number(round[1]), headSha: head?.[1] ?? null };
 }
 
+/** このスキルが投稿した指摘なら ID を、人間が始めたスレッドなら null を返す。 */
+export const findingIdOf = (thread) => thread.comments[0]?.body.match(FINDING_PATTERN)?.[1] ?? null;
+
 /** 投稿済みのサマリと指摘の両方から、次の回数を決める。 */
 export function nextRound(summaries, threads) {
-  const text = threads.flatMap((t) => t.comments.map((c) => c.body)).join("\n");
-  const used = [...text.matchAll(/<!-- review-loop:finding:R(\d+)-/g)].map((m) => Number(m[1]));
+  const used = threads.map((t) => Number(findingIdOf(t)?.match(/^R(\d+)/)[1] ?? 0));
   return Math.max(0, ...used, ...summaries.map((s) => s.round)) + 1;
 }
 
