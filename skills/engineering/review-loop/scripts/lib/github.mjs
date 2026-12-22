@@ -1,5 +1,4 @@
 import { createApi } from "./api.mjs";
-import { findingBody } from "./findings.mjs";
 
 const THREADS_QUERY = `query($owner:String!,$repo:String!,$number:Int!,$after:String){
   repository(owner:$owner,name:$repo){pullRequest(number:$number){
@@ -22,15 +21,17 @@ export function createGitHub({ host, project, number }) {
     return result.data;
   };
 
-  const inlineComment = ({ finding, place }) => ({
+  const inlineComment = ({ finding, place, body }) => ({
     path: finding.path,
     line: place.line,
     side: "RIGHT",
     ...(place.startLine ? { start_line: place.startLine, start_side: "RIGHT" } : {}),
-    body: findingBody(finding, place, "suggestion"),
+    body,
   });
 
   return {
+    suggestionInfo: () => "suggestion",
+
     getHeadSha: () => call("GET", pull).head.sha,
 
     getFiles: () =>
@@ -89,12 +90,12 @@ export function createGitHub({ host, project, number }) {
         }
       }
       // 差分にないファイルへはスレッドを作れないので、先頭のファイルに付けて本文で対象を示す
-      for (const { finding, place } of others) {
+      for (const { finding, place, body } of others) {
         call("POST", `${pull}/comments`, {
           commit_id: headSha,
           path: place.kind === "file" ? finding.path : files[0].path,
           subject_type: "file",
-          body: findingBody(finding, place, "suggestion"),
+          body,
         });
       }
     },

@@ -50,7 +50,7 @@ description: "Use when the user wants a ticket, issue or written request impleme
 
 ### 3. 実装方針を報告する
 
-次を短くまとめ、会話に出し、チケットにも書く ([TICKET.md](./TICKET.md))。
+次を短くまとめ、会話に出し、チケットにも書く ([TICKET.md](./TICKET.md))。チケットがローカルのファイルなら、書くのは worktree を作ったあと。
 
 - 要件の理解と受け入れ基準
 - 実装方針と、見送った案
@@ -115,6 +115,14 @@ Skill ツールで "review-loop" を呼び、PR / MR の URL、worktree の場�
 5. ユーザーに報告する: PR / MR とチケットの URL、実装したこと、推測で決めたこと、検証結果、**人間に決めてほしいこと**、未確認事項、worktree の場所。
 
 worktree は、PR / MR がマージされるまで残す。
+
+## リモートがないとき
+
+着手前に、リモートを用意できるかをユーザーに聞く。ローカルだけで進めるなら、次のように読み替える。
+
+- worktree は、`origin/<ベース>` の代わりにローカルのベースブランチから作る。
+- [PR.md](./PR.md) の内容を `reviews/<ブランチ>.md` に書いてコミットし、PR / MR の代わりにする。チケットとは、このファイルのパスで結ぶ。
+- レビューは "review-loop" の「リモートがないとき」に従う。
 
 ## 守ること
 

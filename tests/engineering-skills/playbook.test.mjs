@@ -1,7 +1,7 @@
 // playbook-setup/scripts/playbook.mjs の順序の強制を、実際の CLI で確かめる。
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
@@ -98,6 +98,7 @@ test("委任判定は、委任されたゲートで Must の NG が 0 件のと�
   const judge = ["gate", "G2", "--delegated", "--record", "doc.md"];
   fails(/Must の NG/, ...judge, "--decision", "go", "--must-ng", "1");
   fails(/Must の NG/, ...judge, "--decision", "go");
+  fails(/--must-ng/, ...judge, "--decision", "go", "--must-ng", "");
   fails(/go だけ/, ...judge, "--decision", "hold", "--must-ng", "0");
   ok(...judge, "--decision", "go", "--must-ng", "0");
 });
@@ -156,6 +157,11 @@ test("循環する依存、要件のない項目、重複した ID は登録で�
   assert.match(addItems({ ...ITEM, requirements: [] }).stderr, /要件 ID/);
   assert.match(addItems(ITEM, ITEM).stderr, /重複/);
   assert.match(addItems({ ...ITEM, dependsOn: ["WI-009"] }).stderr, /存在しない/);
+  assert.match(addItems({ ...ITEM, requirements: "FR-001" }).stderr, /WI-001: requirements/);
+  assert.match(addItems({ ...ITEM, dependsOn: "WI-002" }).stderr, /WI-001: dependsOn/);
+  writeFileSync(join(dir, "items.json"), JSON.stringify(ITEM));
+  fails(/配列/, "items", "--file", "items.json");
+  ok("status");
 });
 
 test("工程をやり直すと、下流の工程とゲートが無効になる", () => {
@@ -201,8 +207,129 @@ test("状態は worktree 間で共有され、snapshot から復元できる", (
   assert.deepEqual(JSON.parse(inWorktree.stdout).startPhases, ["01"]);
   phase("01");
   ok("snapshot", "--file", "docs/state.json");
-  fails(/すでにあります/, "restore", "--file", "docs/state.json");
+  assert.doesNotMatch(readFileSync(join(dir, "docs/state.json"), "utf8"), /"\/pb"/);
+  const restore = ["restore", "--file", "docs/state.json"];
+  fails(/すでにあります/, ...restore, "--playbook", ".");
   rmSync(join(dir, ".git", "playbook"), { recursive: true });
-  ok("restore", "--file", "docs/state.json");
+  fails(/--playbook/, ...restore);
+  fails(/ファイルがありません/, ...restore, "--playbook", "/none");
+  ok(...restore, "--playbook", ".");
   assert.deepEqual(ok("next").judgeGates, ["G0"]);
+});
+
+const APPROVED = ["--reason", "CR-001", "--approver", "佐藤"];
+const DONE = ["--status", "done", "--pr", "https://example.com/pull/1"];
+const toTested = () => {
+  toBuild();
+  addItems(ITEM);
+  ok("start", "05");
+  ok("item", "WI-001", ...DONE);
+  ok("done", "05", "--evidence", "doc.md");
+  phase("06");
+};
+
+test("単体テストは実装と並行して始められるが、実装より先に終えられない", () => {
+  init();
+  toBuild();
+  ok("start", "06");
+  fails(/工程 05 が終わっていません/, "done", "06", "--evidence", "doc.md");
+});
+
+test("実装をやり直すと、単体テストとゲートも無効になり、以前の判定者は残らない", () => {
+  init();
+  toTested();
+  go("G3");
+  ok("reopen", "05", "--reason", "不具合");
+  const status = ok("status");
+  assert.match(status, /\| 06 [^|]+\| stale/);
+  assert.match(status, /\| G3 [^|]+\| pending \|  \|/);
+});
+
+test("中止の判定は、やり直しや省略の取り消しで消せない", () => {
+  init();
+  ok("skip", "08", ...APPROVED);
+  phase("01");
+  ok("gate", "G0", "--decision", "stop", "--by", "佐藤", "--record", "doc.md");
+  fails(/中止と判定/, "reopen", "01", "--reason", "x");
+  fails(/中止と判定/, "unskip", "08", ...APPROVED);
+});
+
+test("作業項目の取り下げには理由と承認者が要り、依存する項目があれば拒否する", () => {
+  init();
+  toBuild();
+  addItems(ITEM, { ...ITEM, id: "WI-002", dependsOn: ["WI-001"] });
+  ok("start", "05");
+  fails(/--reason, --approver/, "item", "WI-001", "--status", "cancelled");
+  fails(/WI-002/, "item", "WI-001", "--status", "cancelled", ...APPROVED);
+  ok("item", "WI-002", "--depends-on", "");
+  ok("item", "WI-001", "--status", "cancelled", ...APPROVED);
+  fails(/取り下げ済み/, "item", "WI-001", "--status", "todo");
+  ok("item", "WI-002", ...DONE);
+  ok("done", "05", "--evidence", "doc.md");
+});
+
+test("実装工程の完了後は、作業項目の状態を変えられない", () => {
+  init();
+  toTested();
+  fails(/reopen/, "item", "WI-001", "--status", "todo");
+});
+
+test("方針を変えられる。委任の制限は初期設定と同じ", () => {
+  init();
+  fails(/--reason/, "policy", "--merge", "auto");
+  fails(/委任できません/, "policy", "--delegate", "G1", ...APPROVED);
+  ok("policy", "--merge", "auto", "--delegate", "G2,G3", "--size", "small", ...APPROVED);
+  assert.match(ok("status"), /規模: small[^]*マージ: auto \/ 委任したゲート: G2, G3/);
+  ok("policy", "--delegate", "", ...APPROVED);
+  assert.match(ok("status"), /委任したゲート: なし/);
+});
+
+test("工程の省略を取り消すと、その下流だけが無効になる", () => {
+  init();
+  ok("skip", "08", ...APPROVED);
+  toTested();
+  go("G3");
+  phase("07");
+  phase("09");
+  phase("11");
+  const next = ok("unskip", "08", ...APPROVED);
+  assert.deepEqual(next.startPhases, ["08", "10"]);
+  const status = ok("status");
+  assert.match(status, /\| 09 [^|]+\| done/);
+  assert.match(status, /\| 11 [^|]+\| stale/);
+  assert.match(status, /\| G3 [^|]+\| go/);
+});
+
+test("ゲートの省略を取り消すと、通過後の工程が無効になる", () => {
+  init();
+  ok("skip", "G2", ...APPROVED);
+  phase("01");
+  go("G0");
+  phase("02");
+  go("G1");
+  phase("03");
+  phase("04");
+  ok("start", "05");
+  const next = ok("unskip", "G2", ...APPROVED);
+  assert.deepEqual([next.judgeGates, next.startPhases, next.continuePhases], [["G2"], [], []]);
+});
+
+test("条件付き Go の条件は、証跡を付けて解決済みにできる", () => {
+  init();
+  phase("01");
+  const next = ok("gate", "G0", "--decision", "conditional_go", "--by", "佐藤", "--record", "doc.md", "--condition", "A", "--condition", "B");
+  assert.deepEqual(next.openConditions.map((c) => [c.gate, c.number, c.condition]), [["G0", 1, "A"], ["G0", 2, "B"]]);
+  fails(/--evidence/, "condition", "G0", "--number", "1");
+  fails(/条件 3/, "condition", "G0", "--number", "3", "--evidence", "doc.md");
+  const after = ok("condition", "G0", "--number", "1", "--evidence", "doc.md");
+  assert.deepEqual(after.openConditions.map((c) => c.number), [2]);
+});
+
+test("依存の合流が多くても、登録がすぐ終わる", () => {
+  init();
+  const ids = Array.from({ length: 40 }, (_, i) => `WI-${i}`);
+  const items = ids.map((id, i) => ({ ...ITEM, id, dependsOn: ids.slice(0, i) }));
+  writeFileSync(join(dir, "items.json"), JSON.stringify(items));
+  const { status } = spawnSync("node", [CLI, "items", "--file", "items.json"], { cwd: dir, timeout: 5000 });
+  assert.equal(status, 0);
 });

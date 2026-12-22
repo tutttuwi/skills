@@ -4,9 +4,11 @@ import {
   GATES,
   ITEM_STATUSES,
   PHASES,
+  PHASE_IDS,
   downstreamPhases,
   gateBlockers,
   phaseBlockers,
+  stoppedGates,
 } from "./model.mjs";
 
 const LIFECYCLES = ["predictive", "hybrid", "agile"];
@@ -32,9 +34,7 @@ const setGate = (state, id, patch) => ({
   gates: { ...state.gates, [id]: { ...state.gates[id], ...patch } },
 });
 
-export function createState(options, now) {
-  const { code, name, docs, lifecycle, size, merge, playbook, commit, delegate } = options;
-  assert(/^[A-Z][A-Z0-9]{1,9}$/.test(code), `code は英大文字で始まる 2〜10 文字の英数字にしてください: ${code}`);
+function assertPolicy({ lifecycle, size, merge, delegate }) {
   assertOneOf(lifecycle, LIFECYCLES, "lifecycle");
   assertOneOf(size, SIZES, "size");
   assertOneOf(merge, MERGE_POLICIES, "merge");
@@ -42,6 +42,18 @@ export function createState(options, now) {
     assertGate(id);
     assert(GATES[id].canDelegate, `${id} は人間が判定するゲートなので、委任できません`);
   }
+}
+
+/** 中止は人間の判定なので、状態の操作では取り消せない。 */
+function assertNotStopped(state) {
+  const stopped = stoppedGates(state);
+  assert(stopped.length === 0, `${stopped.join(", ")} で中止と判定されています`);
+}
+
+export function createState(options, now) {
+  const { code, name, docs, lifecycle, size, merge, playbook, commit, delegate } = options;
+  assert(/^[A-Z][A-Z0-9]{1,9}$/.test(code), `code は英大文字で始まる 2〜10 文字の英数字にしてください: ${code}`);
+  assertPolicy(options);
   const entries = (source, status) =>
     Object.fromEntries(Object.keys(source).map((id) => [id, { status }]));
   return {
@@ -54,6 +66,26 @@ export function createState(options, now) {
     items: [],
     history: [{ at: now, type: "init" }],
   };
+}
+
+export function changePolicy(state, { reason, approver, ...changes }, now) {
+  const next = {
+    lifecycle: changes.lifecycle ?? state.project.lifecycle,
+    size: changes.size ?? state.project.size,
+    merge: changes.merge ?? state.policy.merge,
+    delegate: changes.delegate ?? state.policy.delegatedGates,
+  };
+  assertPolicy(next);
+  const { lifecycle, size, merge, delegate } = next;
+  return record(
+    {
+      ...state,
+      project: { ...state.project, lifecycle, size },
+      policy: { merge, delegatedGates: delegate },
+    },
+    { type: "policy", ...next, reason, approver },
+    now,
+  );
 }
 
 export function skip(state, id, { reason, approver }, now) {
@@ -81,10 +113,12 @@ export function finishPhase(state, id, evidence, now) {
   assertPhase(id);
   const { status } = state.phases[id];
   assert(status === "in_progress", `工程 ${id} は作業中ではありません (${status})`);
+  const unfinished = (PHASES[id].finishAfter ?? []).filter((p) => state.phases[p].status !== "done");
+  assert(unfinished.length === 0, `工程 ${unfinished.join(", ")} が終わっていません`);
   assert(evidence.length > 0, "--evidence に成果物またはレビュー記録を指定してください");
   if (id === "05") {
-    const open = state.items.filter((i) => i.status !== "done").map((i) => i.id);
-    assert(state.items.length > 0, "作業項目が登録されていません");
+    const open = state.items.filter((i) => !["done", "cancelled"].includes(i.status)).map((i) => i.id);
+    assert(state.items.some((i) => i.status !== "cancelled"), "作業項目が登録されていません");
     assert(open.length === 0, `完了していない作業項目があります: ${open.join(", ")}`);
   }
   if (id === "12") {
@@ -94,25 +128,55 @@ export function finishPhase(state, id, evidence, now) {
   return record(setPhase(state, id, { status: "done", evidence }), { type: "done", id, evidence }, now);
 }
 
+const isWorked = (state, id) => ["done", "in_progress"].includes(state.phases[id].status);
+
+/** phases を stale にし、firstGate 以降の判定済みゲートを pending に戻す。以前の判定は履歴に残る。 */
+function invalidate(state, phases, firstGate) {
+  const gateIds = Object.keys(GATES);
+  const resetGates = gateIds
+    .slice(gateIds.indexOf(firstGate))
+    .filter((g) => !["pending", "skipped"].includes(state.gates[g].status));
+  const next = {
+    ...state,
+    phases: { ...state.phases, ...Object.fromEntries(phases.map((p) => [p, { status: "stale" }])) },
+    gates: { ...state.gates, ...Object.fromEntries(resetGates.map((g) => [g, { status: "pending" }])) },
+  };
+  return { next, impact: { stale: phases, resetGates } };
+}
+
+const firstGateFor = (phases) =>
+  Object.keys(GATES).find((g) => [...GATES[g].closes, ...GATES[g].during].some((p) => phases.includes(p)));
+
+/** 省略を取り消す。その先で進めた工程とゲートは無効になる。 */
+export function unskip(state, id, { reason, approver }, now) {
+  assertNotStopped(state);
+  const isGate = id.startsWith("G");
+  if (isGate) assertGate(id);
+  else assertPhase(id);
+  const { status } = (isGate ? state.gates : state.phases)[id];
+  assert(status === "skipped", `${id} は省略されていません (${status})`);
+  const gateIds = Object.keys(GATES);
+  const candidates = isGate
+    ? PHASE_IDS.filter((p) => gateIds.indexOf(PHASES[p].gate) >= gateIds.indexOf(id))
+    : downstreamPhases(id);
+  const affected = candidates.filter((p) => isWorked(state, p));
+  const firstGate = isGate ? id : firstGateFor([id, ...affected]);
+  const { next, impact } = invalidate(state, affected, firstGate);
+  const restored = isGate
+    ? { ...next, gates: { ...next.gates, [id]: { status: "pending" } } }
+    : { ...next, phases: { ...next.phases, [id]: { status: "not_started" } } };
+  return record(restored, { type: "unskip", id, reason, approver, ...impact }, now);
+}
+
 /** 工程をやり直す。影響を受ける下流の工程は stale、通過済みのゲートは pending に戻す。 */
 export function reopenPhase(state, id, reason, now) {
   assertPhase(id);
+  assertNotStopped(state);
   assert(state.phases[id].status === "done", `工程 ${id} は完了していません (${state.phases[id].status})`);
-  const affected = downstreamPhases(id).filter((p) =>
-    ["done", "in_progress"].includes(state.phases[p].status),
-  );
-  const touched = [id, ...affected];
-  const gateIds = Object.keys(GATES);
-  const firstGate = gateIds.findIndex((g) =>
-    [...GATES[g].closes, ...GATES[g].during].some((p) => touched.includes(p)),
-  );
-  const resetGates = gateIds
-    .slice(firstGate)
-    .filter((g) => !["pending", "skipped"].includes(state.gates[g].status));
-  const reopened = setPhase(state, id, { status: "in_progress" });
-  const withPhases = affected.reduce((s, p) => setPhase(s, p, { status: "stale" }), reopened);
-  const withGates = resetGates.reduce((s, g) => setGate(s, g, { status: "pending" }), withPhases);
-  return record(withGates, { type: "reopen", id, reason, stale: affected, resetGates }, now);
+  const affected = downstreamPhases(id).filter((p) => isWorked(state, p));
+  const { next, impact } = invalidate(state, affected, firstGateFor([id, ...affected]));
+  const reopened = setPhase(next, id, { status: "in_progress" });
+  return record(reopened, { type: "reopen", id, reason, ...impact }, now);
 }
 
 export function judgeGate(state, id, judgement, now) {
@@ -138,28 +202,48 @@ export function judgeGate(state, id, judgement, now) {
     status: decision,
     by: isDelegated ? "委任判定 (AI)" : by,
     record: recordPath,
-    conditions,
+    conditions: conditions.map((text) => ({ text, evidence: null })),
     at: now,
   };
-  return record(setGate(state, id, result), { type: "gate", id, decision, by: result.by }, now);
+  const event = { type: "gate", id, decision, by: result.by, record: recordPath, conditions };
+  return record(setGate(state, id, result), event, now);
+}
+
+export function resolveCondition(state, id, { number, evidence }, now) {
+  assertGate(id);
+  const conditions = state.gates[id].conditions ?? [];
+  assert(conditions[number - 1], `${id} に条件 ${number} はありません`);
+  const updated = conditions.map((c, i) => (i === number - 1 ? { ...c, evidence } : c));
+  return record(setGate(state, id, { conditions: updated }), { type: "condition", id, number, evidence }, now);
 }
 
 function assertNoCycle(items) {
+  const checked = new Set();
   const visit = (id, path) => {
+    if (checked.has(id)) return;
     assert(!path.includes(id), `作業項目の依存が循環しています: ${[...path, id].join(" -> ")}`);
     const item = items.find((i) => i.id === id);
     assert(item, `存在しない作業項目に依存しています: ${id}`);
     for (const dependency of item.dependsOn) visit(dependency, [...path, id]);
+    checked.add(id);
   };
   for (const { id } of items) visit(id, []);
 }
 
+const isText = (value) => typeof value === "string" && value.trim() !== "";
+const isTextList = (value) => Array.isArray(value) && value.every(isText);
+
 /** 依存先が後から出てきてもよいように、まとめて受け取って検証する。 */
 export function addItems(state, items, now) {
   assert(state.phases["05"].status !== "done", "工程 05 は完了しています。追加するなら reopen してください");
+  assert(Array.isArray(items), "作業項目は配列で渡してください");
   const added = items.map(({ id, title, requirements = [], dependsOn = [], ticket = null }) => {
-    assert(id && title, "作業項目には id と title が必要です");
-    assert(requirements.length > 0, `${id}: requirements に要件 ID (FR-001 など) を指定してください`);
+    assert(isText(id) && isText(title), "作業項目の id と title は、空でない文字列にしてください");
+    assert(
+      isTextList(requirements) && requirements.length > 0,
+      `${id}: requirements に要件 ID (FR-001 など) の配列を指定してください`,
+    );
+    assert(isTextList(dependsOn), `${id}: dependsOn は作業項目 ID の配列にしてください`);
     return { id, title, requirements, dependsOn, ticket, pr: null, status: "todo" };
   });
   const all = [...state.items, ...added];
@@ -168,22 +252,37 @@ export function addItems(state, items, now) {
   return record({ ...state, items: all }, { type: "items", ids: added.map((i) => i.id) }, now);
 }
 
-export function updateItem(state, id, { status, pr, ticket }, now) {
+export function updateItem(state, id, { status, pr, ticket, dependsOn, reason, approver }, now) {
   const item = state.items.find((i) => i.id === id);
   assert(item, `作業項目がありません: ${id}`);
   if (status) assertOneOf(status, ITEM_STATUSES, "status");
+  assert(item.status !== "cancelled", `${id} は取り下げ済みです。必要なら新しい ID で登録してください`);
+  if (status || dependsOn) {
+    assert(state.phases["05"].status !== "done", "工程 05 は完了しています。変えるなら reopen してください");
+  }
   const updated = {
     ...item,
+    ...(dependsOn ? { dependsOn } : {}),
     ...(status ? { status } : {}),
     ...(pr ? { pr } : {}),
     ...(ticket ? { ticket } : {}),
   };
   assert(updated.status !== "done" || updated.pr, `${id}: 完了にするには --pr が必要です`);
   if (["in_progress", "in_review", "done"].includes(status)) {
-    const open = item.dependsOn.filter((d) => state.items.find((i) => i.id === d).status !== "done");
+    const open = updated.dependsOn.filter((d) => state.items.find((i) => i.id === d)?.status !== "done");
     assert(open.length === 0, `${id}: 依存する作業項目が終わっていません: ${open.join(", ")}`);
     assert(state.phases["05"].status === "in_progress", "工程 05 を開始していません");
   }
+  if (status === "cancelled") {
+    assert(item.status !== "done", `${id} は完了しているので取り下げられません`);
+    assert(reason && approver, "取り下げには --reason, --approver が必要です");
+    const dependents = state.items
+      .filter((i) => i.dependsOn.includes(id) && i.status !== "cancelled")
+      .map((i) => i.id);
+    assert(dependents.length === 0, `${id} に依存する作業項目があります: ${dependents.join(", ")}`);
+  }
   const items = state.items.map((i) => (i.id === id ? updated : i));
-  return record({ ...state, items }, { type: "item", id, status: updated.status }, now);
+  assertNoCycle(items);
+  const event = { type: "item", id, status: updated.status, ...(reason ? { reason, approver } : {}) };
+  return record({ ...state, items }, event, now);
 }

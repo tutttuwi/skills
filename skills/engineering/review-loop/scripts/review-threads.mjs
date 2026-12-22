@@ -6,12 +6,21 @@
 //   review-threads.mjs reply   --pr <URL> --thread <ID> --body-file <file> [--resolve]
 //   review-threads.mjs resolve --pr <URL> --thread <ID>
 //
+// list は、次に使うレビュー回数 (nextRound)、投稿済みサマリ、スレッドを返す。
 // post はサマリ 1 件と、指摘ごとに 1 スレッドを投稿する。本文に埋めた目印で
 // 投稿済みを見分けるので、途中で失敗しても同じファイルで再実行できる。
 import { readFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { locate } from "./lib/diff.mjs";
-import { markers, summaryBody, validateReview, verifyBody } from "./lib/findings.mjs";
+import {
+  findingBody,
+  markers,
+  nextRound,
+  parseSummary,
+  summaryBody,
+  validateReview,
+  verifyBody,
+} from "./lib/findings.mjs";
 import { createGitHub } from "./lib/github.mjs";
 import { createGitLab } from "./lib/gitlab.mjs";
 
@@ -29,6 +38,8 @@ function required(values, ...names) {
   const missing = names.filter((name) => !values[name]);
   if (missing.length > 0) throw new Error(`--${missing.join(", --")} を指定してください`);
 }
+
+const getSummaries = (client) => client.getSummaryBodies().map(parseSummary).filter(Boolean);
 
 function pendingVerifications(review, threads) {
   const byId = new Map(threads.map((t) => [t.id, t]));
@@ -56,19 +67,28 @@ function post(client, values) {
   }
   const threads = client.getThreads();
   const threadText = threads.flatMap((t) => t.comments.map((c) => c.body)).join("\n");
-  const hasSummary = client
-    .getSummaryBodies()
-    .some((body) => body.includes(markers.summary(review.round)));
+  const summaries = getSummaries(client);
+  const posted = summaries.find((s) => s.round === review.round);
+  if (posted && posted.headSha !== review.headSha) {
+    throw new Error(
+      `${review.round} 回目は、別のコミット (${posted.headSha}) のレビューとして投稿済みです。round を ${nextRound(summaries, threads)} に、指摘の ID も合わせて変えてください。`,
+    );
+  }
+  const hasSummary = posted !== undefined;
   const isPosted = (f) => threadText.includes(markers.finding(f.id));
   const files = client.getFiles();
   const placed = review.findings
     .filter((f) => !isPosted(f))
-    .map((finding) => ({ finding, place: locate(finding, files) }));
+    .map((finding) => {
+      const place = locate(finding, files);
+      return { finding, place, body: findingBody(finding, place, client.suggestionInfo(place)) };
+    });
   const verifications = pendingVerifications(review, threads);
   const result = {
     summary: hasSummary ? "skipped" : "posted",
     findings: placed.map(({ finding, place }) => ({ id: finding.id, place: place.kind })),
     skipped: review.findings.filter(isPosted).map((f) => f.id),
+    confidential: review.confidential.length, // 投稿しない。進行役がユーザーに直接伝える
     verified: verifications.map(({ threadId, status }) => ({ threadId, status })),
   };
   if (values["dry-run"]) {
@@ -85,7 +105,13 @@ function post(client, values) {
 
 const commands = {
   list(client, values) {
-    print(client.getThreads().filter((t) => !values.unresolved || !t.isResolved));
+    const threads = client.getThreads();
+    const summaries = getSummaries(client);
+    print({
+      nextRound: nextRound(summaries, threads),
+      summaries,
+      threads: threads.filter((t) => !values.unresolved || !t.isResolved),
+    });
   },
   post,
   reply(client, values) {

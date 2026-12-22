@@ -42,7 +42,9 @@ playbook-autopilot (進行役。状態を書き換えるのはこれだけ)
 | `implementItems` がある | Skill ツールで "playbook-phase" を工程 05 で呼び、着手する |
 | `continuePhases` がある | Skill ツールで "playbook-phase" を呼び、途中から続ける |
 | `startPhases` がある | Skill ツールで "playbook-phase" を呼び、始める |
-| 何もない | 全工程が終わった。手順 4 へ |
+| 上のどれもない | 全工程が終わった。手順 4 へ |
+
+`openConditions` は、条件付き Go の未解決の条件。担当者と期限を課題管理表で確かめ、期限の近いものから片付ける。次のゲートまでに残っていれば、判定者に示す (PM-16)。
 
 `hold` のゲートは、直しが終わるまで再判定に出さない。工程 12 の作業中に G5 が `judgeGates` に出ても、12 の成果物とリハーサルがそろうまでは工程を続ける。G6 も同じく、ハイパーケアが終わるまで待つ。
 

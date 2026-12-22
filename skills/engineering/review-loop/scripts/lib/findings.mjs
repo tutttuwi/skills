@@ -29,6 +29,11 @@ function findingErrors(finding, index, round) {
   if (!DECISIONS.includes(finding.decision)) {
     errors.push(`${at}.decision は ${DECISIONS.join(" / ")} のいずれかにしてください`);
   }
+  for (const key of ["suggestion", "category", "checkId", "question"]) {
+    if (finding[key] !== undefined && typeof finding[key] !== "string") {
+      errors.push(`${at}.${key} は文字列にしてください`);
+    }
+  }
   if (finding.decision === "human" && !isText(finding.question)) {
     errors.push(`${at}.question がありません (decision が human のときは必須)`);
   }
@@ -46,22 +51,33 @@ function verifiedErrors(entry, index) {
   ];
 }
 
-/** 問題があれば全件まとめて投げる。なければ欠けている配列を補った複製を返す。 */
-export function validateReview(review) {
+/** 省略可の項目に入った null は、省略と同じに扱う。 */
+const withoutNulls = (value) =>
+  Object.fromEntries(Object.entries(value ?? {}).filter(([, item]) => item !== null));
+
+/** 問題があれば全件まとめて投げる。なければ、null を除き、欠けている配列を補った複製を返す。 */
+export function validateReview(input) {
+  const review = withoutNulls(input);
   const errors = [];
   if (!isLine(review?.round)) errors.push("round は 1 以上の整数にしてください");
   if (!isText(review?.headSha)) errors.push("headSha がありません");
   if (!isText(review?.summary)) errors.push("summary がありません");
   if (!Array.isArray(review?.findings)) errors.push("findings は配列にしてください");
-  const findings = Array.isArray(review?.findings) ? review.findings : [];
-  const verified = Array.isArray(review?.verified) ? review.verified : [];
+  for (const key of ["verified", "confidential"]) {
+    if (review[key] !== undefined && !Array.isArray(review[key])) {
+      errors.push(`${key} は配列にしてください`);
+    }
+  }
+  const findings = Array.isArray(review.findings) ? review.findings.map(withoutNulls) : [];
+  const verified = Array.isArray(review.verified) ? review.verified : [];
+  const confidential = Array.isArray(review.confidential) ? review.confidential : [];
   findings.forEach((f, i) => errors.push(...findingErrors(f, i, review?.round)));
   verified.forEach((v, i) => errors.push(...verifiedErrors(v, i)));
   if (new Set(findings.map((f) => f.id)).size !== findings.length) {
     errors.push("findings の id が重複しています");
   }
   if (errors.length > 0) throw new Error(`レビュー結果が不正です:\n- ${errors.join("\n- ")}`);
-  return { ...review, findings, verified };
+  return { ...review, findings, verified, confidential };
 }
 
 export const markers = {
@@ -69,6 +85,24 @@ export const markers = {
   finding: (id) => `<!-- review-loop:finding:${id} -->`,
   verify: (round) => `<!-- review-loop:verify:${round} -->`,
 };
+
+const SUMMARY_PATTERN = /<!-- review-loop:summary:(\d+) -->/;
+const HEAD_LABEL = "対象コミット: ";
+
+/** 投稿済みのサマリから、回数と対象コミットを読む。サマリでなければ null。 */
+export function parseSummary(body) {
+  const round = body.match(SUMMARY_PATTERN);
+  if (!round) return null;
+  const head = body.match(new RegExp(`^${HEAD_LABEL}(\\S+)`, "m"));
+  return { round: Number(round[1]), headSha: head?.[1] ?? null };
+}
+
+/** 投稿済みのサマリと指摘の両方から、次の回数を決める。 */
+export function nextRound(summaries, threads) {
+  const text = threads.flatMap((t) => t.comments.map((c) => c.body)).join("\n");
+  const used = [...text.matchAll(/<!-- review-loop:finding:R(\d+)-/g)].map((m) => Number(m[1]));
+  return Math.max(0, ...used, ...summaries.map((s) => s.round)) + 1;
+}
 
 /** 本文に含まれるバッククォートの連なりより長い囲みを使う。 */
 function fenced(code, info) {
@@ -117,7 +151,7 @@ export function summaryBody(review) {
   const verified = VERIFY_STATUSES.map((s) => review.verified.filter((v) => v.status === s).length);
   return [
     `## 自動レビュー サマリ (${review.round} 回目)`,
-    `対象コミット: ${review.headSha}`,
+    `${HEAD_LABEL}${review.headSha}`,
     review.summary,
     `新しい指摘: ${review.findings.length} 件 (${SEVERITIES.map((s) => `${s} ${count((f) => f.severity === s)}`).join(" / ")})、うち人間の確認が必要: ${human} 件`,
     review.findings.length > 0 ? table : null,

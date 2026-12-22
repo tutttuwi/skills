@@ -13,6 +13,12 @@ description: "Use when a project should follow pmbok-dev-playbook and needs its 
 
 `node $PB status` で状態が表示されたら、設定済み。B へ進む。
 
+状態がないときは、初期設定の前に、コミット済みの `playbook-state.json` を探す (既定は `docs/project/`)。あれば、別のマシンや clone で始まったプロジェクトなので、`init` せずに引き継ぐ。
+
+1. 下の 1 の要領でプレイブックを取得し、snapshot の `playbook.commit` を checkout する。
+2. `node $PB restore --file <snapshot> --playbook "$PLAYBOOK"` を実行する。
+3. snapshot は最後のゲートの時点のもの。その後の進み具合を PR / MR と文書で確かめ、状態に反映する。
+
 ### 1. プレイブックを取得する
 
 ユーザーが場所を指定していれば、それを使う。なければ `~/.cache/playbook/pmbok-dev-playbook` に clone し、コミットを控える。途中で版が変わると基準がずれるので、進行中のプロジェクトでは更新しない。
@@ -40,6 +46,11 @@ git -C "$PLAYBOOK" rev-parse HEAD
 | マージ | `human`: 人がマージする / `auto`: レビューと CI を通ったら AI がマージする | `human` |
 
 G0、G1、G5、G6 は、投資、要件、本番移行、終結の判断なので委任できない。委任と `auto` は、ユーザーが明示的に選んだときだけ設定する。
+
+`auto` を選んだら、工程 05 の終了基準「すべてのプルリクエストに 1 件以上の承認がある」をどう満たすかも選んでもらい、承認者と理由をテーラリングの決定として記録する。
+
+- **review-loop で代える** (推奨): 別のエージェントによるレビューが、未解決の指摘なしで終わったことを、承認の代わりにする。
+- **人の承認を必須にする**: 監査や規制があるとき。`auto` は、承認後のマージだけを自動にする。
 
 ### 3. 状態を作る
 
@@ -72,9 +83,13 @@ node $PB skip 08 --reason "外部システムがない" --approver "<承認者>"
 | `status` | 全体の表 |
 | `start <工程>` / `done <工程> --evidence <パス>` | 工程の開始と完了 |
 | `gate <ゲート> ...` | 判定の記録。`playbook-gate` が使う |
+| `condition <ゲート> --number <番号> --evidence <パス>` | 条件付き Go の条件を解決済みにする |
+| `policy [--merge ...] [--delegate ...] [--size ...] [--lifecycle ...]` | テーラリングの変更。`--reason` と `--approver` が必要 |
+| `skip` / `unskip <工程かゲート>` | 省略と、その取り消し。同上。取り消すと、先に進めた工程とゲートが無効になる |
 | `items --file <json>` / `item <ID> --status ... --pr ...` | 作業項目の登録と更新 |
+| `item <ID> --status cancelled --reason ... --approver ...` | 作業項目の取り下げ。依存する項目があれば、先に `--depends-on` で外す |
 | `reopen <工程> --reason <理由>` | 手戻り。下流の工程とゲートが無効になる |
-| `snapshot --file <path>` / `restore --file <path>` | 別のマシンや clone への引き継ぎ |
+| `snapshot --file <path>` / `restore --file <path> --playbook <path>` | 別のマシンや clone への引き継ぎ |
 
 作業項目の形式。`requirements` には RTM の要件 ID を書く。
 

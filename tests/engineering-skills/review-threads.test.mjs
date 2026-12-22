@@ -124,7 +124,7 @@ test("GitHub: サマリ 1 件と、指摘ごとのスレッドを投稿する", 
 test("GitHub: 再実行しても、投稿済みのサマリと指摘を重複させない", () => {
   const routes = githubRoutes({
     threads: [thread("T1", markers.finding("R1-01"))],
-    reviews: [{ body: markers.summary(1) }],
+    reviews: [{ body: `対象コミット: sha1\n${markers.summary(1)}` }],
   });
   const second = { ...FINDING, id: "R1-02" };
   const { writes, stdout } = post(GITHUB_PR, { ...REVIEW, findings: [FINDING, second] }, routes);
@@ -180,4 +180,38 @@ test("GitLab: サマリはノート、指摘は位置つきのディスカッシ
   assert.match(added.body, /suggestion:-1\+0/);
   assert.equal(unchanged.position.old_line, 3);
   assert.equal(outside.position, undefined);
+});
+
+test("list は、指摘 0 件の回も数えて次の回数を返す", () => {
+  const routes = githubRoutes({
+    threads: [thread("T1", markers.finding("R1-01"))],
+    reviews: [{ body: `対象コミット: old\n${markers.summary(2)}` }, { body: null }],
+  });
+  const { stdout } = run(["list", "--pr", GITHUB_PR], routes);
+  const { nextRound, summaries, threads } = JSON.parse(stdout);
+  assert.deepEqual([nextRound, summaries, threads.length], [3, [{ round: 2, headSha: "old" }], 1]);
+});
+
+test("別のコミットで使った回数は拒否し、次の回数を示す", () => {
+  const routes = githubRoutes({ reviews: [{ body: `対象コミット: old\n${markers.summary(1)}` }] });
+  const { status, stderr, writes } = post(GITHUB_PR, REVIEW, routes);
+  assert.equal(status, 1);
+  assert.match(stderr, /round を 2 に/);
+  assert.equal(writes.length, 0);
+});
+
+test("省略可の項目が null でも投稿でき、型が違えば投稿前に拒否する", () => {
+  const nulls = { ...FINDING, suggestion: null, category: null, checkId: null, startLine: null };
+  const posted = post(GITLAB_MR, { ...REVIEW, findings: [nulls], verified: null }, gitlabRoutes);
+  assert.equal(posted.status, 0, posted.stderr);
+  assert.doesNotMatch(posted.writes[1].payload.body, /修正案|null/);
+  assert.throws(() => validateReview({ ...REVIEW, findings: [{ ...FINDING, suggestion: 1 }] }), /suggestion/);
+  assert.throws(() => validateReview({ ...REVIEW, verified: { threadId: "T" } }), /verified は配列/);
+});
+
+test("公開しない指摘は、内容を投稿せず件数だけを返す", () => {
+  const confidential = [{ title: "秘密の脆弱性", body: "詳細" }];
+  const { stdout, writes } = post(GITHUB_PR, { ...REVIEW, confidential }, githubRoutes());
+  assert.equal(JSON.parse(stdout).confidential, 1);
+  assert.doesNotMatch(JSON.stringify(writes), /脆弱性/);
 });

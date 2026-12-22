@@ -1,5 +1,4 @@
 import { createApi } from "./api.mjs";
-import { findingBody } from "./findings.mjs";
 
 export function createGitLab({ host, project, number }) {
   const { call, getAll } = createApi("glab", host);
@@ -18,6 +17,8 @@ export function createGitLab({ host, project, number }) {
   });
 
   return {
+    suggestionInfo: (place) => `suggestion:-${place.startLine ? place.line - place.startLine : 0}+0`,
+
     getHeadSha: () => call("GET", mr).sha,
 
     getFiles: () =>
@@ -46,10 +47,9 @@ export function createGitLab({ host, project, number }) {
       if (summary !== null) call("POST", `${mr}/notes`, { body: summary });
       if (placed.length === 0) return;
       const refs = call("GET", mr).diff_refs;
-      for (const { finding, place } of placed) {
-        const above = place.startLine ? place.line - place.startLine : 0;
+      for (const { place, body } of placed) {
         call("POST", `${mr}/discussions`, {
-          body: findingBody(finding, place, `suggestion:-${above}+0`),
+          body,
           ...(place.kind === "line" ? { position: position(place, refs) } : {}),
         });
       }

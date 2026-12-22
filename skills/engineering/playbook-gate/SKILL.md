@@ -66,7 +66,9 @@ node $PB gate G1 --decision conditional_go --by "<判定者>" --record <記録�
 node $PB gate G2 --decision go --delegated --must-ng 0 --record <記録のパス>
 ```
 
-- 条件付き Go の条件は、課題管理表にも載せる。
-- Go なら、`node $PB snapshot --file <docs>/playbook-state.json` を実行し、記録と一緒にコミットして PR / MR にする。マージは設定の方針に従う。リポジトリでタグを使っているなら、ベースラインのタグ (`baseline-g1` など) を付けるか提案する。
-- Hold なら、直す工程を `reopen` し、直すことの一覧を渡す。
+どの判定でも、続けて `node $PB snapshot --file <docs>/playbook-state.json` を実行し、記録と一緒にコミットして PR / MR にする。マージは設定の方針に従う。判定のたびに書き足すので、同じゲートの再判定では同じ記録を更新する。
+
+- Go と条件付き Go では、リポジトリでタグを使っているなら、ベースラインのタグ (`baseline-g1` など) を付けるか提案する。
+- 条件付き Go の条件は、課題管理表にも載せる。片付いたら `node $PB condition <ゲート> --number <番号> --evidence <パス>` で解決済みにする。
+- Hold なら、直すことの一覧を渡す。直す工程が `done` なら `reopen` する。作業中の工程 (G5 の 12、G6 の 13) は、そのまま直しを続ける。
 - Stop なら、以後の工程を始めない。完了報告書を作るかを聞く。

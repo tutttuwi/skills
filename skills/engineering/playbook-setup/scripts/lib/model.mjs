@@ -1,14 +1,14 @@
 // pmbok-dev-playbook の工程 (01〜13) とゲート (G0〜G6) の順序。
 // 出典: docs/lifecycle.ja.md「フェーズゲート」、docs/tailoring.ja.md「成果物テーラリング」。
 
-/** requires: 着手前に終わっている工程 / gate: 着手前に通過しているゲート / skippable: 統合・省略できるか */
+/** requires: 着手前に終わっている工程 / finishAfter: 並行してよいが、先には終えられない工程 / gate: 着手前に通過しているゲート / skippable: 統合・省略できるか */
 export const PHASES = {
   "01": { name: "企画・構想", requires: [], gate: null, skippable: false },
   "02": { name: "要求分析・要件定義", requires: ["01"], gate: "G0", skippable: false },
   "03": { name: "基本設計", requires: ["02"], gate: "G1", skippable: false },
   "04": { name: "詳細設計", requires: ["03"], gate: "G1", skippable: true },
   "05": { name: "実装・開発", requires: ["04"], gate: "G2", skippable: false },
-  "06": { name: "単体テスト", requires: ["04"], gate: "G2", skippable: false },
+  "06": { name: "単体テスト", requires: ["04"], finishAfter: ["05"], gate: "G2", skippable: false },
   "07": { name: "内部結合テスト", requires: ["05", "06"], gate: "G3", skippable: true },
   "08": { name: "外部結合テスト", requires: ["07"], gate: "G3", skippable: true },
   "09": { name: "性能テスト", requires: ["07"], gate: "G3", skippable: true },
@@ -17,6 +17,9 @@ export const PHASES = {
   "12": { name: "リリース", requires: ["09", "10", "11"], gate: "G4", skippable: false },
   "13": { name: "運用", requires: ["12"], gate: "G5", skippable: true },
 };
+
+/** 工程の順番。"10" のようなキーは先に列挙されるので、並べ直す。 */
+export const PHASE_IDS = Object.keys(PHASES).sort();
 
 /** closes: 終わっている必要がある工程 / during: 着手していればよい工程 / canDelegate: AI の判定に委任できるか */
 export const GATES = {
@@ -37,7 +40,7 @@ export const GATES = {
 };
 
 export const DECISIONS = ["go", "conditional_go", "hold", "stop"];
-export const ITEM_STATUSES = ["todo", "in_progress", "in_review", "blocked", "done"];
+export const ITEM_STATUSES = ["todo", "in_progress", "in_review", "blocked", "done", "cancelled"];
 
 export const isPhaseClosed = (state, id) => ["done", "skipped"].includes(state.phases[id].status);
 export const isGatePassed = (state, id) =>
@@ -57,11 +60,13 @@ function effectiveRequires(state, id) {
   return [...new Set(expanded)];
 }
 
+export const stoppedGates = (state) =>
+  Object.keys(GATES).filter((g) => state.gates[g].status === "stop");
+
 export function phaseBlockers(state, id) {
   const { gate } = PHASES[id];
-  const stopped = Object.keys(GATES).filter((g) => state.gates[g].status === "stop");
   return [
-    ...stopped.map((g) => `${g} で中止と判定されています`),
+    ...stoppedGates(state).map((g) => `${g} で中止と判定されています`),
     ...effectiveRequires(state, id)
       .filter((p) => !isPhaseClosed(state, p))
       .map((p) => `工程 ${p} が終わっていません`),
@@ -86,8 +91,8 @@ export function gateBlockers(state, id) {
 export function downstreamPhases(id) {
   const found = new Set();
   const visit = (target) => {
-    for (const [phase, { requires }] of Object.entries(PHASES)) {
-      if (requires.includes(target) && !found.has(phase)) {
+    for (const [phase, { requires, finishAfter = [] }] of Object.entries(PHASES)) {
+      if ([...requires, ...finishAfter].includes(target) && !found.has(phase)) {
         found.add(phase);
         visit(phase);
       }
@@ -103,12 +108,11 @@ export const isItemReady = (state, item) =>
 
 /** 今すぐ進められること。 */
 export function nextActions(state) {
-  const phaseIds = Object.keys(PHASES);
   const inBuild = state.phases["05"].status === "in_progress";
   return {
-    stopped: Object.keys(GATES).filter((g) => state.gates[g].status === "stop"),
-    continuePhases: phaseIds.filter((id) => state.phases[id].status === "in_progress"),
-    startPhases: phaseIds.filter(
+    stopped: stoppedGates(state),
+    continuePhases: PHASE_IDS.filter((id) => state.phases[id].status === "in_progress"),
+    startPhases: PHASE_IDS.filter(
       (id) =>
         ["not_started", "stale"].includes(state.phases[id].status) &&
         phaseBlockers(state, id).length === 0,
@@ -120,8 +124,10 @@ export function nextActions(state) {
     activeItems: state.items
       .filter((i) => ["in_progress", "in_review", "blocked"].includes(i.status))
       .map(({ id, status, pr }) => ({ id, status, pr })),
-    openConditions: Object.keys(GATES)
-      .filter((g) => state.gates[g].status === "conditional_go")
-      .map((g) => ({ gate: g, conditions: state.gates[g].conditions })),
+    openConditions: Object.keys(GATES).flatMap((gate) =>
+      (state.gates[gate].conditions ?? []).flatMap(({ text, evidence }, i) =>
+        evidence === null ? [{ gate, number: i + 1, condition: text }] : [],
+      ),
+    ),
   };
 }
