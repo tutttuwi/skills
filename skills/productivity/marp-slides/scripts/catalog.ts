@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { resolveConfig, renderers } from './config.ts';
 import { brands, contrasts, modes, presets, resolvePalette } from './design.ts';
+import { duplicateAttributes } from './markup.ts';
 import { chromePath, fail, ids, layoutIds, layouts, purposes, readDeck, render, themeIds, themes, yaml } from './shared.ts';
 
 function readCatalog() {
@@ -26,6 +27,8 @@ function readCatalog() {
     if (!layoutOrder.includes(`(${id}/layout.yaml)`)) throw new Error(id + ' が一覧にありません。');
     const deck = readFileSync(file, 'utf8').split(/^---[ \t]*\r?$/m);
     if (deck.length !== 3 || !deck[2].trim()) throw new Error(id + ' のテンプレートを1ページにしてください。');
+    const duplicates = duplicateAttributes(deck[2]);
+    if (duplicates.length) throw new Error(`${id} のタグに同じ属性が2回あります: ${duplicates.join(', ')}`);
     const body = deck[2].trim().replaceAll('../cover.svg', './cover.svg');
     const entries = layoutsByTheme.get(directives.theme) ?? [];
     entries.push({ directory, body });

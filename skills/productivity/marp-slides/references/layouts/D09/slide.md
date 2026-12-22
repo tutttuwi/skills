@@ -39,6 +39,6 @@ lang: ja
   <text x="635" y="98.67949192431124" fill="var(--ink)" text-anchor="middle" font-size="18">C</text>
   <circle cx="875" cy="68" r="24.49489742783178" fill="var(--accent)" stroke="var(--accent)" fill-opacity=".35" stroke-width="2"/>
   <text x="875" y="35.50510257216822" fill="var(--ink)" text-anchor="middle" font-size="18">D</text>
-  <text x="840" y="33" fill="var(--ink)" text-anchor="middle" font-size="18">円の面積：活動人数</text>
+  <text x="95" y="365" fill="var(--ink)" text-anchor="start" font-size="18">円の面積：活動人数</text>
 </svg>
 </div><p class="source note">例示用データ（架空）</p>
