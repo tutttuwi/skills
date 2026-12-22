@@ -5,6 +5,8 @@ size: 16:9
 lang: ja
 ---
 
+<!-- _class: "fill" -->
+
 ## コード部分強調
 
 <pre><code>const raw = form.value;

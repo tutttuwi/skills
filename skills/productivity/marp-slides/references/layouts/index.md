@@ -2,9 +2,19 @@
 
 ページで示したい関係を基準に選ぶ。各IDの YAML に用途・構成・制約を、Markdown に実装例を、PNG に出力イメージを収録。CSS は [共通レイアウト](../themes/base.css) と各テーマを参照する。
 
-関連項目の配置なら L/C、単独の強調なら H、対比なら B、順序なら F/T、構造なら S、データなら D、判断なら M、技術詳細なら E、画面なら P、学習なら K、話の流れなら N を参照する。
+表紙・目次・章扉などの定番ページなら O、関連項目の配置なら L/C、単独の強調なら H、対比なら B、順序なら F/T、構造なら S、データなら D、判断なら M、技術詳細なら E、画面なら P、学習なら K、話の流れなら N を参照する。
 
 レイアウトを追加・編集したら、一覧のリンクを更新する。スキルのディレクトリで `npm run catalog` を実行すると PNG を再生成する。`npm run check` は定義と PNG の形式を確認する。
+
+## O — 定番ページ
+
+| ID | フォーマット | 使いどころ | テンプレート |
+| --- | --- | --- | --- |
+| O01 | 表紙 | 題名・対象・日付・発表者を示して資料を始める | [YAML](O01/layout.yaml) · [Markdown](O01/slide.md) · [PNG](O01/preview.png) |
+| O02 | 目次・アジェンダ | 扱う項目と順序、時間またはページを最初に伝える | [YAML](O02/layout.yaml) · [Markdown](O02/slide.md) · [PNG](O02/preview.png) |
+| O03 | 中表紙・章扉 | 章の切り替わりと全体の中の現在地を示す | [YAML](O03/layout.yaml) · [Markdown](O03/slide.md) · [PNG](O03/preview.png) |
+| O04 | 登壇者・人物紹介 | 話し手や担当者が誰で、題材とどう関わるかを伝える | [YAML](O04/layout.yaml) · [Markdown](O04/slide.md) · [PNG](O04/preview.png) |
+| O05 | 最終ページ | 要点と、聞き手に頼みたいこと・連絡先を残して終える | [YAML](O05/layout.yaml) · [Markdown](O05/slide.md) · [PNG](O05/preview.png) |
 
 ## L — 基本レイアウト
 
@@ -37,6 +47,9 @@
 | H08 | 結論先出し | 上に結論を置き直下で根拠を示す | [YAML](H08/layout.yaml) · [Markdown](H08/slide.md) · [PNG](H08/preview.png) |
 | H09 | シンボル | 象徴的な図でメッセージの理解を助ける | [YAML](H09/layout.yaml) · [Markdown](H09/slide.md) · [PNG](H09/preview.png) |
 | H10 | 背景グラデーション | 短い章題を抽象的な背景で区切る | [YAML](H10/layout.yaml) · [Markdown](H10/slide.md) · [PNG](H10/preview.png) |
+| H11 | 強調つきメッセージ | 結論の一文で、読ませたい語をマーカーで示す | [YAML](H11/layout.yaml) · [Markdown](H11/slide.md) · [PNG](H11/preview.png) |
+| H12 | 写真とグラデーション | 写真の明るさを残し、文字の側だけを暗くして題名を重ねる | [YAML](H12/layout.yaml) · [Markdown](H12/slide.md) · [PNG](H12/preview.png) |
+| H13 | 写真と文字パネル | 明暗や模様の多い写真でも、面を敷いて文字を読ませる | [YAML](H13/layout.yaml) · [Markdown](H13/slide.md) · [PNG](H13/preview.png) |
 
 ## C — カード・情報整理
 
@@ -52,6 +65,7 @@
 | C08 | タグ・チップ | 短い属性を一覧化する | [YAML](C08/layout.yaml) · [Markdown](C08/slide.md) · [PNG](C08/preview.png) |
 | C09 | ランキング | 順位と評価理由を同時に示す | [YAML](C09/layout.yaml) · [Markdown](C09/slide.md) · [PNG](C09/preview.png) |
 | C10 | 重要度別リスト | 重要度によって文字や余白の比重を変える | [YAML](C10/layout.yaml) · [Markdown](C10/slide.md) · [PNG](C10/preview.png) |
+| C11 | 写真の並列 | 複数の写真を同じ比率と間隔で並べて場面を見比べる | [YAML](C11/layout.yaml) · [Markdown](C11/slide.md) · [PNG](C11/preview.png) |
 
 ## B — 比較・対比
 
@@ -67,6 +81,8 @@
 | B08 | 差分強調 | 共通部分を残して変更点を強調する | [YAML](B08/layout.yaml) · [Markdown](B08/slide.md) · [PNG](B08/preview.png) |
 | B09 | トレードオフ | 二つの評価軸の得失を示す | [YAML](B09/layout.yaml) · [Markdown](B09/slide.md) · [PNG](B09/preview.png) |
 | B10 | 新旧アーキテクチャ比較 | ノードと接続の変化を同じ縮尺で示す | [YAML](B10/layout.yaml) · [Markdown](B10/slide.md) · [PNG](B10/preview.png) |
+| B11 | 料金表 | プランごとの価格と含まれる内容を比べ、勧めるプランを示す | [YAML](B11/layout.yaml) · [Markdown](B11/slide.md) · [PNG](B11/preview.png) |
+| B12 | 推奨列つき比較表 | 同じ評価軸で複数案を比べ、勧める列を一目で示す | [YAML](B12/layout.yaml) · [Markdown](B12/slide.md) · [PNG](B12/preview.png) |
 
 ## F — フロー・プロセス
 
@@ -86,6 +102,9 @@
 | F12 | ファネル | 各段階で対象数が絞られる様子を示す | [YAML](F12/layout.yaml) · [Markdown](F12/slide.md) · [PNG](F12/preview.png) |
 | F13 | フィードバックループ | 出力を前工程へ戻す箇所を示す | [YAML](F13/layout.yaml) · [Markdown](F13/slide.md) · [PNG](F13/preview.png) |
 | F14 | 状態遷移 | 状態と移行条件を明示する | [YAML](F14/layout.yaml) · [Markdown](F14/slide.md) · [PNG](F14/preview.png) |
+| F15 | 矢羽根ステップ | 3〜5段階の流れと現在の段階を帯で示す | [YAML](F15/layout.yaml) · [Markdown](F15/slide.md) · [PNG](F15/preview.png) |
+| F16 | 階段ステップ | 段階を踏んで到達点に近づく様子を高さで示す | [YAML](F16/layout.yaml) · [Markdown](F16/slide.md) · [PNG](F16/preview.png) |
+| F17 | アイコン付きステップ | 少数の手順を図柄と短い動作で覚えてもらう | [YAML](F17/layout.yaml) · [Markdown](F17/slide.md) · [PNG](F17/preview.png) |
 
 ## T — 時系列・計画
 
@@ -144,6 +163,7 @@
 | D16 | ゲージ | 現在値と基準の位置関係を示す | [YAML](D16/layout.yaml) · [Markdown](D16/slide.md) · [PNG](D16/preview.png) |
 | D17 | スパークライン | 表の中で値と短期推移を併記する | [YAML](D17/layout.yaml) · [Markdown](D17/slide.md) · [PNG](D17/preview.png) |
 | D18 | 実績・目標比較 | 実績、目標、差分を比較する | [YAML](D18/layout.yaml) · [Markdown](D18/slide.md) · [PNG](D18/preview.png) |
+| D19 | アイコングラフ | 「10人中7人」のような割合を、数えられる人数で伝える | [YAML](D19/layout.yaml) · [Markdown](D19/slide.md) · [PNG](D19/preview.png) |
 
 ## M — 戦略・意思決定
 

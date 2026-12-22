@@ -5,6 +5,8 @@ size: 16:9
 lang: ja
 ---
 
+<!-- _class: "fill" -->
+
 ## 申請 API を入出力・判断・保存に分ける
 
 <div class="card featured">

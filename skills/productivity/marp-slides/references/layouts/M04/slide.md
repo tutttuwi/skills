@@ -5,6 +5,8 @@ size: 16:9
 lang: ja
 ---
 
+<!-- _class: "fill" -->
+
 ## リスクマトリクス
 
 <div class="matrix"><p>影響度 ↑</p><div class="grid two">

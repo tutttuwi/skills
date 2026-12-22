@@ -5,6 +5,8 @@ size: 16:9
 lang: ja
 ---
 
+<!-- _class: "fill" -->
+
 ## 2×2マトリクス
 
 <div class="matrix"><p>重要度 ↑</p><div class="grid two">

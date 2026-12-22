@@ -5,6 +5,8 @@ size: 16:9
 lang: ja
 ---
 
+<!-- _class: "fill" -->
+
 ## APIリクエスト・レスポンス
 
 <div class="grid two">

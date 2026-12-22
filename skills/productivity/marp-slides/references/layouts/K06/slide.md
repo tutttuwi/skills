@@ -5,6 +5,8 @@ size: 16:9
 lang: ja
 ---
 
+<!-- _class: "fill" -->
+
 ## B 公開カテゴリ一覧
 
 <div class="grid two">
