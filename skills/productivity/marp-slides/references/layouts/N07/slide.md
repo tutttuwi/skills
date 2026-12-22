@@ -5,6 +5,8 @@ size: 16:9
 lang: ja
 ---
 
+<!-- _class: "fill" -->
+
 ## 現状・理想・ギャップ
 
 <div class="grid three">

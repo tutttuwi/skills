@@ -5,6 +5,8 @@ size: 16:9
 lang: ja
 ---
 
+<!-- _class: "fill" -->
+
 ## コード・解説分割
 
 <div class="grid split">

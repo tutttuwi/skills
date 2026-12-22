@@ -55,8 +55,9 @@ try {
           return layer === null || layer === 'content';
         });
         const htmlNamespace = 'http://www.w3.org/1999/xhtml';
-        const errors = await Promise.all(slides.map(async (slide, index) => {
+        const results = await Promise.all(slides.map(async (slide, index) => {
           const issues = new Set<string>();
+          const notes = new Set<string>();
           const { left, right, top, bottom } = slide.getBoundingClientRect();
           if (slide.offsetWidth !== width || slide.offsetHeight !== height) issues.add('寸法が一致しません');
           if (!slide.textContent?.trim() && !slide.querySelector('img, svg') &&
@@ -92,6 +93,26 @@ try {
             for (const rect of range.getClientRects()) checkBounds(rect, label.slice(0, 46));
           }
 
+          // 見た目の注意。意図した余白や改行もあるため、エラーにはしない
+          const isMessageSlide = ['hero', 'center', 'scrim'].some((name) => slide.classList.contains(name));
+          const blocks = [...slide.children].filter((child) => !child.matches('header, footer, .source, style, script'));
+          const lowest = Math.max(top, ...blocks.map((child) => child.getBoundingClientRect().bottom));
+          if (!isMessageSlide && blocks.length && lowest < top + height * 0.6) {
+            notes.add('本文が上側に寄り、下側が空いています。fill クラス、図の拡大、レイアウトの変更を検討してください');
+          }
+          for (const heading of slide.querySelectorAll('h1, h2')) {
+            const range = document.createRange();
+            range.selectNodeContents(heading);
+            const fontSize = Number.parseFloat(getComputedStyle(heading).fontSize);
+            const rects = [...range.getClientRects()].filter((rect) => rect.width);
+            const lastBottom = Math.max(...rects.map((rect) => rect.bottom));
+            const lastLine = rects.filter((rect) => lastBottom - rect.bottom < fontSize / 2);
+            const lineWidth = Math.max(...lastLine.map((rect) => rect.right)) - Math.min(...lastLine.map((rect) => rect.left));
+            if (lastLine.length < rects.length && lineWidth < fontSize * 2.2) {
+              notes.add('見出しの最終行が短すぎます ' + heading.textContent?.trim().slice(0, 46));
+            }
+          }
+
           const backgrounds = new Set<string>();
           const container = slide.closest('svg') ?? slide;
           for (const element of container.querySelectorAll('section, section *')) {
@@ -105,11 +126,17 @@ try {
             image.src = url;
             try { await image.decode(); } catch { issues.add('背景画像を読み込めません ' + url); }
           }));
-          return [...issues].map((issue) => `${index + 1}枚目: ${issue}`);
+          const label = (text: string) => `${index + 1}枚目: ${text}`;
+          return { errors: [...issues].map(label), notes: [...notes].map(label) };
         }));
-        return { count: slides.length, errors: errors.flat() };
+        return {
+          count: slides.length,
+          errors: results.flatMap(({ errors }) => errors),
+          notes: results.flatMap(({ notes }) => notes),
+        };
       }, width, height);
       if (!result.count) throw new Error('レンダリングされたスライドがありません。');
+      for (const note of result.notes) console.warn('注意 ' + note);
       if (result.errors.length) throw new Error(result.errors.join('\n'));
       console.log(`${result.count}枚を検証しました (${width}×${height})。`);
     } finally {

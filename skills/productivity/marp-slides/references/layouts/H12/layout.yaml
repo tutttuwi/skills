@@ -1,0 +1,42 @@
+id: H12
+name: 写真とグラデーション
+category: highlight
+purpose:
+  - 写真の明るさを残し、文字の側だけを暗くして題名を重ねる
+layout:
+  aspect_ratio: 16:9
+  columns: 1
+  arrangement: 全面写真の左または下に暗いグラデーションと文字
+  padding: 56px
+  gap: 24px
+structure:
+  header:
+    type: heading
+    required: true
+    max_lines: 2
+  content:
+    required: true
+    guidance: 写真の明るさを残し、文字の側だけを暗くして題名を重ねる
+    slots: 全面写真、短い題名、一行の補足
+visual:
+  emphasis: 写真の明るさを残し、文字の側だけを暗くして題名を重ねる
+  theme_aware: true
+constraints:
+  allow_overflow: false
+  min_font_size: 21px
+renderers:
+  - html
+  - css
+  - image
+selection_rules:
+  suitable_for:
+    - 写真の明るさを残し、文字の側だけを暗くして題名を重ねる
+  unsuitable_for:
+    - 文字を置ける落ち着いた領域が写真にない（H13 を使う）
+template: slide.md
+stylesheet: ../../themes/base.css
+preview: preview.png
+preview_theme: editorial
+notes:
+  - 下に文字を置く場合は _class を "scrim" にする
+  - 写真の主役は文字と反対側に置く

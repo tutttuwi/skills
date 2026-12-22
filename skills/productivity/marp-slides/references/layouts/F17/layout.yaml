@@ -1,0 +1,40 @@
+id: F17
+name: アイコン付きステップ
+category: process
+purpose:
+  - 少数の手順を図柄と短い動作で覚えてもらう
+layout:
+  aspect_ratio: 16:9
+  columns: 3
+  arrangement: 円の中のアイコンを点線でつなぎ、下に手順名と説明
+  padding: 56px
+  gap: 24px
+structure:
+  header:
+    type: heading
+    required: true
+    max_lines: 2
+  content:
+    required: true
+    guidance: 少数の手順を図柄と短い動作で覚えてもらう
+    slots: 同じセットのアイコン、手順名、一行の動作。3〜4手順
+visual:
+  emphasis: 少数の手順を図柄と短い動作で覚えてもらう
+  theme_aware: true
+constraints:
+  allow_overflow: false
+  min_font_size: 21px
+renderers:
+  - html
+  - css
+  - svg
+  - lucide
+selection_rules:
+  suitable_for:
+    - 少数の手順を図柄と短い動作で覚えてもらう
+  unsuitable_for:
+    - 手順の条件や例外を詳しく読ませる
+template: slide.md
+stylesheet: ../../themes/base.css
+preview: preview.png
+preview_theme: friendly

@@ -5,6 +5,8 @@ size: 16:9
 lang: ja
 ---
 
+<!-- _class: "fill" -->
+
 ## インパクト・コスト
 
 <div class="matrix"><p>効果 ↑</p><div class="grid two">

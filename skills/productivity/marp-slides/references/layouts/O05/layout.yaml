@@ -1,0 +1,41 @@
+id: O05
+name: 最終ページ
+category: standard-page
+purpose:
+  - 要点と、聞き手に頼みたいこと・連絡先を残して終える
+layout:
+  aspect_ratio: 16:9
+  columns: 2
+  arrangement: 左に最後に残す一文、右に依頼と連絡先
+  padding: 56px
+  gap: 24px
+structure:
+  header:
+    type: heading
+    required: true
+    max_lines: 2
+  content:
+    required: true
+    guidance: 要点と、聞き手に頼みたいこと・連絡先を残して終える
+    slots: 資料の結論、依頼または質問先、資料のURL
+visual:
+  emphasis: 要点と、聞き手に頼みたいこと・連絡先を残して終える
+  theme_aware: true
+constraints:
+  allow_overflow: false
+  min_font_size: 21px
+renderers:
+  - html
+  - css
+selection_rules:
+  suitable_for:
+    - 要点と、聞き手に頼みたいこと・連絡先を残して終える
+  unsuitable_for:
+    - 担当と期限を伴う複数の行動を並べる（N09 を使う）
+template: slide.md
+stylesheet: ../../themes/base.css
+preview: preview.png
+preview_theme: corporate
+notes:
+  - QRコードを置く場合は、実際のURLから生成して読み取りを確認した画像を contact に入れ、URLも併記する
+  - 「ご清聴ありがとうございました」だけのページにしない

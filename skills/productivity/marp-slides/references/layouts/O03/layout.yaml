@@ -1,0 +1,38 @@
+id: O03
+name: 中表紙・章扉
+category: standard-page
+purpose:
+  - 章の切り替わりと全体の中の現在地を示す
+layout:
+  aspect_ratio: 16:9
+  columns: 1
+  arrangement: アクセント色の全面に章番号と章題、下端に章の進み具合
+  padding: 56px
+  gap: 24px
+structure:
+  header:
+    type: heading
+    required: true
+    max_lines: 2
+  content:
+    required: true
+    guidance: 章の切り替わりと全体の中の現在地を示す
+    slots: 章番号、章題、章で答える問い、全章の短い名前
+visual:
+  emphasis: 章の切り替わりと全体の中の現在地を示す
+  theme_aware: true
+constraints:
+  allow_overflow: false
+  min_font_size: 21px
+renderers:
+  - html
+  - css
+selection_rules:
+  suitable_for:
+    - 章の切り替わりと全体の中の現在地を示す
+  unsuitable_for:
+    - 章が2つ以下、または短い発表で流れを止めたくない
+template: slide.md
+stylesheet: ../../themes/base.css
+preview: preview.png
+preview_theme: corporate

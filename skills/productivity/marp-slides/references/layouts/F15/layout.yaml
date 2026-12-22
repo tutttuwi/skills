@@ -1,0 +1,40 @@
+id: F15
+name: 矢羽根ステップ
+category: process
+purpose:
+  - 3〜5段階の流れと現在の段階を帯で示す
+layout:
+  aspect_ratio: 16:9
+  columns: 4
+  arrangement: 矢羽根の帯を横に連ね、下に説明を置く
+  padding: 56px
+  gap: 24px
+structure:
+  header:
+    type: heading
+    required: true
+    max_lines: 2
+  content:
+    required: true
+    guidance: 3〜5段階の流れと現在の段階を帯で示す
+    slots: 段階名、所要期間、各段階の一行説明、現在の段階
+visual:
+  emphasis: 3〜5段階の流れと現在の段階を帯で示す
+  theme_aware: true
+constraints:
+  allow_overflow: false
+  min_font_size: 19px
+renderers:
+  - html
+  - css
+selection_rules:
+  suitable_for:
+    - 3〜5段階の流れと現在の段階を帯で示す
+  unsuitable_for:
+    - 分岐や戻りがある、または各段階の説明が長い
+template: slide.md
+stylesheet: ../../themes/base.css
+preview: preview.png
+preview_theme: corporate
+notes:
+  - 現在地を示さない場合は current を外す

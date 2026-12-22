@@ -1,0 +1,40 @@
+id: B12
+name: 推奨列つき比較表
+category: comparison
+purpose:
+  - 同じ評価軸で複数案を比べ、勧める列を一目で示す
+layout:
+  aspect_ratio: 16:9
+  columns: 4
+  arrangement: 左端に評価軸、推奨列だけ色と枠で囲む
+  padding: 56px
+  gap: 24px
+structure:
+  header:
+    type: heading
+    required: true
+    max_lines: 2
+  content:
+    required: true
+    guidance: 同じ評価軸で複数案を比べ、勧める列を一目で示す
+    slots: 評価軸、各案の値、推奨列、記号を使う場合は凡例
+visual:
+  emphasis: 同じ評価軸で複数案を比べ、勧める列を一目で示す
+  theme_aware: true
+constraints:
+  allow_overflow: false
+  min_font_size: 19px
+renderers:
+  - html
+  - css
+selection_rules:
+  suitable_for:
+    - 同じ評価軸で複数案を比べ、勧める列を一目で示す
+  unsuitable_for:
+    - 推奨が決まっていない、または評価の根拠を示せない
+template: slide.md
+stylesheet: ../../themes/base.css
+preview: preview.png
+preview_theme: corporate
+notes:
+  - ○△×より具体的な値を優先する。記号を使う場合は判定基準を注記する

@@ -1,0 +1,40 @@
+id: F16
+name: 階段ステップ
+category: process
+purpose:
+  - 段階を踏んで到達点に近づく様子を高さで示す
+layout:
+  aspect_ratio: 16:9
+  columns: 4
+  arrangement: 左から右へ高くなる4段、最後の段を到達点として強調
+  padding: 56px
+  gap: 24px
+structure:
+  header:
+    type: heading
+    required: true
+    max_lines: 2
+  content:
+    required: true
+    guidance: 段階を踏んで到達点に近づく様子を高さで示す
+    slots: 段階名、できるようになること、到達点。3〜4段
+visual:
+  emphasis: 段階を踏んで到達点に近づく様子を高さで示す
+  theme_aware: true
+constraints:
+  allow_overflow: false
+  min_font_size: 19px
+renderers:
+  - html
+  - css
+selection_rules:
+  suitable_for:
+    - 段階を踏んで到達点に近づく様子を高さで示す
+  unsuitable_for:
+    - 段階に上下や積み重ねの関係がない
+template: slide.md
+stylesheet: ../../themes/base.css
+preview: preview.png
+preview_theme: modern
+notes:
+  - 高さは順序を表す。数量を表すグラフと誤読される題材では使わない

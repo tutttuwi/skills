@@ -5,6 +5,8 @@ size: 16:9
 lang: ja
 ---
 
+<!-- _class: "fill" -->
+
 ## 週次の確認を一画面に集約する
 
 <div class="grid two">

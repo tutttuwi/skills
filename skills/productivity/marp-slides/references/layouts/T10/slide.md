@@ -5,6 +5,8 @@ size: 16:9
 lang: ja
 ---
 
+<!-- _class: "fill" -->
+
 ## 試行中の結果を確認して全体公開へ進む
 
 <div class="grid three">

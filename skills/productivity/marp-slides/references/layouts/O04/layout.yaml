@@ -1,0 +1,41 @@
+id: O04
+name: 登壇者・人物紹介
+category: standard-page
+purpose:
+  - 話し手や担当者が誰で、題材とどう関わるかを伝える
+layout:
+  aspect_ratio: 16:9
+  columns: 2
+  arrangement: 左に写真、右に名前・役割・題材との関わり
+  padding: 56px
+  gap: 24px
+structure:
+  header:
+    type: heading
+    required: true
+    max_lines: 2
+  content:
+    required: true
+    guidance: 話し手や担当者が誰で、題材とどう関わるかを伝える
+    slots: 支給された写真、名前、所属と役割、題材に関係する経験を2〜3項目
+visual:
+  emphasis: 話し手や担当者が誰で、題材とどう関わるかを伝える
+  theme_aware: true
+constraints:
+  allow_overflow: false
+  min_font_size: 21px
+renderers:
+  - html
+  - css
+  - image
+selection_rules:
+  suitable_for:
+    - 話し手や担当者が誰で、題材とどう関わるかを伝える
+  unsuitable_for:
+    - 経歴を網羅した一覧や、複数人の体制図を見せる
+template: slide.md
+stylesheet: ../../themes/base.css
+preview: preview.png
+preview_theme: modern
+notes:
+  - 写真は支給素材を使い、svg を img class="portrait" に置き換える。写真がなければ人物の画像を作らず、左の列を外す

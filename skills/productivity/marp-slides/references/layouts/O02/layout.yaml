@@ -1,0 +1,40 @@
+id: O02
+name: 目次・アジェンダ
+category: standard-page
+purpose:
+  - 扱う項目と順序、時間またはページを最初に伝える
+layout:
+  aspect_ratio: 16:9
+  columns: 1
+  arrangement: 番号付きの行で高さを等分する
+  padding: 56px
+  gap: 24px
+structure:
+  header:
+    type: heading
+    required: true
+    max_lines: 2
+  content:
+    required: true
+    guidance: 扱う項目と順序、時間またはページを最初に伝える
+    slots: 章の名前、時間またはページ番号。章の切り替えで再掲する場合は現在の行に current
+visual:
+  emphasis: 扱う項目と順序、時間またはページを最初に伝える
+  theme_aware: true
+constraints:
+  allow_overflow: false
+  min_font_size: 21px
+renderers:
+  - html
+  - css
+selection_rules:
+  suitable_for:
+    - 扱う項目と順序、時間またはページを最初に伝える
+  unsuitable_for:
+    - 項目が2つ以下で、見出しだけで流れが分かる
+template: slide.md
+stylesheet: ../../themes/base.css
+preview: preview.png
+preview_theme: modern
+notes:
+  - 項目は3〜6件。最初の提示では current を外す

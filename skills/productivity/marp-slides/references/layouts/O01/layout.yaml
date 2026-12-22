@@ -1,0 +1,40 @@
+id: O01
+name: 表紙
+category: standard-page
+purpose:
+  - 題名・対象・日付・発表者を示して資料を始める
+layout:
+  aspect_ratio: 16:9
+  columns: 1
+  arrangement: 左に題名と資料情報、右端にアクセント色の面
+  padding: 56px
+  gap: 24px
+structure:
+  header:
+    type: heading
+    required: true
+    max_lines: 2
+  content:
+    required: true
+    guidance: 題名・対象・日付・発表者を示して資料を始める
+    slots: 題名、一行の補足、日付、発表者または部署
+visual:
+  emphasis: 題名・対象・日付・発表者を示して資料を始める
+  theme_aware: true
+constraints:
+  allow_overflow: false
+  min_font_size: 21px
+renderers:
+  - html
+  - css
+selection_rules:
+  suitable_for:
+    - 題名・対象・日付・発表者を示して資料を始める
+  unsuitable_for:
+    - 本文の結論や根拠まで一枚に載せる
+template: slide.md
+stylesheet: ../../themes/base.css
+preview: preview.png
+preview_theme: corporate
+notes:
+  - 右の面を写真にする場合は H02 または H12 を使う

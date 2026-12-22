@@ -131,3 +131,257 @@ section .card .mock { margin-bottom: 12px; }
 section .mock.phone { width: 245px; max-width: 100%; min-height: 300px; border: 8px solid var(--ink); border-radius: 26px; }
 section .mock.tablet { min-height: 245px; border: 6px solid var(--ink); }
 section .mock.desktop { min-height: 205px; border: 5px solid var(--ink); }
+
+/* 日本語の改行。見出しは文節で折り、行の長さをそろえる */
+section h1, section h2, section h3, section blockquote { word-break: auto-phrase; text-wrap: balance; }
+section p, section li, section dd { text-wrap: pretty; line-break: strict; }
+
+/* 文字の強弱。助詞・単位を小さくして、語と数字を先に読ませる */
+section .particle { font-size: .78em; }
+section .unit { font-size: .5em; font-weight: 700; margin-inline-start: .12em; }
+section .metric, section .price { font-variant-numeric: tabular-nums; }
+
+/* 強調と見出し。1ページで使う種類は design-rules.md を参照 */
+section .marker {
+  color: inherit;
+  background: linear-gradient(transparent 64%, color-mix(in srgb, var(--accent) 30%, transparent) 64%);
+}
+section .band {
+  display: inline-block;
+  padding: .12em .5em;
+  background: var(--accent);
+  color: var(--paper);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+section .eyebrow { margin: 0 0 10px; color: var(--accent); font-size: 21px; font-weight: 700; letter-spacing: .06em; }
+section .numbered > .no { display: inline-block; margin-inline-end: .35em; color: var(--accent); font-size: 1.35em; font-weight: 800; font-variant-numeric: tabular-nums; }
+section .badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 2em;
+  background: var(--accent);
+  color: var(--paper);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+/* Marp の既定CSSは先頭・末尾の要素の余白を !important で消すため、中央寄せも !important で指定する */
+section.fill > :is(.grid, .axis, table, ul, ol, dl, pre, .figure, .matrix, .chips, .card),
+section > :is(.plans, .steps-arrow, .steps-icon, .photo-row) { margin-block: auto !important; }
+
+/* fill: 要素が少ないページで、残りの高さに合わせて面と文字を広げる */
+section.fill > .grid, section.fill > .axis { flex: 0 1 auto; min-height: 270px; }
+section.fill > .grid { grid-auto-rows: minmax(0, 1fr); }
+section.fill .grid > .card, section.fill > .axis > .card { display: flex; flex-direction: column; justify-content: flex-start; padding: 36px 32px; }
+section.fill .axis { align-items: stretch; }
+section.fill .axis > .arrow { align-self: center; }
+section.fill .card h3 { font-size: 36px; margin-bottom: 14px; }
+section.fill .card p:not(.metric):not(.label) { font-size: 29px; }
+section.fill .card h3:last-child { margin-bottom: 0; }
+section.fill .card .label { font-size: 22px; }
+section.fill .metric { font-size: 84px; }
+section.fill .four { gap: 18px; }
+section.fill .four > .card { padding: 32px 22px; }
+section.fill .four > .card h3 { font-size: 31px; }
+section.fill .four > .card p:not(.metric):not(.label) { font-size: 25px; }
+section.fill .stack { grid-auto-rows: auto; }
+section.fill .stack > .card { justify-content: center; padding: 20px 28px; }
+section.fill :is(.bento, .matrix .grid, .sidebar) > .card { justify-content: center; }
+section.fill .layers > .card { display: block; }
+section.fill .layers > .card p { margin: 0; }
+section.fill .stairs { align-items: start; }
+section.fill .stairs > .card { min-height: 170px; }
+section.fill .matrix .grid { min-height: 330px; grid-auto-rows: minmax(0, 1fr); }
+section.fill > table { font-size: 29px; }
+section.fill > table th, section.fill > table td { padding: 22px 24px; }
+section.fill > ul, section.fill > ol { font-size: 36px; }
+section.fill > ul li, section.fill > ol li { margin: 30px 0; }
+section.fill > dl { font-size: 31px; row-gap: 38px; }
+section.fill > .chips { gap: 22px; font-size: 34px; }
+section.fill > .chips span { padding: 14px 30px; }
+section.fill pre { font-size: 27px; padding: 30px; }
+section.fill .grid pre { font-size: 23px; padding: 22px; }
+section.fill .mock { font-size: 23px; }
+section.fill .mock-bar, section.fill .mock-row { padding: 11px 16px; }
+section.fill .three .card .mock, section.fill .axis .mock { font-size: 20px; }
+section.fill[data-size="4:3"] .card h3 { font-size: 29px; }
+section.fill[data-size="4:3"] .card p:not(.metric):not(.label) { font-size: 25px; }
+section.fill[data-size="4:3"] .grid > .card { padding: 22px; }
+section.fill[data-size="4:3"] .metric { font-size: 62px; }
+section.fill[data-size="4:3"] > table { font-size: 24px; }
+section.fill[data-size="4:3"] > ul, section.fill[data-size="4:3"] > ol { font-size: 30px; }
+
+section .definitions { align-items: baseline; }
+section .definitions dt { margin: 0; font-style: normal; }
+section.hero .metric { font-size: 168px; }
+section ol.timeline.vertical { list-style: none; padding-inline-start: 28px; }
+section .checks { list-style: none; padding: 0; }
+section .checks li { position: relative; padding-inline-start: 1.65em; }
+section .checks li::before {
+  content: "";
+  position: absolute;
+  top: calc(.5lh - .525em);
+  left: 0;
+  box-sizing: border-box;
+  width: 1.05em;
+  height: 1.05em;
+  border: 3px solid var(--muted);
+  border-radius: .2em;
+}
+section .checks li.done::before { border-color: var(--accent); background: var(--accent); }
+section .checks li.done::after {
+  content: "";
+  position: absolute;
+  top: .5lh;
+  left: .36em;
+  width: .26em;
+  height: .5em;
+  border: solid var(--paper);
+  border-width: 0 .13em .13em 0;
+  transform: translateY(-62%) rotate(45deg);
+}
+
+/* 定番ページ */
+section.cover-page {
+  --panel: 30%;
+  justify-content: flex-end;
+  padding: 64px calc(var(--panel) + 48px) 64px 72px;
+  background:
+    radial-gradient(circle at 100% 0, transparent 0 210px, color-mix(in srgb, var(--paper) 22%, transparent) 211px 214px, transparent 215px 330px, color-mix(in srgb, var(--paper) 22%, transparent) 331px 334px, transparent 335px),
+    linear-gradient(90deg, var(--paper) calc(100% - var(--panel)), var(--accent) calc(100% - var(--panel)));
+}
+section.cover-page h1 { margin: auto 0 22px; font-size: 68px; line-height: 1.2; }
+section.cover-page .lead { margin: 0 0 auto; color: var(--muted); font-size: 29px; }
+section.cover-page .meta { display: flex; flex-wrap: wrap; gap: 8px 36px; margin: 0; padding-top: 20px; border-top: 2px solid var(--line); font-size: 23px; }
+section.cover-page::after { color: var(--paper); }
+section .agenda { flex: 1; display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; counter-reset: agenda; }
+section .agenda li {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  margin: 0;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--line);
+  counter-increment: agenda;
+  font-size: 32px;
+}
+section .agenda li::before { content: counter(agenda, decimal-leading-zero); color: var(--accent); font-size: 40px; font-weight: 800; font-variant-numeric: tabular-nums; }
+section .agenda li small { font-size: 22px; }
+section .agenda li.current { background: var(--surface); box-shadow: inset 8px 0 var(--accent); font-weight: 700; }
+section.chapter { justify-content: center; padding: 64px 72px; background: var(--accent); color: var(--paper); }
+section.chapter > .chapter-no { margin: auto 0 8px !important; font-size: 150px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+section.chapter :is(h1, strong, small, .label, .eyebrow) { color: inherit; }
+section.chapter h1 { font-size: 64px; margin-bottom: 14px; }
+section.chapter .lead { margin: 0 0 auto; font-size: 29px; }
+section.chapter .steps { display: flex; gap: 14px; margin: 0; padding: 0; list-style: none; }
+section.chapter .steps li { flex: 1; margin: 0; padding-top: 14px; border-top: 3px solid color-mix(in srgb, var(--paper) 45%, transparent); font-size: 21px; }
+section.chapter .steps li.current { border-top: 9px solid var(--paper); padding-top: 8px; font-weight: 700; }
+section.chapter::after, section.chapter header, section.chapter footer { color: var(--paper); }
+section .profile-layout { flex: 1; display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 56px; align-items: center; }
+section .profile-layout .portrait { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); background: var(--surface); }
+section .profile-layout h2 { margin: 0 0 6px; padding: 0; border: 0; font-size: 54px; text-decoration: none; }
+section .profile-layout .role { margin-bottom: 26px; color: var(--muted); font-size: 25px; }
+section .profile-layout .definitions { margin: 0; padding-top: 24px; border-top: 2px solid var(--line); grid-template-columns: 130px minmax(0, 1fr); }
+section[data-size="4:3"] .profile-layout { grid-template-columns: 270px minmax(0, 1fr); gap: 36px; }
+section .closing-layout { flex: 1; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+section .closing-layout h1 { font-size: 58px; line-height: 1.25; }
+section .closing-layout .contact { padding: 32px; border-top: 8px solid var(--accent); background: var(--surface); }
+section .closing-layout .contact p { font-size: 24px; overflow-wrap: anywhere; }
+section .closing-layout .contact img { display: block; width: 180px; height: 180px; margin-bottom: 16px; }
+section[data-size="4:3"] .closing-layout { gap: 32px; }
+section[data-size="4:3"] .closing-layout .contact { padding: 28px 22px; }
+section[data-size="4:3"] .closing-layout .contact p { font-size: 22px; }
+section[data-size="4:3"].cover-page { --panel: 24%; padding-inline-start: 52px; }
+section[data-size="4:3"].cover-page h1 { font-size: 52px; }
+section[data-size="4:3"].chapter h1, section[data-size="4:3"] .closing-layout h1 { font-size: 46px; }
+
+/* 料金表・推奨列 */
+section .plans { flex: 0 1 auto; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 22px; align-items: center; }
+section .plan { position: relative; padding: 30px 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+section .plan h3 { margin-bottom: 4px; }
+section .plan .price { margin: 0 0 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); font-size: 48px; font-weight: 760; line-height: 1.2; white-space: nowrap; }
+section .plan .price .unit { font-size: 20px; }
+section[data-size="4:3"] .plan { padding-inline: 20px; }
+section[data-size="4:3"] .plan .price { font-size: 36px; }
+section .plan ul { margin: 0; padding-inline-start: 1.1em; font-size: 23px; }
+section .plan li { margin: 8px 0; }
+section .plan.recommended { padding-block: 54px 46px; border: 4px solid var(--accent); }
+section .plan.recommended .price { color: var(--accent); }
+section .plan.recommended > .badge { position: absolute; top: -20px; left: 24px; }
+section table.compare { border-collapse: separate; border-spacing: 0; }
+section table.compare th, section table.compare td { border: 0; border-bottom: 1px solid var(--line); text-align: center; }
+section table.compare th:first-child { text-align: left; }
+section table.compare .pick { background: var(--surface); border-inline: 4px solid var(--accent); font-weight: 700; }
+section table.compare thead .pick { background: var(--accent); color: var(--paper); }
+section table.compare tbody tr:last-child .pick { border-bottom: 4px solid var(--accent); }
+
+/* ステップ */
+section .steps-arrow, section .steps-icon { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
+section .steps-arrow { gap: 0; }
+section .steps-arrow li { margin: 0; padding-inline-end: 26px; }
+section .steps-arrow .head {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 150px;
+  margin: 0 -22px 24px 0;
+  padding-inline: 58px 40px;
+  background: var(--surface);
+  clip-path: polygon(0 0, calc(100% - 36px) 0, 100% 50%, calc(100% - 36px) 100%, 0 100%, 36px 50%);
+  font-size: 32px;
+  font-weight: 700;
+}
+section .steps-arrow li:first-child .head { padding-inline-start: 32px; clip-path: polygon(0 0, calc(100% - 36px) 0, 100% 50%, calc(100% - 36px) 100%, 0 100%); }
+section .steps-arrow li:last-child { padding-inline-end: 0; }
+section .steps-arrow li:last-child .head { margin-inline-end: 0; }
+section .steps-arrow .head small { color: inherit; font-size: 19px; }
+section .steps-arrow .head { background: color-mix(in srgb, var(--accent) 16%, var(--paper)); }
+section .steps-arrow .current .head { background: var(--accent); color: var(--paper); }
+section .steps-arrow p { padding-inline-start: 32px; font-size: 25px; }
+section[data-size="4:3"] .steps-arrow .head { font-size: 26px; padding-inline: 48px 30px; }
+section[data-size="4:3"] .steps-arrow .head small { font-size: 16px; white-space: nowrap; }
+section :is(.steps-arrow, .steps-rise, .steps-icon) p { word-break: auto-phrase; }
+section .steps-rise { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 14px; align-items: end; margin: 0; padding: 0 0 28px; list-style: none; }
+section .steps-rise li { box-sizing: border-box; margin: 0; padding: 22px; border-top: 7px solid var(--accent); background: var(--surface); }
+section .steps-rise li:nth-child(1) { height: 46%; }
+section .steps-rise li:nth-child(2) { height: 64%; }
+section .steps-rise li:nth-child(3) { height: 82%; }
+section .steps-rise li:nth-child(4) { height: 88%; }
+section .steps-rise li:first-child:nth-last-child(3) { height: 52%; }
+section .steps-rise li:first-child:nth-last-child(3) + li { height: 76%; }
+section .steps-rise li:last-child { height: 100%; }
+section .steps-rise li:last-child { background: var(--accent); color: var(--paper); }
+section .steps-rise li:last-child :is(h3, strong, small, .label) { color: inherit; }
+section .steps-rise p { font-size: 24px; }
+section .steps-icon { gap: 40px; }
+section .steps-icon li { position: relative; margin: 0; text-align: center; }
+section .steps-icon li:not(:last-child)::after { content: ""; position: absolute; top: 81px; left: calc(50% + 94px); width: calc(100% - 148px); border-top: 4px dotted var(--accent); }
+section .steps-icon .icon { display: grid; place-items: center; width: 162px; height: 162px; margin: 0 auto 24px; border: 3px solid var(--accent); border-radius: 50%; box-sizing: border-box; background: var(--surface); }
+section .steps-icon .icon svg { width: 76px; height: 76px; }
+section .steps-icon h3 { font-size: 32px; }
+section .steps-icon .label { margin-bottom: 4px; }
+
+/* 写真。scrim は文字側だけを暗くし、被写体の明るさを残す。
+   Marp は背景画像つきページを複数の層に分けるため、文字の層の背景として描く */
+section.scrim { justify-content: flex-end; padding: 64px 72px; background-color: #1b1f24; color: #fff; }
+section.scrim.from-left { justify-content: center; padding-inline-end: 44%; }
+section.scrim[data-marpit-advanced-background="content"] {
+  background: linear-gradient(0deg, rgb(0 0 0 / .86) 0%, rgb(0 0 0 / .68) 38%, transparent 78%) !important;
+}
+section.scrim.from-left[data-marpit-advanced-background="content"] {
+  background: linear-gradient(90deg, rgb(0 0 0 / .86) 0%, rgb(0 0 0 / .68) 48%, transparent 82%) !important;
+}
+section.scrim :is(h1, h2, h3, strong, small, header, footer, .source, .label, .eyebrow) { color: #fff; }
+section.scrim header, section.scrim footer, section.scrim::after { color: #fff; text-shadow: 0 0 6px rgb(0 0 0 / .8); }
+section.scrim h1 { margin-bottom: 14px; font-size: 68px; }
+section .photo-panel { align-self: flex-start; max-width: 56%; margin-top: auto !important; padding: 34px 40px; background: var(--paper); color: var(--ink); }
+section .photo-panel h1 { font-size: 50px; margin-bottom: 12px; }
+section .photo-panel p:last-child { margin: 0; }
+section .photo-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 20px; }
+section .photo-row figure { margin: 0; }
+section .photo-row img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+section .photo-row figcaption { margin-top: 16px; font-size: 25px; }
+section .photo-row figcaption strong { display: block; color: var(--ink); font-size: 29px; }
