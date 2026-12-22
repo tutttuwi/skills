@@ -124,22 +124,25 @@ try {
           const svgTexts = [...slide.querySelectorAll<SVGTextElement>('svg text')].filter((text) =>
             text.textContent?.trim() && getComputedStyle(text).visibility !== 'hidden');
           // 行の高さはフォントで変わるため、字形が入る範囲 (ベースラインの上 0.88em、下 0.12em) に縮めて比べる。
-          // 斜めの文字は外接矩形が字形よりずっと大きくなるので、重なりの対象から外す
+          // 斜めの文字は外接矩形が字形よりずっと大きくなるので、縦横にそろった文字だけを対象にする
           const pen = document.createElement('canvas').getContext('2d')!;
           const boxes = svgTexts.map((text) => {
             const matrix = text.getScreenCTM();
-            if (!matrix || Math.abs(matrix.b) > 0.01 || Math.abs(matrix.c) > 0.01) return null;
+            const isNear0 = (...values: number[]) => values.every((value) => Math.abs(value) < 0.01);
+            if (!matrix || !(isNear0(matrix.b, matrix.c) || isNear0(matrix.a, matrix.d))) return null;
             const { fontStyle, fontWeight, fontSize, fontFamily } = getComputedStyle(text);
             pen.font = `${fontStyle} ${fontWeight} ${fontSize} ${fontFamily}`;
             const { fontBoundingBoxAscent, fontBoundingBoxDescent } = pen.measureText(text.textContent!);
             const em = Number.parseFloat(fontSize);
-            const box = text.getBoundingClientRect();
-            return {
-              left: box.left,
-              right: box.right,
-              top: box.top + Math.max(0, fontBoundingBoxAscent - em * 0.88) * matrix.d,
-              bottom: box.bottom - Math.max(0, fontBoundingBoxDescent - em * 0.12) * matrix.d,
-            };
+            const { x, y, width: boxWidth, height: boxHeight } = text.getBBox();
+            const above = Math.max(0, fontBoundingBoxAscent - em * 0.88);
+            const below = Math.max(0, fontBoundingBoxDescent - em * 0.12);
+            return new DOMQuad(
+              new DOMPoint(x, y + above).matrixTransform(matrix),
+              new DOMPoint(x + boxWidth, y + above).matrixTransform(matrix),
+              new DOMPoint(x + boxWidth, y + boxHeight - below).matrixTransform(matrix),
+              new DOMPoint(x, y + boxHeight - below).matrixTransform(matrix),
+            ).getBounds();
           });
           const excerpt = (text: Element) => text.textContent!.trim().replace(/\s+/g, ' ').slice(0, 46);
           svgTexts.forEach((text, i) => {

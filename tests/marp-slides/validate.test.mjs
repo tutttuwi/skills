@@ -64,10 +64,13 @@ test('SVG の文字どうしが重なれば、終了コードを変えずに注�
     figure('<text x="100" y="100" font-size="40">AAAA</text><text x="130" y="110" font-size="40">BBBB</text>'),
     figure('<text x="100" y="100" font-size="40">AAAA</text><text x="100" y="200" font-size="40">BBBB</text>'),
     figure('<text x="100" y="100" font-size="40">AAAA<tspan x="110">BBBB</tspan></text>'),
+    figure('<g transform="rotate(-90 300 200)" font-size="40"><text x="250" y="200">AAAA</text><text x="280" y="210">BBBB</text></g>'),
+    figure('<g transform="rotate(-90 300 200)" font-size="40"><text x="250" y="200">AAAA</text><text x="250" y="260">BBBB</text></g>'),
   ]);
   assert.equal(status, 0, output);
   assert.match(output, /注意 1枚目: .*重なっています.*AAAA.*BBBB/);
-  assert.doesNotMatch(output, /[23]枚目: .*重なっています/);
+  assert.match(output, /注意 4枚目: .*重なっています.*AAAA.*BBBB/);
+  assert.doesNotMatch(output, /[235]枚目: .*重なっています/);
 });
 
 test('行の高さが大きいフォントの2行ラベルと、斜めの平行なラベルは、重なりとみなさない', async () => {
