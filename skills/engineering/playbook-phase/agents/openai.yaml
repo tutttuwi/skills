@@ -1,0 +1,3 @@
+interface:
+  display_name: "プレイブック工程実行"
+  short_description: "一つの工程の成果物を作成・レビューし、終了基準を満たすまで進める"

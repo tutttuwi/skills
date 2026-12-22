@@ -1,0 +1,3 @@
+interface:
+  display_name: "プレイブック準備"
+  short_description: "pmbok-dev-playbookの取得、テーラリング、進行状態の管理"

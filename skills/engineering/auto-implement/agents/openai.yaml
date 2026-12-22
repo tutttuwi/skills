@@ -1,0 +1,3 @@
+interface:
+  display_name: "自動実装"
+  short_description: "チケットをもとに、要件確認・実装・PR/MR作成・レビュー対応まで自律的に進める"

@@ -1,0 +1,5 @@
+interface:
+  display_name: "プレイブック自動進行"
+  short_description: "企画構想からリリースまでを、エージェントとスキルで自動的に進める"
+policy:
+  allow_implicit_invocation: false

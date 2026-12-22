@@ -1,0 +1,124 @@
+#!/usr/bin/env node
+// PR / MR のレビュースレッドを扱う。GitHub は gh、GitLab は glab を使う。
+//
+//   review-threads.mjs list    --pr <URL> [--unresolved]
+//   review-threads.mjs post    --pr <URL> --file <review.json> [--dry-run]
+//   review-threads.mjs reply   --pr <URL> --thread <ID> --body-file <file> [--resolve]
+//   review-threads.mjs resolve --pr <URL> --thread <ID>
+//
+// post はサマリ 1 件と、指摘ごとに 1 スレッドを投稿する。本文に埋めた目印で
+// 投稿済みを見分けるので、途中で失敗しても同じファイルで再実行できる。
+import { readFileSync } from "node:fs";
+import { parseArgs } from "node:util";
+import { locate } from "./lib/diff.mjs";
+import { markers, summaryBody, validateReview, verifyBody } from "./lib/findings.mjs";
+import { createGitHub } from "./lib/github.mjs";
+import { createGitLab } from "./lib/gitlab.mjs";
+
+function connect(url) {
+  const github = url.match(/^https:\/\/([^/]+)\/([^/]+\/[^/]+)\/pull\/(\d+)/);
+  if (github) return createGitHub({ host: github[1], project: github[2], number: Number(github[3]) });
+  const gitlab = url.match(/^https:\/\/([^/]+)\/(.+?)\/-\/merge_requests\/(\d+)/);
+  if (gitlab) return createGitLab({ host: gitlab[1], project: gitlab[2], number: Number(gitlab[3]) });
+  throw new Error(`PR / MR の URL として読めません: ${url}`);
+}
+
+const print = (value) => console.log(JSON.stringify(value, null, 2));
+
+function required(values, ...names) {
+  const missing = names.filter((name) => !values[name]);
+  if (missing.length > 0) throw new Error(`--${missing.join(", --")} を指定してください`);
+}
+
+function pendingVerifications(review, threads) {
+  const byId = new Map(threads.map((t) => [t.id, t]));
+  const unknown = review.verified.filter((v) => !byId.has(v.threadId)).map((v) => v.threadId);
+  if (unknown.length > 0) throw new Error(`存在しないスレッドです: ${unknown.join(", ")}`);
+  return review.verified
+    .map((entry) => ({
+      ...entry,
+      isReplied: byId
+        .get(entry.threadId)
+        .comments.some((c) => c.body.includes(markers.verify(review.round))),
+      isResolved: byId.get(entry.threadId).isResolved,
+    }))
+    .filter((v) => !v.isReplied || (v.status !== "not_fixed" && !v.isResolved));
+}
+
+function post(client, values) {
+  required(values, "file");
+  const review = validateReview(JSON.parse(readFileSync(values.file, "utf8")));
+  const headSha = client.getHeadSha();
+  if (headSha !== review.headSha) {
+    throw new Error(
+      `レビュー対象 (${review.headSha}) と現在の先頭コミット (${headSha}) が違います。最新のコミットでレビューし直してください。`,
+    );
+  }
+  const threads = client.getThreads();
+  const threadText = threads.flatMap((t) => t.comments.map((c) => c.body)).join("\n");
+  const hasSummary = client
+    .getSummaryBodies()
+    .some((body) => body.includes(markers.summary(review.round)));
+  const isPosted = (f) => threadText.includes(markers.finding(f.id));
+  const files = client.getFiles();
+  const placed = review.findings
+    .filter((f) => !isPosted(f))
+    .map((finding) => ({ finding, place: locate(finding, files) }));
+  const verifications = pendingVerifications(review, threads);
+  const result = {
+    summary: hasSummary ? "skipped" : "posted",
+    findings: placed.map(({ finding, place }) => ({ id: finding.id, place: place.kind })),
+    skipped: review.findings.filter(isPosted).map((f) => f.id),
+    verified: verifications.map(({ threadId, status }) => ({ threadId, status })),
+  };
+  if (values["dry-run"]) {
+    print({ dryRun: true, ...result, summaryBody: summaryBody(review) });
+    return;
+  }
+  client.postReview({ summary: hasSummary ? null : summaryBody(review), placed, headSha, files });
+  for (const entry of verifications) {
+    if (!entry.isReplied) client.reply(entry.threadId, verifyBody(entry, review.round));
+    if (entry.status !== "not_fixed" && !entry.isResolved) client.resolve(entry.threadId);
+  }
+  print(result);
+}
+
+const commands = {
+  list(client, values) {
+    print(client.getThreads().filter((t) => !values.unresolved || !t.isResolved));
+  },
+  post,
+  reply(client, values) {
+    required(values, "thread", "body-file");
+    client.reply(values.thread, readFileSync(values["body-file"], "utf8"));
+    if (values.resolve) client.resolve(values.thread);
+    print({ replied: values.thread, resolved: Boolean(values.resolve) });
+  },
+  resolve(client, values) {
+    required(values, "thread");
+    client.resolve(values.thread);
+    print({ resolved: values.thread });
+  },
+};
+
+try {
+  const { values, positionals } = parseArgs({
+    allowPositionals: true,
+    options: {
+      pr: { type: "string" },
+      file: { type: "string" },
+      thread: { type: "string" },
+      "body-file": { type: "string" },
+      unresolved: { type: "boolean" },
+      resolve: { type: "boolean" },
+      "dry-run": { type: "boolean" },
+    },
+  });
+  const run = Object.hasOwn(commands, positionals[0] ?? "") ? commands[positionals[0]] : null;
+  if (!run) throw new Error(`コマンドを指定してください: ${Object.keys(commands).join(" / ")}`);
+  required(values, "pr");
+  run(connect(values.pr), values);
+} catch (error) {
+  console.error(`error: ${error.message}`);
+  process.exit(1);
+}
