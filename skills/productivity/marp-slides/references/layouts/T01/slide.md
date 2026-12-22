@@ -5,6 +5,8 @@ size: 16:9
 lang: ja
 ---
 
+<!-- _class: "fill" -->
+
 ## 水平タイムライン
 
 <div class="grid three">

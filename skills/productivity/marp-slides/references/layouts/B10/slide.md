@@ -5,6 +5,8 @@ size: 16:9
 lang: ja
 ---
 
+<!-- _class: "fill" -->
+
 ## 共有表への直接アクセスを API 経由に変える
 
 <div class="grid two">

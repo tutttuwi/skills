@@ -89,6 +89,8 @@ style: |
 
 ---
 
+<!-- _class: "fill" -->
+
 ## 応答が消えた場合をテストする
 
 <div class="grid split align-middle">

@@ -1,0 +1,42 @@
+id: D19
+name: アイコングラフ
+category: data-visualization
+purpose:
+  - 「10人中7人」のような割合を、数えられる人数で伝える
+layout:
+  aspect_ratio: 16:9
+  columns: 1
+  arrangement: 上に割合の一文、中央に10個のアイコンを並べる
+  padding: 56px
+  gap: 24px
+structure:
+  header:
+    type: heading
+    required: true
+    max_lines: 2
+  content:
+    required: true
+    guidance: 「10人中7人」のような割合を、数えられる人数で伝える
+    slots: 母数と該当数、アイコン10個、調査条件
+visual:
+  emphasis: 「10人中7人」のような割合を、数えられる人数で伝える
+  theme_aware: true
+constraints:
+  allow_overflow: false
+  min_font_size: 21px
+renderers:
+  - html
+  - css
+  - svg
+selection_rules:
+  suitable_for:
+    - 「10人中7人」のような割合を、数えられる人数で伝える
+  unsuitable_for:
+    - 小数まで比べる、または複数の割合を精密に比較する
+template: slide.md
+stylesheet: ../../themes/base.css
+preview: preview.png
+preview_theme: scientific
+notes:
+  - 母数が10でない割合を丸める場合は、実際の割合と母数を注記する
+  - 一つのアイコンを途中で塗り分けず、数えられる単位で示す

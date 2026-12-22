@@ -1,0 +1,42 @@
+id: C11
+name: 写真の並列
+category: cards
+purpose:
+  - 複数の写真を同じ比率と間隔で並べて場面を見比べる
+layout:
+  aspect_ratio: 16:9
+  columns: 3
+  arrangement: 同じ比率に切り抜いた写真と短い説明を横に並べる
+  padding: 56px
+  gap: 24px
+structure:
+  header:
+    type: heading
+    required: true
+    max_lines: 2
+  content:
+    required: true
+    guidance: 複数の写真を同じ比率と間隔で並べて場面を見比べる
+    slots: 比率をそろえた写真、場面の名前、一行の説明
+visual:
+  emphasis: 複数の写真を同じ比率と間隔で並べて場面を見比べる
+  theme_aware: true
+constraints:
+  allow_overflow: false
+  min_font_size: 21px
+renderers:
+  - html
+  - css
+  - image
+selection_rules:
+  suitable_for:
+    - 複数の写真を同じ比率と間隔で並べて場面を見比べる
+  unsuitable_for:
+    - 一枚の写真を証拠として細部まで読ませる
+template: slide.md
+stylesheet: ../../themes/base.css
+preview: preview.png
+preview_theme: editorial
+notes:
+  - 見せたい被写体が切れないように object-position を写真ごとに指定する
+  - 色味や明るさが大きく違う写真を混ぜない

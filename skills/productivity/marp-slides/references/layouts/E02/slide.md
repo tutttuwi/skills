@@ -5,6 +5,8 @@ size: 16:9
 lang: ja
 ---
 
+<!-- _class: "fill" -->
+
 ## 経費システムが申請者と会計サービスをつなぐ
 
 <div class="grid three align-middle">

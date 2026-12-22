@@ -16,6 +16,8 @@ title: API の同時再送を一度の処理にまとめる
 
 ---
 
+<!-- _class: "fill" -->
+
 ## 同じ操作の再送には同じキーを使う
 
 <div class="grid two">
@@ -39,9 +41,11 @@ title: API の同時再送を一度の処理にまとめる
 
 ---
 
+<!-- _class: "fill" -->
+
 ## キーの取得と保存には一意性を持たせる
 
-<div class="grid split">
+<div class="grid split align-middle">
   <div>
     <pre><code>UNIQUE (account_id, operation_key)</code></pre>
   </div>
@@ -52,6 +56,8 @@ title: API の同時再送を一度の処理にまとめる
 </div>
 
 ---
+
+<!-- _class: "fill" -->
 
 ## 次の API 設計で確認すること
 

@@ -1,0 +1,40 @@
+id: B11
+name: 料金表
+category: comparison
+purpose:
+  - プランごとの価格と含まれる内容を比べ、勧めるプランを示す
+layout:
+  aspect_ratio: 16:9
+  columns: 3
+  arrangement: プランを横に並べ、推奨だけ枠と高さを変える
+  padding: 56px
+  gap: 24px
+structure:
+  header:
+    type: heading
+    required: true
+    max_lines: 2
+  content:
+    required: true
+    guidance: プランごとの価格と含まれる内容を比べ、勧めるプランを示す
+    slots: プラン名、価格と課金単位、含まれる内容、推奨の理由
+visual:
+  emphasis: プランごとの価格と含まれる内容を比べ、勧めるプランを示す
+  theme_aware: true
+constraints:
+  allow_overflow: false
+  min_font_size: 19px
+renderers:
+  - html
+  - css
+selection_rules:
+  suitable_for:
+    - プランごとの価格と含まれる内容を比べ、勧めるプランを示す
+  unsuitable_for:
+    - 価格の条件が未確定、または比較項目が多く表の方が読みやすい
+template: slide.md
+stylesheet: ../../themes/base.css
+preview: preview.png
+preview_theme: modern
+notes:
+  - 税込・税別、課金単位、適用条件を必ず書く

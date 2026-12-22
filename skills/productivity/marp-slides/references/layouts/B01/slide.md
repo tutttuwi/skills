@@ -5,6 +5,8 @@ size: 16:9
 lang: ja
 ---
 
+<!-- _class: "fill" -->
+
 ## 履歴と申請を同じ画面で確認できる
 
 <div class="axis">

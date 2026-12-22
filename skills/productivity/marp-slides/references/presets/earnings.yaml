@@ -2,7 +2,7 @@ id: earnings
 name: 決算・業績説明
 pages:
   - role: 表紙
-    layout: H03
+    layout: O01
     emphasis: 会社名、対象期間、資料名
   - role: 業績ハイライト
     layout: D01

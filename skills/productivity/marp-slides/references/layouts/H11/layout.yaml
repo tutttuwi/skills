@@ -1,0 +1,38 @@
+id: H11
+name: 強調つきメッセージ
+category: highlight
+purpose:
+  - 結論の一文で、読ませたい語をマーカーで示す
+layout:
+  aspect_ratio: 16:9
+  columns: 1
+  arrangement: 小見出し、マーカー付きの一文、補足を左寄せで置く
+  padding: 56px
+  gap: 24px
+structure:
+  header:
+    type: heading
+    required: true
+    max_lines: 2
+  content:
+    required: true
+    guidance: 結論の一文で、読ませたい語をマーカーで示す
+    slots: 小見出し、結論、マーカーを引く語を1〜2個、補足
+visual:
+  emphasis: 結論の一文で、読ませたい語をマーカーで示す
+  theme_aware: true
+constraints:
+  allow_overflow: false
+  min_font_size: 21px
+renderers:
+  - html
+  - css
+selection_rules:
+  suitable_for:
+    - 結論の一文で、読ませたい語をマーカーで示す
+  unsuitable_for:
+    - 強調したい語が3つ以上ある
+template: slide.md
+stylesheet: ../../themes/base.css
+preview: preview.png
+preview_theme: minimal

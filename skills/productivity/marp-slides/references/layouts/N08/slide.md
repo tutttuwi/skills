@@ -5,6 +5,8 @@ size: 16:9
 lang: ja
 ---
 
+<!-- _class: "fill" -->
+
 ## 結論:1部署で先行試行する
 
 <div class="grid two">

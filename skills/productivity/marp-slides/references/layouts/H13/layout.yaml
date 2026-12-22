@@ -1,0 +1,41 @@
+id: H13
+name: 写真と文字パネル
+category: highlight
+purpose:
+  - 明暗や模様の多い写真でも、面を敷いて文字を読ませる
+layout:
+  aspect_ratio: 16:9
+  columns: 1
+  arrangement: 全面写真の左下に不透明な面を置き、題名と補足を載せる
+  padding: 56px
+  gap: 24px
+structure:
+  header:
+    type: heading
+    required: true
+    max_lines: 2
+  content:
+    required: true
+    guidance: 明暗や模様の多い写真でも、面を敷いて文字を読ませる
+    slots: 全面写真、題名、補足を載せる面
+visual:
+  emphasis: 明暗や模様の多い写真でも、面を敷いて文字を読ませる
+  theme_aware: true
+constraints:
+  allow_overflow: false
+  min_font_size: 21px
+renderers:
+  - html
+  - css
+  - image
+selection_rules:
+  suitable_for:
+    - 明暗や模様の多い写真でも、面を敷いて文字を読ませる
+  unsuitable_for:
+    - 写真全体の見え方そのものが主題になる
+template: slide.md
+stylesheet: ../../themes/base.css
+preview: preview.png
+preview_theme: editorial
+notes:
+  - 面が写真の主役や顔に重ならない位置へ動かす
