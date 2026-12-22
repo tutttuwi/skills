@@ -65,6 +65,7 @@ function post(client, values) {
       `レビュー対象 (${review.headSha}) と現在の先頭コミット (${headSha}) が違います。最新のコミットでレビューし直してください。`,
     );
   }
+  client.assertCanPost();
   const threads = client.getThreads();
   const threadText = threads.flatMap((t) => t.comments.map((c) => c.body)).join("\n");
   const summaries = getSummaries(client);

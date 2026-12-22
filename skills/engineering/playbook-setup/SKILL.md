@@ -15,18 +15,21 @@ description: "Use when a project should follow pmbok-dev-playbook and needs its 
 
 状態がないときは、初期設定の前に、コミット済みの `playbook-state.json` を探す (既定は `docs/project/`)。あれば、別のマシンや clone で始まったプロジェクトなので、`init` せずに引き継ぐ。
 
-1. 下の 1 の要領でプレイブックを取得し、snapshot の `playbook.commit` を checkout する。
+1. 下の 1 の要領で、snapshot の `playbook.commit` の版を取り出す。
 2. `node $PB restore --file <snapshot> --playbook "$PLAYBOOK"` を実行する。
 3. snapshot は最後のゲートの時点のもの。その後の進み具合を PR / MR と文書で確かめ、状態に反映する。
 
 ### 1. プレイブックを取得する
 
-ユーザーが場所を指定していれば、それを使う。なければ `~/.cache/playbook/pmbok-dev-playbook` に clone し、コミットを控える。途中で版が変わると基準がずれるので、進行中のプロジェクトでは更新しない。
+ユーザーが場所を指定していれば、それを使う。なければ、版ごとに別のディレクトリへ取り出す。途中で版が変わると基準がずれるので、取り出したものは更新も checkout もしない。
 
 ```bash
-PLAYBOOK="${XDG_CACHE_HOME:-$HOME/.cache}/playbook/pmbok-dev-playbook"
-[ -d "$PLAYBOOK" ] || git clone -q https://github.com/tutttuwi/pmbok-dev-playbook "$PLAYBOOK"
-git -C "$PLAYBOOK" rev-parse HEAD
+CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/playbook"
+[ -d "$CACHE/repo" ] || git clone -q https://github.com/tutttuwi/pmbok-dev-playbook "$CACHE/repo"
+git -C "$CACHE/repo" fetch -q origin
+SHA="$(git -C "$CACHE/repo" rev-parse origin/main)"   # 引き継ぐときは snapshot の playbook.commit
+PLAYBOOK="$CACHE/$SHA"
+[ -d "$PLAYBOOK" ] || git -C "$CACHE/repo" worktree add -q --detach "$PLAYBOOK" "$SHA"
 ```
 
 `docs/lifecycle.ja.md`、`docs/tailoring.ja.md`、`docs/review-process.ja.md` を読む。日本語版は `*.ja.md`、英語版は `*.md`。
@@ -55,7 +58,7 @@ G0、G1、G5、G6 は、投資、要件、本番移行、終結の判断なの�
 ### 3. 状態を作る
 
 ```bash
-node $PB init --code AOMS --name "受発注システム" --playbook "$PLAYBOOK" --commit <sha> \
+node $PB init --code AOMS --name "受発注システム" --playbook "$PLAYBOOK" --commit "$SHA" \
   --docs docs/project --lifecycle hybrid --size medium --merge human [--delegate G2,G3]
 ```
 

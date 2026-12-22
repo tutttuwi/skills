@@ -6,8 +6,8 @@ const THREADS_QUERY = `query($owner:String!,$repo:String!,$number:Int!,$after:St
       pageInfo{hasNextPage endCursor}
       nodes{id isResolved isOutdated path line
         comments(first:100){nodes{author{login} body url createdAt}}}}}}}`;
-const REPLY_MUTATION = `mutation($id:ID!,$body:String!){
-  addPullRequestReviewThreadReply(input:{pullRequestReviewThreadId:$id,body:$body}){comment{url}}}`;
+const FIRST_COMMENT_QUERY = `query($id:ID!){
+  node(id:$id){... on PullRequestReviewThread{comments(first:1){nodes{databaseId}}}}}`;
 const RESOLVE_MUTATION = `mutation($id:ID!){resolveReviewThread(input:{threadId:$id}){thread{isResolved}}}`;
 
 export function createGitHub({ host, project, number }) {
@@ -40,6 +40,16 @@ export function createGitHub({ host, project, number }) {
         oldPath: f.previous_filename ?? f.filename,
         patch: f.patch,
       })),
+
+    /** 書きかけのレビューがあると投稿を拒否される。人が書いている途中かもしれないので、触らず知らせる。 */
+    assertCanPost() {
+      const pending = getAll(`${pull}/reviews`).find((r) => r.state === "PENDING");
+      if (pending) {
+        throw new Error(
+          `送信していないレビューが PR に残っています: ${pending.html_url}\n内容を確かめ、送信するか破棄してから再実行してください。`,
+        );
+      }
+    },
 
     getSummaryBodies: () => getAll(`${pull}/reviews`).map((r) => r.body ?? ""),
 
@@ -100,7 +110,12 @@ export function createGitHub({ host, project, number }) {
       }
     },
 
-    reply: (id, body) => void graphql(REPLY_MUTATION, { id, body }),
+    // GraphQL の返信は、送信されない書きかけのレビューに入ることがあるので、REST を使う
+    reply(id, body) {
+      const comment = graphql(FIRST_COMMENT_QUERY, { id }).node?.comments.nodes[0];
+      if (!comment) throw new Error(`スレッドがありません: ${id}`);
+      call("POST", `${pull}/comments/${comment.databaseId}/replies`, { body });
+    },
     resolve: (id) => void graphql(RESOLVE_MUTATION, { id }),
   };
 }

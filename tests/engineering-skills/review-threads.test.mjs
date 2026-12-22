@@ -56,7 +56,7 @@ const githubRoutes = ({ threads = [], reviews = [] } = {}) => ({
   [`GET ${pull}/files`]: [{ filename: "a.js", patch: PATCH }],
   [`GET ${pull}/reviews`]: reviews,
   "POST graphql": {
-    data: { repository: { pullRequest: { reviewThreads: { pageInfo: { hasNextPage: false }, nodes: threads } } } },
+    data: { node: { comments: { nodes: [{ databaseId: 55 }] } }, repository: { pullRequest: { reviewThreads: { pageInfo: { hasNextPage: false }, nodes: threads } } } },
   },
 });
 const thread = (id, body, isResolved = false) => ({
@@ -141,12 +141,10 @@ test("GitHub: 確認できた指摘だけ解決済みにする", () => {
   ];
   const { writes, status, stderr } = post(GITHUB_PR, { ...REVIEW, round: 2, findings: [], verified }, routes);
   assert.equal(status, 0, stderr);
-  const mutations = writes.filter((w) => w.path === "graphql").map((w) => [w.payload.query.match(/\{\s*(\w+)\(/)[1], w.payload.variables.id]);
-  assert.deepEqual(mutations, [
-    ["addPullRequestReviewThreadReply", "T1"],
-    ["resolveReviewThread", "T1"],
-    ["addPullRequestReviewThreadReply", "T2"],
-  ]);
+  const reply = `${pull}/comments/55/replies`;
+  assert.deepEqual(writes.slice(1).map((w) => w.path), [reply, "graphql", reply]);
+  assert.match(writes[2].payload.query, /resolveReviewThread/);
+  assert.equal(writes[2].payload.variables.id, "T1");
 });
 
 test("レビュー後にコミットが増えていたら、何も投稿しない", () => {
@@ -205,6 +203,8 @@ test("省略可の項目が null でも投稿でき、型が違えば投稿前�
   const posted = post(GITLAB_MR, { ...REVIEW, findings: [nulls], verified: null }, gitlabRoutes);
   assert.equal(posted.status, 0, posted.stderr);
   assert.doesNotMatch(posted.writes[1].payload.body, /修正案|null/);
+  const empty = post(GITLAB_MR, { ...REVIEW, findings: [{ ...FINDING, suggestion: "" }] }, gitlabRoutes);
+  assert.doesNotMatch(empty.writes.at(-1).payload.body, /修正案/);
   assert.throws(() => validateReview({ ...REVIEW, findings: [{ ...FINDING, suggestion: 1 }] }), /suggestion/);
   assert.throws(() => validateReview({ ...REVIEW, verified: { threadId: "T" } }), /verified は配列/);
 });
@@ -214,4 +214,12 @@ test("公開しない指摘は、内容を投稿せず件数だけを返す", ()
   const { stdout, writes } = post(GITHUB_PR, { ...REVIEW, confidential }, githubRoutes());
   assert.equal(JSON.parse(stdout).confidential, 1);
   assert.doesNotMatch(JSON.stringify(writes), /脆弱性/);
+});
+
+test("GitHub: 送信していないレビューが残っていれば、触らずに知らせる", () => {
+  const routes = githubRoutes({ reviews: [{ body: "", state: "PENDING", html_url: "https://example.com/r" }] });
+  const { status, stderr, writes } = post(GITHUB_PR, REVIEW, routes);
+  assert.equal(status, 1);
+  assert.match(stderr, /送信していないレビュー.*example\.com/);
+  assert.equal(writes.length, 0);
 });

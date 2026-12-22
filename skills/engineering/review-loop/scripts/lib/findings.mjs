@@ -121,9 +121,9 @@ export function findingBody(finding, place, suggestionInfo) {
     `**[${finding.severity}] ${finding.title}** (${finding.id})`,
     isInline ? null : `対象: ${locationText(finding)}${place.kind === "outside" ? " (差分の外)" : ""}`,
     finding.body,
-    finding.suggestion === undefined
-      ? null
-      : `修正案:\n\n${fenced(finding.suggestion, canApply ? suggestionInfo : "")}`,
+    finding.suggestion
+      ? `修正案:\n\n${fenced(finding.suggestion, canApply ? suggestionInfo : "")}`
+      : null,
     finding.decision === "human"
       ? `> [!IMPORTANT]\n> **人間の確認が必要です**: ${finding.question.replace(/\n/g, "\n> ")}`
       : null,

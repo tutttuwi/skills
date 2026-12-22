@@ -24,6 +24,8 @@ export function createGitLab({ host, project, number }) {
     getFiles: () =>
       getAll(`${mr}/diffs`).map((f) => ({ path: f.new_path, oldPath: f.old_path, patch: f.diff })),
 
+    assertCanPost() {},
+
     getSummaryBodies: () => getAll(`${mr}/notes`).map((n) => n.body ?? ""),
 
     getThreads: () =>
