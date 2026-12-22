@@ -10,7 +10,7 @@ const GAP = 24;
 
 function sheetHtml(images: string[], columns: number) {
   const items = images.map((file, index) =>
-    `<figure><img src="${pathToFileURL(file).href}" alt=""><figcaption>${index + 1}</figcaption></figure>`);
+    `<figure><img src="${pathToFileURL(file).href.replaceAll('&', '&amp;')}" alt=""><figcaption>${index + 1}</figcaption></figure>`);
   return `<!doctype html><meta charset="utf-8"><style>
     body { margin: 0; padding: ${GAP}px; background: #d9dce1; font: 600 18px/1.4 sans-serif; color: #20242b; }
     main { display: grid; grid-template-columns: repeat(${columns}, ${THUMBNAIL_WIDTH}px); gap: ${GAP}px; }
