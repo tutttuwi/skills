@@ -34,7 +34,7 @@ description: "Use when the user explicitly asks to proactively find and fix bugs
 
 次に、`app-improve` ラベルの付いた、開いているチケットを調べる。次のものは、新しい候補を探すより先に手順 6 へ進める。
 
-- 承認された C: `app-improve:approved` ラベルが付いているもの
+- 承認された C: `app-improve:approved` ラベルが付いていて、PR / MR がまだないもの。複数の作業項目に分かれる規模なら、手順 6 ではなく、手順 5 のとおり `/playbook-autopilot` の実行を促す
 - 着手すると決めたのに、PR / MR がまだない A と B
 
 着手してよい件数は、続きから進めるものも含めて、「1 回の上限」と「未マージの上限までの残り」の小さいほう。
