@@ -1,6 +1,7 @@
 import { mkdirSync, mkdtempSync, readdirSync, renameSync, rmSync } from 'node:fs';
 import { dirname, basename, extname, join } from 'node:path';
 import { parseArgs } from 'node:util';
+import { renderContactSheet } from './contact-sheet.ts';
 import { chromePath, fail, readDeck, render } from './shared.ts';
 
 async function renderPreviews(file: string, directory: string, stem: string, browser: string) {
@@ -18,6 +19,9 @@ async function renderPreviews(file: string, directory: string, stem: string, bro
       if (entry.isFile() && isSlide(entry.name) && !current.has(entry.name)) rmSync(join(previews, entry.name));
     }
     console.log(`${current.size}枚の PNG を保存しました ${previews}`);
+    const sheet = join(directory, stem + '-contact-sheet.png');
+    await renderContactSheet([...current].sort().map((name) => join(previews, name)), sheet, browser);
+    console.log(`一覧画像を保存しました ${sheet}`);
   } finally {
     rmSync(staging, { recursive: true, force: true });
   }
