@@ -71,7 +71,7 @@ Closes #12
 # GitHub
 gh pr create --draft --base <ベース> --title "<種別>: <概要>" --body-file <本文>
 gh pr view <URL> --json body -q .body
-gh pr edit <URL> --body-file <本文>
+gh api -X PATCH "repos/<owner>/<repo>/pulls/<番号>" -F body=@<本文> -q .html_url   # gh pr edit は古い版で失敗する
 gh pr ready <URL>
 
 # GitLab
