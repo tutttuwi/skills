@@ -7,6 +7,8 @@ import puppeteer from 'puppeteer-core';
 import { deckFrontmatter, resolveConfig } from './config.ts';
 import { chromePath, fail, readDeck, render, sizes } from './shared.ts';
 
+const MIN_SVG_TEXT_SIZE = 16;
+
 try {
   const { positionals, values } = parseArgs({
     allowPositionals: true,
@@ -47,7 +49,7 @@ try {
       const [width, height] = sizes[deck.size];
       await page.setViewport({ width, height });
       await page.goto(pathToFileURL(html).href, { waitUntil: 'load' });
-      const result = await page.evaluate(async (width, height) => {
+      const result = await page.evaluate(async (width, height, minSvgTextSize) => {
         await document.fonts.ready;
         const selector = 'svg[data-marpit-svg] > foreignObject > section';
         const slides = [...document.querySelectorAll<HTMLElement>(selector)].filter((section) => {
@@ -59,7 +61,13 @@ try {
           const issues = new Set<string>();
           const notes = new Set<string>();
           const { left, right, top, bottom } = slide.getBoundingClientRect();
-          if (slide.offsetWidth !== width || slide.offsetHeight !== height) issues.add('寸法が一致しません');
+          // 分割背景では Marp が foreignObject を残り幅に縮め、端数も出る。
+          // section は規定寸法ではなく、自分の枠と比べる
+          const frame = slide.parentElement as unknown as SVGForeignObjectElement;
+          const canvas = slide.closest<SVGSVGElement>('svg[data-marpit-svg]')!.viewBox.baseVal;
+          if (canvas.width !== width || canvas.height !== height ||
+              Math.abs(slide.offsetWidth - frame.width.baseVal.value) > 1 ||
+              Math.abs(slide.offsetHeight - frame.height.baseVal.value) > 1) issues.add('寸法が一致しません');
           if (!slide.textContent?.trim() && !slide.querySelector('img, svg') &&
               !slide.closest('svg')?.querySelector('figure')) issues.add('内容が空です');
 
@@ -113,6 +121,31 @@ try {
             }
           }
 
+          const svgTexts = [...slide.querySelectorAll<SVGTextElement>('svg text')].filter((text) =>
+            text.textContent?.trim() && getComputedStyle(text).visibility !== 'hidden');
+          const boxes = svgTexts.map((text) => text.getBoundingClientRect());
+          const excerpt = (text: Element) => text.textContent!.trim().replace(/\s+/g, ' ').slice(0, 46);
+          svgTexts.forEach((text, i) => {
+            const matrix = text.getScreenCTM();
+            const scale = matrix ? Math.hypot(matrix.c, matrix.d) : 1;
+            for (const part of [text, ...text.querySelectorAll('tspan')]) {
+              const ownText = [...part.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim());
+              if (!ownText || !part.getBoundingClientRect().width) continue;
+              const size = Number.parseFloat(getComputedStyle(part).fontSize) * scale;
+              // 縮尺の計算で出る端数は、16px ちょうどとみなす
+              if (size < minSvgTextSize - 0.01) {
+                notes.add(`SVG の文字が表示時に ${minSvgTextSize}px 未満です (${size.toFixed(1)}px) ${excerpt(part)}`);
+              }
+            }
+            for (let j = i + 1; j < boxes.length; j++) {
+              const overlapX = Math.min(boxes[i].right, boxes[j].right) - Math.max(boxes[i].left, boxes[j].left);
+              const overlapY = Math.min(boxes[i].bottom, boxes[j].bottom) - Math.max(boxes[i].top, boxes[j].top);
+              if (overlapX > 2 && overlapY > 2) {
+                notes.add(`SVG の文字どうしが重なっています 「${excerpt(text)}」と「${excerpt(svgTexts[j])}」`);
+              }
+            }
+          });
+
           const backgrounds = new Set<string>();
           const container = slide.closest('svg') ?? slide;
           for (const element of container.querySelectorAll('section, section *')) {
@@ -134,7 +167,7 @@ try {
           errors: results.flatMap(({ errors }) => errors),
           notes: results.flatMap(({ notes }) => notes),
         };
-      }, width, height);
+      }, width, height, MIN_SVG_TEXT_SIZE);
       if (!result.count) throw new Error('レンダリングされたスライドがありません。');
       for (const note of result.notes) console.warn('注意 ' + note);
       if (result.errors.length) throw new Error(result.errors.join('\n'));
