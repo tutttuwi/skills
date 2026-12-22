@@ -1,0 +1,3 @@
+interface:
+  display_name: "反復レビュー"
+  short_description: "別エージェントがPR/MRをレビューし、要確認の点だけが残るまで修正と再レビューを繰り返す"

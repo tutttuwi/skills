@@ -57,12 +57,19 @@ npm run link -- all                # 全 target
 
 ### User-invoked
 
+- [playbook-autopilot](./skills/engineering/playbook-autopilot/SKILL.md): 企画構想からリリースまでを、[pmbok-dev-playbook](https://github.com/tutttuwi/pmbok-dev-playbook) の工程とゲートに沿って、エージェントとスキルを起動しながら自動で進める
 - [put-know](./skills/productivity/put-know/SKILL.md): 会話で得た学びをナレッジとして登録する (リポジトリは PR/MR、ローカルはファイル)
 - [output-from-know](./skills/productivity/output-from-know/SKILL.md): ナレッジから記事を生成し、指定リポジトリのディレクトリへ PR/MR で出力する
 - [task-log](./skills/productivity/task-log/SKILL.md): タスクへの対応内容を、Obsidian のタスクノートに「対応記録」として追記し、意思決定を見返せるようにする
 
 ### Model-invoked
 
+- [app-improve](./skills/engineering/app-improve/SKILL.md): 既存アプリの不具合と改善点を自分で探し、確かめて選別し、段階ごとのレビューを経て PR/MR まで進める。仕様の判断が要る改善は提案で止める
+- [auto-implement](./skills/engineering/auto-implement/SKILL.md): チケットなどの情報から、要件の確認、worktree での実装、PR/MR の作成、チケットとの相互リンク、レビュー対応までを自律的に進める
+- [review-loop](./skills/engineering/review-loop/SKILL.md): 実装者とは別のエージェントが PR/MR をレビューし、サマリ 1 件と指摘ごとのスレッドを投稿する。人間の確認が必要な点だけが残るまで、修正と再レビューを繰り返す
+- [playbook-setup](./skills/engineering/playbook-setup/SKILL.md): プレイブックの取得、テーラリング、工程・ゲート・作業項目の状態管理
+- [playbook-phase](./skills/engineering/playbook-phase/SKILL.md): プレイブックの一工程について、成果物の作成、レビュー、終了基準の評価までを進める
+- [playbook-gate](./skills/engineering/playbook-gate/SKILL.md): フェーズゲート G0〜G6 の根拠を別のエージェントが確認し、判定者の決定を記録する
 - [get-know](./skills/productivity/get-know/SKILL.md): 貯めたナレッジを検索し、前にも同じ話があったかをすぐ答える
 - [setup-know](./skills/productivity/setup-know/SKILL.md): ナレッジ系スキルの共通基盤 (保存先の設定、PR/MR での公開)
 - [design-fundamentals](./skills/productivity/design-fundamentals/SKILL.md): 媒体・読み手に応じて原則と出典を選び、デザイン判断に使う
@@ -76,6 +83,7 @@ npm run link -- all                # 全 target
 | コマンド | 内容 |
 | --- | --- |
 | `npm run check` | 全 `SKILL.md` の frontmatter を検証 (CI でも実行) |
+| `npm test` | スキルに同梱したスクリプトのテスト (CI でも実行) |
 | `npm run list` | `SKILL.md` の一覧を表示 |
 | `npm run link` | ローカルのスキルディレクトリへリンク |
 

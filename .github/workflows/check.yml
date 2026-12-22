@@ -29,3 +29,6 @@ jobs:
 
       - name: Check design rule references
         run: node tests/design-skills/check.mjs
+
+      - name: Test skill scripts
+        run: npm test

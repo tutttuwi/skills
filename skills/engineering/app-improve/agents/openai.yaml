@@ -1,0 +1,3 @@
+interface:
+  display_name: "アプリ改善"
+  short_description: "既存アプリの不具合と改善点を探し、確かめて選別し、段階ごとのレビューを経てPR/MRまで進める"

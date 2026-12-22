@@ -1,0 +1,3 @@
+interface:
+  display_name: "プレイブックゲート判定"
+  short_description: "フェーズゲートG0〜G6の根拠を集め、判定を記録する"
