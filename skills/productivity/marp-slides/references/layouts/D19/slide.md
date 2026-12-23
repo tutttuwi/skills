@@ -10,7 +10,7 @@ lang: ja
 ## 10人中7人が、受付の列を長いと感じた
 
 <div class="figure">
-<svg class="diagram" viewBox="0 0 1160 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="10人のうち7人が該当することを示す人型アイコン" font-size="28" fill="var(--ink)">
+<svg class="diagram" viewBox="0 0 1160 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="来場者10人の人型アイコン。受付の列を長いと感じた7人、感じなかった3人" font-size="28" fill="var(--ink)">
   <g transform="translate(10 10) scale(1.5)" fill="var(--series-1)"><circle cx="32" cy="22" r="17"/><path d="M4 92V72a24 24 0 0 1 24-24h8a24 24 0 0 1 24 24v20z"/></g>
   <g transform="translate(122 10) scale(1.5)" fill="var(--series-1)"><circle cx="32" cy="22" r="17"/><path d="M4 92V72a24 24 0 0 1 24-24h8a24 24 0 0 1 24 24v20z"/></g>
   <g transform="translate(234 10) scale(1.5)" fill="var(--series-1)"><circle cx="32" cy="22" r="17"/><path d="M4 92V72a24 24 0 0 1 24-24h8a24 24 0 0 1 24 24v20z"/></g>

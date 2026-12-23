@@ -99,6 +99,46 @@ test('棒の長さは表示した値に比例する', () => {
   }
 });
 
+test('D12 の枠だけの棒は、枠の外側までの高さが減少の値に比例する', () => {
+  const [start] = bars('D12', 'height');
+  const [, height, border] = sample('D12').match(/<rect [^>]*height="([\d.]+)"[^>]*stroke-width="(\d+)"/).map(Number);
+  assert.match(sample('D12'), />−8</);
+  assert.ok(Math.abs(height + border - 8 * start / 40) < 0.5, `${height} + ${border}`);
+});
+
+test('折れ線の点の高さは表示した値に比例し、線は点を通る', () => {
+  for (const [id, baseline, values] of [
+    ['D02', 286, [8, 11, 9, 14]],
+    ['D05', 412, [12, 18, 17, 25]],
+    ['D06', 412, [12, 18, 21, 25]],
+  ]) {
+    const points = [...sample(id).matchAll(/<circle cx="([\d.]+)" cy="([\d.]+)"/g)].map(([, x, y]) => [Number(x), Number(y)]);
+    assert.equal(points.length, values.length, id);
+    const unit = (baseline - points[0][1]) / values[0];
+    values.forEach((value, index) => {
+      assert.match(sample(id), new RegExp(`>${value}<`), `${id} の ${value}`);
+      assert.ok(Math.abs(baseline - points[index][1] - value * unit) < 0.5, `${id} の ${value}: ${points[index][1]}`);
+    });
+    // 主役の区間だけ別の線にした D05 は、つなぎ目の点が2本の線に出る
+    const vertices = [...sample(id).matchAll(/<polyline points="([^"]+)"/g)].flatMap(([, line]) => line.split(' '));
+    assert.deepEqual([...new Set(vertices)], points.map((point) => point.join(',')), id);
+  }
+});
+
+test('D07 の円弧は表示した割合と一致し、順に並ぶ', () => {
+  const gap = 0.4;
+  const arcs = [...sample('D07').matchAll(/stroke-dasharray="([\d.]+) [\d.]+" stroke-dashoffset="-([\d.]+)"/g)];
+  const values = [60, 25, 15];
+  assert.equal(arcs.length, values.length);
+  values.forEach((value, index) => {
+    const [, length, offset] = arcs[index].map(Number);
+    const start = values.slice(0, index).reduce((sum, part) => sum + part, 0);
+    assert.match(sample('D07'), new RegExp(`>${value}[%<]`), String(value));
+    assert.ok(Math.abs(length + gap - value) < 0.01, `${value}: ${length}`);
+    assert.ok(Math.abs(offset - gap / 2 - start) < 0.01, `${value}: ${offset}`);
+  });
+});
+
 test('.num を付けた見出しと数値だけが右揃えになり、数字は等幅になる', async () => {
   const table = (name) => `<table class="${name}"><thead><tr><th>項目</th><th class="num">件数</th><th>備考</th></tr></thead>
 <tbody><tr><th>申請</th><td class="num">42</td><td>12</td></tr></tbody></table>`;

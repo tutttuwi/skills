@@ -17,7 +17,7 @@ structure:
   content:
     required: true
     guidance: 主要指標と複数の可視化を一画面にまとめる
-    slots: 対象、値、単位、必要に応じた凡例と出典
+    slots: 要点の見出し、主要指標、各図の対象と単位、項目名と値、出典
 visual:
   emphasis: 主要指標と複数の可視化を一画面にまとめる
   theme_aware: true

@@ -17,7 +17,7 @@ structure:
   content:
     required: true
     guidance: 実績、目標、差分を比較する
-    slots: 対象、値、単位、必要に応じた凡例と出典
+    slots: 要点の見出し、指標、実績・目標・差分と単位、出典
 visual:
   emphasis: 実績、目標、差分を比較する
   theme_aware: true

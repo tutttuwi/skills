@@ -11,7 +11,7 @@ lang: ja
 
 <div class="figure">
 <svg class="diagram" viewBox="0 0 1160 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="機能別の利用件数の棒グラフ。検索20件、保存12件、共有8件" font-size="28" fill="var(--ink)">
-  <text x="0" y="20" font-size="22" fill="var(--muted)">機能別の利用件数</text>
+  <text x="0" y="20" font-size="22" fill="var(--muted)">機能別の利用件数（計40件）</text>
   <rect x="120" y="112" width="220" height="300" fill="var(--series-1)"/>
   <text x="230" y="96" font-size="64" text-anchor="middle" font-weight="700" fill="var(--series-1)">20<tspan font-size="32">件</tspan></text>
   <text x="230" y="450" font-size="28" text-anchor="middle" font-weight="700">検索</text>
