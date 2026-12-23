@@ -23,7 +23,7 @@ lang: ja
     <text x="65" y="199">+ save(request)</text>
     <text x="734" y="115" font-weight="700">SqlStore</text>
     <text x="734" y="199">+ save(request)</text>
-    <text x="550" y="150" text-anchor="middle" font-size="20">実装</text>
+    <text x="550" y="150" text-anchor="middle" font-size="21">実装</text>
   </g>
 </svg>
 </div>

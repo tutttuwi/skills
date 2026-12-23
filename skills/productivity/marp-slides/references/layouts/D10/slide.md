@@ -23,6 +23,6 @@ lang: ja
   <path d="M520 185L383.0478616534979 140.50155281000758" stroke="var(--accent)" stroke-width="3" fill="none"  opacity=".35"/>
   <text x="354.51616616464327" y="139.23104297875918" fill="var(--ink)" text-anchor="middle" >費用</text>
   <polygon points="520,62.60000000000001 615.8664968425514,153.8510869670053 597.8697902237068,292.178571414793 465.82971114872566,259.55900620159514 421.3944603905185,152.96111802320547" fill="var(--accent)" opacity=".30" stroke="var(--accent)" stroke-width="3"/>
-  <text x="815" y="80" fill="var(--ink)" text-anchor="middle" font-size="20">0〜100点</text>
+  <text x="815" y="80" fill="var(--ink)" text-anchor="middle" font-size="21">0〜100点</text>
 </svg>
 </div><p class="source note">例示用データ（架空）</p>

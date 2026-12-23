@@ -24,12 +24,12 @@ lang: ja
   <text x="940" y="54" fill="var(--ink)" text-anchor="middle" >DB</text>
   <path d="M940 81L940 366" stroke="var(--accent)" stroke-width="3" fill="none"  opacity=".45" stroke-dasharray="6 7"/>
   <path d="M160 120L550 120" stroke="var(--accent)" stroke-width="3" fill="none" marker-end="url(#f10-arrow)" />
-  <text x="355" y="108" fill="var(--ink)" text-anchor="middle" font-size="20">POST /requests</text>
+  <text x="355" y="108" fill="var(--ink)" text-anchor="middle" font-size="21">POST /requests</text>
   <path d="M550 193L940 193" stroke="var(--accent)" stroke-width="3" fill="none" marker-end="url(#f10-arrow)" />
-  <text x="745" y="181" fill="var(--ink)" text-anchor="middle" font-size="20">INSERT</text>
+  <text x="745" y="181" fill="var(--ink)" text-anchor="middle" font-size="21">INSERT</text>
   <path d="M940 266L550 266" stroke="var(--accent)" stroke-width="3" fill="none" marker-end="url(#f10-arrow)" stroke-dasharray="7 5"/>
-  <text x="745" y="254" fill="var(--ink)" text-anchor="middle" font-size="20">保存済み</text>
+  <text x="745" y="254" fill="var(--ink)" text-anchor="middle" font-size="21">保存済み</text>
   <path d="M550 339L160 339" stroke="var(--accent)" stroke-width="3" fill="none" marker-end="url(#f10-arrow)" stroke-dasharray="7 5"/>
-  <text x="355" y="327" fill="var(--ink)" text-anchor="middle" font-size="20">201 Created</text>
+  <text x="355" y="327" fill="var(--ink)" text-anchor="middle" font-size="21">201 Created</text>
 </svg>
 </div>

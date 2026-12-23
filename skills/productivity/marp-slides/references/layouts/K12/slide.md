@@ -15,18 +15,18 @@ lang: ja
   </marker>
   </defs>
   <rect x="425" y="35" width="250" height="70" rx="8" fill="var(--surface)" stroke="var(--line)" />
-  <text x="550" y="78" fill="var(--ink)" text-anchor="middle" >キャッシュ</text>
+  <text x="550" y="78" fill="var(--ink)" text-anchor="middle" font-weight="700">キャッシュ</text>
   <path d="M550 105L240 205" stroke="var(--accent)" stroke-width="3" fill="none" marker-end="url(#k12-arrow)" />
   <rect x="132.5" y="205" width="215" height="70" rx="8" fill="var(--surface)" stroke="var(--line)" />
-  <text x="240" y="234" fill="var(--ink)" text-anchor="middle" >キー</text>
-  <text x="240" y="260" fill="var(--ink)" text-anchor="middle" font-size="18">対象を識別</text>
+  <text x="240" y="234" fill="var(--ink)" text-anchor="middle" font-weight="700">キー</text>
+  <text x="240" y="262" fill="var(--ink)" text-anchor="middle" font-size="21">対象を識別</text>
   <path d="M550 105L550 205" stroke="var(--accent)" stroke-width="3" fill="none" marker-end="url(#k12-arrow)" />
   <rect x="442.5" y="205" width="215" height="70" rx="8" fill="var(--surface)" stroke="var(--line)" />
-  <text x="550" y="234" fill="var(--ink)" text-anchor="middle" >値</text>
-  <text x="550" y="260" fill="var(--ink)" text-anchor="middle" font-size="18">結果を保持</text>
+  <text x="550" y="234" fill="var(--ink)" text-anchor="middle" font-weight="700">値</text>
+  <text x="550" y="262" fill="var(--ink)" text-anchor="middle" font-size="21">結果を保持</text>
   <path d="M550 105L860 205" stroke="var(--accent)" stroke-width="3" fill="none" marker-end="url(#k12-arrow)" />
   <rect x="752.5" y="205" width="215" height="70" rx="8" fill="var(--surface)" stroke="var(--line)" />
-  <text x="860" y="234" fill="var(--ink)" text-anchor="middle" >TTL</text>
-  <text x="860" y="260" fill="var(--ink)" text-anchor="middle" font-size="18">保管期間</text>
+  <text x="860" y="234" fill="var(--ink)" text-anchor="middle" font-weight="700">TTL</text>
+  <text x="860" y="262" fill="var(--ink)" text-anchor="middle" font-size="21">保管期間</text>
 </svg>
 </div>

@@ -13,6 +13,6 @@ lang: ja
   <circle cx="675" cy="190" r="158" fill="var(--line)" stroke="var(--accent)" fill-opacity=".25" stroke-width="2"/>
   <text x="425" y="197" fill="var(--ink)" text-anchor="middle" >経費</text>
   <text x="675" y="197" fill="var(--ink)" text-anchor="middle" >購買</text>
-  <text x="550" y="197" fill="var(--ink)" text-anchor="middle" font-size="20">承認</text>
+  <text x="550" y="197" fill="var(--ink)" text-anchor="middle">承認</text>
 </svg>
 </div>
