@@ -5,30 +5,30 @@ size: 16:9
 lang: ja
 ---
 
-## エリアチャート
+<!-- _class: "fill" -->
+
+## 申請は毎月増え、4か月で76件に達した
 
 <div class="figure">
-<svg class="diagram" viewBox="0 0 1100 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="エリアチャート" font-size="24">
-  <path d="M94 300L1010 300" stroke="var(--accent)" stroke-width="3" fill="none"  opacity=".18"/>
-  <text x="64" y="306" fill="var(--ink)" text-anchor="middle" font-size="17">0</text>
-  <path d="M94 220L1010 220" stroke="var(--accent)" stroke-width="3" fill="none"  opacity=".18"/>
-  <text x="64" y="226" fill="var(--ink)" text-anchor="middle" font-size="17">10</text>
-  <path d="M94 140L1010 140" stroke="var(--accent)" stroke-width="3" fill="none"  opacity=".18"/>
-  <text x="64" y="146" fill="var(--ink)" text-anchor="middle" font-size="17">20</text>
-  <path d="M94 60L1010 60" stroke="var(--accent)" stroke-width="3" fill="none"  opacity=".18"/>
-  <text x="64" y="66" fill="var(--ink)" text-anchor="middle" font-size="17">30</text>
-  <path d="M94 40L94 300" stroke="var(--accent)" stroke-width="3" fill="none"  />
-  <path d="M94 300L1010 300" stroke="var(--accent)" stroke-width="3" fill="none"  />
-  <text x="44" y="23" fill="var(--ink)" text-anchor="middle" font-size="18">件</text>
-  <polygon points="145,300 145,204 415,156 685,132 955,100 955,300" fill="var(--accent)" opacity=".20"/>
-  <polyline points="145,204 415,156 685,132 955,100" fill="none" stroke="var(--accent)" stroke-width="4" />
-  <circle cx="145" cy="204" r="6" fill="var(--accent)" stroke="var(--accent)" />
-  <text x="145" y="337" fill="var(--ink)" text-anchor="middle" >4月</text>
-  <circle cx="415" cy="156" r="6" fill="var(--accent)" stroke="var(--accent)" />
-  <text x="415" y="337" fill="var(--ink)" text-anchor="middle" >5月</text>
-  <circle cx="685" cy="132" r="6" fill="var(--accent)" stroke="var(--accent)" />
-  <text x="685" y="337" fill="var(--ink)" text-anchor="middle" >6月</text>
-  <circle cx="955" cy="100" r="6" fill="var(--accent)" stroke="var(--accent)" />
-  <text x="955" y="337" fill="var(--ink)" text-anchor="middle" >7月</text>
+<svg class="diagram" viewBox="0 0 1160 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="月別の申請件数のエリアチャート。4月12件、5月18件、6月21件、7月25件、合計76件" font-size="28" fill="var(--ink)">
+  <text x="0" y="20" font-size="22" fill="var(--muted)">月別の申請件数</text>
+  <polygon points="100,412 100,277.6 420,210.4 740,176.8 1060,132 1060,412" fill="var(--series-1)" opacity=".22"/>
+  <polyline points="100,277.6 420,210.4 740,176.8 1060,132" fill="none" stroke="var(--series-1)" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M0 412H1160" stroke="var(--ink)" stroke-width="2"/>
+  <circle cx="100" cy="277.6" r="9" fill="var(--series-1)"/>
+  <text x="100" y="253.6" font-size="40" text-anchor="middle" font-weight="700">12<tspan font-size="24">件</tspan></text>
+  <text x="100" y="450" font-size="28" text-anchor="middle">4月</text>
+  <circle cx="420" cy="210.4" r="9" fill="var(--series-1)"/>
+  <text x="420" y="186.4" font-size="40" text-anchor="middle" font-weight="700">18<tspan font-size="24">件</tspan></text>
+  <text x="420" y="450" font-size="28" text-anchor="middle">5月</text>
+  <circle cx="740" cy="176.8" r="9" fill="var(--series-1)"/>
+  <text x="740" y="152.8" font-size="40" text-anchor="middle" font-weight="700">21<tspan font-size="24">件</tspan></text>
+  <text x="740" y="450" font-size="28" text-anchor="middle">6月</text>
+  <circle cx="1060" cy="132" r="9" fill="var(--series-1)"/>
+  <text x="1060" y="108" font-size="40" text-anchor="middle" font-weight="700">25<tspan font-size="24">件</tspan></text>
+  <text x="1060" y="450" font-size="28" text-anchor="middle">7月</text>
+  <text x="0" y="74" font-size="26">4か月の合計</text>
+  <text x="0" y="160" font-size="84" font-weight="700" fill="var(--series-1)">76<tspan font-size="42">件</tspan></text>
 </svg>
-</div><p class="source note">例示用データ（架空）</p>
+</div>
+<p class="source note">例示用データ（架空）</p>

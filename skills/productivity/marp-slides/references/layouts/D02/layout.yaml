@@ -38,3 +38,5 @@ template: slide.md
 stylesheet: ../../themes/base.css
 preview: preview.png
 preview_theme: scientific
+notes:
+  - '見出しが述べる対象だけを --series-1 で塗り、残りは --series-rest にする'

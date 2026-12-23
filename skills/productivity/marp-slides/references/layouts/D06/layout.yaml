@@ -6,7 +6,7 @@ purpose:
 layout:
   aspect_ratio: 16:9
   columns: 1
-  arrangement: 見出しの下に横長の図
+  arrangement: 見出しの下に、本文領域いっぱいの図
   padding: 56px
   gap: 24px
 structure:
@@ -17,7 +17,7 @@ structure:
   content:
     required: true
     guidance: 時系列と規模感を示す
-    slots: 対象、値、単位、必要に応じた凡例と出典
+    slots: 要点の見出し、図の対象と単位、項目名と値、出典
 visual:
   emphasis: 時系列と規模感を示す
   theme_aware: true
@@ -38,3 +38,6 @@ template: slide.md
 stylesheet: ../../themes/base.css
 preview: preview.png
 preview_theme: scientific
+notes:
+  - '合計や規模が主題のときに使う。変化した時点が主題なら D05 を使う'
+  - 'すべての点に値を書き、目盛り線と軸の数字は置かない'

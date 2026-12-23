@@ -5,35 +5,27 @@ size: 16:9
 lang: ja
 ---
 
-## ウォーターフォール
+<!-- _class: "fill" -->
+
+## 新規の20件が、解約の8件を大きく上回った
 
 <div class="figure">
-<svg class="diagram" viewBox="0 0 1100 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ウォーターフォール" font-size="24">
-  <path d="M94 300L1010 300" stroke="var(--accent)" stroke-width="3" fill="none"  opacity=".18"/>
-  <text x="64" y="306" fill="var(--ink)" text-anchor="middle" font-size="17">0</text>
-  <path d="M94 220L1010 220" stroke="var(--accent)" stroke-width="3" fill="none"  opacity=".18"/>
-  <text x="64" y="226" fill="var(--ink)" text-anchor="middle" font-size="17">20</text>
-  <path d="M94 140L1010 140" stroke="var(--accent)" stroke-width="3" fill="none"  opacity=".18"/>
-  <text x="64" y="146" fill="var(--ink)" text-anchor="middle" font-size="17">40</text>
-  <path d="M94 60L1010 60" stroke="var(--accent)" stroke-width="3" fill="none"  opacity=".18"/>
-  <text x="64" y="66" fill="var(--ink)" text-anchor="middle" font-size="17">60</text>
-  <path d="M94 40L94 300" stroke="var(--accent)" stroke-width="3" fill="none"  />
-  <path d="M94 300L1010 300" stroke="var(--accent)" stroke-width="3" fill="none"  />
-  <text x="44" y="23" fill="var(--ink)" text-anchor="middle" font-size="18">件</text>
-  <rect x="170" y="140" width="100" height="160" rx="8" fill="var(--accent)" stroke="var(--line)" />
-  <text x="220" y="129" fill="var(--ink)" text-anchor="middle" >40</text>
-  <text x="220" y="337" fill="var(--ink)" text-anchor="middle" >開始</text>
-  <path d="M270 140L390 140" stroke="var(--accent)" stroke-width="3" fill="none"  stroke-dasharray="5 5"/>
-  <rect x="390" y="60" width="100" height="80" rx="8" fill="var(--accent)" stroke="var(--line)" />
-  <text x="440" y="49" fill="var(--ink)" text-anchor="middle" >+20</text>
-  <text x="440" y="337" fill="var(--ink)" text-anchor="middle" >新規</text>
-  <path d="M490 60L610 60" stroke="var(--accent)" stroke-width="3" fill="none"  stroke-dasharray="5 5"/>
-  <rect x="610" y="60" width="100" height="32" rx="8" fill="var(--line)" stroke="var(--line)" />
-  <text x="660" y="49" fill="var(--ink)" text-anchor="middle" >-8</text>
-  <text x="660" y="337" fill="var(--ink)" text-anchor="middle" >解約</text>
-  <path d="M710 92L830 92" stroke="var(--accent)" stroke-width="3" fill="none"  stroke-dasharray="5 5"/>
-  <rect x="830" y="92" width="100" height="208" rx="8" fill="var(--accent)" stroke="var(--line)" />
-  <text x="880" y="81" fill="var(--ink)" text-anchor="middle" >52</text>
-  <text x="880" y="337" fill="var(--ink)" text-anchor="middle" >終了</text>
+<svg class="diagram" viewBox="0 0 1160 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="契約件数のウォーターフォール図。開始40件、新規プラス20件、解約マイナス8件、終了52件" font-size="28" fill="var(--ink)">
+  <text x="0" y="20" font-size="22" fill="var(--muted)">契約件数の増減</text>
+  <path d="M240 228H340M530 136H630M820 172.8H920" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 6"/>
+  <rect x="50" y="228" width="190" height="184" fill="var(--series-rest)"/>
+  <rect x="340" y="136" width="190" height="92" fill="var(--series-1)"/>
+  <rect x="632" y="138" width="186" height="32.8" fill="var(--paper)" stroke="var(--series-rest)" stroke-width="4"/>
+  <rect x="920" y="172.8" width="190" height="239.2" fill="var(--series-rest)"/>
+  <text x="145" y="212" font-size="40" text-anchor="middle" font-weight="700">40<tspan font-size="24">件</tspan></text>
+  <text x="435" y="118" font-size="64" text-anchor="middle" font-weight="700" fill="var(--series-1)">+20<tspan font-size="32">件</tspan></text>
+  <text x="725" y="118" font-size="40" text-anchor="middle" font-weight="700">−8<tspan font-size="24">件</tspan></text>
+  <text x="1015" y="156" font-size="40" text-anchor="middle" font-weight="700">52<tspan font-size="24">件</tspan></text>
+  <text x="145" y="450" font-size="28" text-anchor="middle">開始</text>
+  <text x="435" y="450" font-size="28" text-anchor="middle" font-weight="700">新規</text>
+  <text x="725" y="450" font-size="28" text-anchor="middle">解約</text>
+  <text x="1015" y="450" font-size="28" text-anchor="middle">終了</text>
+  <path d="M0 412H1160" stroke="var(--ink)" stroke-width="2"/>
 </svg>
-</div><p class="source note">例示用データ（架空）</p>
+</div>
+<p class="source note">例示用データ（架空）</p>
