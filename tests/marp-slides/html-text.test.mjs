@@ -36,7 +36,9 @@ describe('HTML の文字の検査', { concurrency: 3 }, () => {
     '<p style="zoom:.5">zoom で縮めた文章</p>',
     // 21px × 0.8。zoom を二重に数えると、16px 未満と誤る
     '<div style="zoom:.8">\n\n```ts\nconst value = 1;\n```\n\n</div>',
-  ], [1, 2, 3, 9, 10, 12]));
+    // 幅ではなく高さに合わせて縮む
+    `\`\`\`ts\n${'const value = 1;\n'.repeat(60)}\`\`\``,
+  ], [1, 2, 3, 9, 10, 12, 14]));
 
   test('検証を始めた時点でコードの自動縮小が終わっていなくても、はみ出しにしない', async () => {
     // 縮小の処理を、validate.ts が document.fonts.ready を読んだあとの描画まで遅らせる
@@ -86,6 +88,7 @@ window.ResizeObserver = class extends Observer {
     '<p>一つ目の文章</p><p>二つ目の<strong>文章</strong></p>',
     '<p style="line-height:1">詰めた一行目<br>詰めた二行目</p>',
     '<p style="font-size:40px">今日は<ruby>承<rt>うけたまわ</rt></ruby>る内容です。</p>',
+    '### <!-- fit --> 可',
   ], [1]));
 
   test('枠や面からはみ出した文字を注意し、枠に載せた札は対象にしない', () => expectPages('html-box', '枠からはみ出して', [

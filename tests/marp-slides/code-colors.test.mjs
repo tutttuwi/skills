@@ -22,6 +22,11 @@ test('全テーマとブランドの全モードで、言語を指定したコ�
         theme: 'modern',
         style: brandStyle(resolvePalette(join(brands, `${brand}.yaml`), mode, contrast), mode),
       }]))),
+    // 暗いテーマに明るいブランドを重ねる
+    ...['bold', 'dark-tech'].map((theme) => [`teal-light-${theme}`, {
+      theme,
+      style: brandStyle(resolvePalette(join(brands, 'teal.yaml'), 'light', 'standard'), 'light'),
+    }]),
   ];
   // Chrome を一度に起動しすぎないよう、4個ずつ進める
   const failed = [];

@@ -58,8 +58,10 @@ export function inspectHtmlText(limits: Limits): string[] {
         // Marp が自動で伸縮する要素では、shadow DOM の SVG が中身の倍率を決める
         const fit = element.matches('[data-auto-scaling]')
           ? element.shadowRoot?.querySelector('marp-auto-scaling')?.shadowRoot?.querySelector('svg') : null;
-        const fitWidth = fit?.viewBox.baseVal?.width;
-        const fitted = fit && fitWidth && fit.clientWidth ? fit.clientWidth / fitWidth : 1;
+        const box = fit?.viewBox.baseVal;
+        // 縦横の比を保つので、幅と高さのうち余裕のない側で倍率が決まる
+        const fitted = fit && box?.width && box.height && fit.clientWidth && fit.clientHeight
+          ? Math.min(fit.clientWidth / box.width, fit.clientHeight / box.height) : 1;
         return scale * (matrix ? Math.hypot(matrix.c, matrix.d) : 1) * fitted;
       }, embedScale * zoom);
     }
