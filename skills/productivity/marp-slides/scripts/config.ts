@@ -92,6 +92,6 @@ export function deckFrontmatter(config: ReturnType<typeof resolveConfig>) {
     size: config.aspect_ratio,
     lang: config.language,
     paginate: true,
-    ...(config.palette && { style: brandStyle(config.palette) }),
+    ...(config.palette && { style: brandStyle(config.palette, config.mode!) }),
   };
 }

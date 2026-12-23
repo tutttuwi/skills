@@ -51,15 +51,17 @@ export function inspectHtmlText(limits: Limits): string[] {
       const embed = embedIn(chain);
       const matrix = embed?.getScreenCTM();
       const embedScale = matrix ? Math.hypot(matrix.c, matrix.d) : 1;
+      const zoom = chain[0].currentCSSZoom / (embed?.currentCSSZoom ?? 1);
       return chain.slice(0, embed ? chain.indexOf(embed) : undefined).reduce((scale, element) => {
         const { transform } = getComputedStyle(element);
         const matrix = transform === 'none' ? null : new DOMMatrix(transform);
-        // Marp が自動で縮めるのは、data-auto-scaling の付いた要素の中身
-        const content = element.matches('[data-auto-scaling]') ? element.firstElementChild : null;
-        const fitted = content instanceof HTMLElement && content.offsetWidth
-          ? content.getBoundingClientRect().width / content.offsetWidth : 1;
+        // Marp が自動で伸縮する要素では、shadow DOM の SVG が中身の倍率を決める
+        const fit = element.matches('[data-auto-scaling]')
+          ? element.shadowRoot?.querySelector('marp-auto-scaling')?.shadowRoot?.querySelector('svg') : null;
+        const fitWidth = fit?.viewBox.baseVal?.width;
+        const fitted = fit && fitWidth && fit.clientWidth ? fit.clientWidth / fitWidth : 1;
         return scale * (matrix ? Math.hypot(matrix.c, matrix.d) : 1) * fitted;
-      }, embedScale);
+      }, embedScale * zoom);
     }
 
     // 文字の下に敷かれた、祖先ではない画像や面。背景の色を決められないので、明暗差は調べない

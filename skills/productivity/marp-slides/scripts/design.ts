@@ -52,8 +52,11 @@ export function resolvePalette(file: string, mode: string, contrast: string) {
   return palette;
 }
 
-export function brandStyle(palette: ReturnType<typeof resolvePalette>) {
+// コードの構文の色など、Marp の既定テーマが持つ色を暗い面向けに切り替える
+export const darkScheme = '  color-scheme: dark;\n';
+
+export function brandStyle(palette: ReturnType<typeof resolvePalette>, mode: string) {
   const tokens = Object.entries(palette).map(([role, color]) => `  --${role}: ${color};`).join('\n');
   const components = readFileSync(join(references, 'brand-components.css'), 'utf8').trimEnd();
-  return `section {\n${tokens}\n}\n${components}\n`;
+  return `section {\n${mode === 'dark' ? darkScheme : ''}${tokens}\n}\n${components}\n`;
 }

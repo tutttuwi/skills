@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import puppeteer from 'puppeteer-core';
 import { deckFrontmatter, resolveConfig } from './config.ts';
+import { darkScheme } from './design.ts';
 import { htmlTextLimits, inspectHtmlText } from './html-text.ts';
 import { chromePath, fail, readDeck, render, sizes } from './shared.ts';
 
@@ -27,8 +28,10 @@ try {
       throw new Error('設定 YAML とデッキの theme / size / lang が一致していません。');
     }
     const expected = deckFrontmatter(config).style;
-    if (expected && (typeof deck.directives.style !== 'string' ||
-        !deck.directives.style.startsWith(expected.trimEnd()))) {
+    // darkScheme を出力していなかった頃のデッキも受け入れる
+    const accepted = expected ? [expected, expected.replace(darkScheme, '')] : [];
+    if (accepted.length && (typeof deck.directives.style !== 'string' ||
+        !accepted.some((style) => deck.directives.style.startsWith(style.trimEnd())))) {
       throw new Error('設定 YAML とデッキのブランド・モード・コントラストが一致していません。resolve.ts --frontmatter で更新してください。');
     }
   }

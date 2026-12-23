@@ -2,6 +2,7 @@
 @import 'personal-base';
 
 section {
+  color-scheme: dark;
   --paper: #251836;
   --ink: #fff9ed;
   --muted: #e2d5f2;

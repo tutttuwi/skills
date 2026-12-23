@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, test } from 'node:test';
 import { layoutIds, layouts, themeIds } from '../../skills/productivity/marp-slides/scripts/shared.ts';
-import { validate } from './helpers.mjs';
+import { pagesWith, validate } from './helpers.mjs';
 
 const FILLER = '\n\n<div style="height:380px"></div>';
 const page = (body) => `## 見出し\n\n${body}${FILLER}`;
@@ -13,11 +13,6 @@ const svgHtml = (width, html) => `<svg viewBox="0 0 ${width} ${width * 0.3}" wid
   `xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#112233"/>` +
   `<foreignObject width="100%" height="100%">${html}</foreignObject></svg>`;
 const TEXT_NOTE = /文字(が表示時に|と背景の明暗差|どうしが重なって|が枠から)/;
-
-function pagesWith(output, message) {
-  return output.split('\n').filter((line) => line.startsWith('注意 ') && line.includes(message))
-    .map((line) => Number(line.match(/(\d+)枚目/)[1]));
-}
 
 async function expectPages(name, message, bodies, expected) {
   const { status, output } = await validate(name, bodies.map(page));
@@ -36,7 +31,12 @@ describe('HTML の文字の検査', { concurrency: 3 }, () => {
     '<p style="font-size:12px;width:300px;transform:scale(2);transform-origin:0 0">広げた注釈</p>',
     svgHtml(400, '<p style="font-size:12px;margin:0">図の中で広がる文字</p>'),
     svgHtml(2000, '<p style="font-size:24px;margin:0">図の中で縮む文字</p>'),
-  ], [1, 2, 3, 9]));
+    `### <!-- fit --> ${'長いフィット見出し'.repeat(14)}`,
+    '### <!-- fit --> 短いフィット見出し',
+    '<p style="zoom:.5">zoom で縮めた文章</p>',
+    // 21px × 0.8。zoom を二重に数えると、16px 未満と誤る
+    '<div style="zoom:.8">\n\n```ts\nconst value = 1;\n```\n\n</div>',
+  ], [1, 2, 3, 9, 10, 12]));
 
   test('検証を始めた時点でコードの自動縮小が終わっていなくても、はみ出しにしない', async () => {
     // 縮小の処理を、validate.ts が document.fonts.ready を読んだあとの描画まで遅らせる
@@ -97,15 +97,15 @@ window.ResizeObserver = class extends Observer {
 
   for (const size of ['16:9', '4:3']) {
     test(`${size}: 全レイアウト見本に、HTML の文字の注意が出ない`, async () => {
-      const ids = layoutIds();
-      const slides = ids.map((id) => readFileSync(join(layouts, id, 'slide.md'), 'utf8')
+      const names = layoutIds();
+      const slides = names.map((id) => readFileSync(join(layouts, id, 'slide.md'), 'utf8')
         .split(/^---[ \t]*\r?$/m)[2].trim().replaceAll('../cover.svg', './cover.svg'));
       const results = await Promise.all(['corporate', 'dark-tech', 'paper-ink'].map((theme) =>
         validate(`html-layouts-${theme}-${size[0]}`, slides, { size, theme })));
       for (const { status, output } of results) {
         assert.equal(status, 0, output);
         const found = output.split('\n').filter((line) => TEXT_NOTE.test(line) && !line.includes('SVG'))
-          .map((line) => `${ids[line.match(/(\d+)枚目/)[1] - 1]} ${line}`);
+          .map((line) => `${names[line.match(/(\d+)枚目/)[1] - 1]} ${line}`);
         assert.deepEqual(found, []);
       }
     });

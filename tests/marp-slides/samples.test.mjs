@@ -13,7 +13,7 @@ const palettes = [
   ...ids(brands, '.yaml').flatMap((brand) => modes.flatMap((mode) => contrasts.map((contrast) => ({
     name: `${brand}-${mode}-${contrast}`,
     theme: 'modern',
-    style: brandStyle(resolvePalette(join(brands, `${brand}.yaml`), mode, contrast)),
+    style: brandStyle(resolvePalette(join(brands, `${brand}.yaml`), mode, contrast), mode),
   })))),
 ];
 
