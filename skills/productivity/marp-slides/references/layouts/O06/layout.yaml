@@ -13,7 +13,7 @@ structure:
   header:
     type: heading
     required: true
-    max_lines: 2
+    max_lines: 1
   content:
     required: true
     guidance: 3〜8人の担当と氏名を、同じ大きさの顔写真で示す
