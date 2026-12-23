@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import puppeteer from 'puppeteer-core';
 import { deckFrontmatter, resolveConfig } from './config.ts';
+import { htmlTextLimits, inspectHtmlText } from './html-text.ts';
 import { chromePath, fail, readDeck, render, sizes } from './shared.ts';
 
 const MIN_SVG_TEXT_SIZE = 16;
@@ -51,6 +52,8 @@ try {
       await page.goto(pathToFileURL(html).href, { waitUntil: 'load' });
       const result = await page.evaluate(async (width, height, minSvgTextSize) => {
         await document.fonts.ready;
+        // コードの自動縮小は、読み込みのあとの描画で反映される
+        for (let i = 0; i < 3; i++) await new Promise((resolve) => requestAnimationFrame(resolve));
         const selector = 'svg[data-marpit-svg] > foreignObject > section';
         const slides = [...document.querySelectorAll<HTMLElement>(selector)].filter((section) => {
           const layer = section.getAttribute('data-marpit-advanced-background');
@@ -191,7 +194,8 @@ try {
         };
       }, width, height, MIN_SVG_TEXT_SIZE);
       if (!result.count) throw new Error('レンダリングされたスライドがありません。');
-      for (const note of result.notes) console.warn('注意 ' + note);
+      const textNotes = await page.evaluate(inspectHtmlText, htmlTextLimits);
+      for (const note of [...result.notes, ...textNotes]) console.warn('注意 ' + note);
       if (result.errors.length) throw new Error(result.errors.join('\n'));
       console.log(`${result.count}枚を検証しました (${width}×${height})。`);
     } finally {
