@@ -1,0 +1,48 @@
+id: O06
+name: メンバー紹介
+category: standard-page
+purpose:
+  - 3〜8人の担当と氏名を、同じ大きさの顔写真で示す
+layout:
+  aspect_ratio: 16:9
+  columns: 4
+  arrangement: 16:9 は3〜4人を横並び、5〜8人を2列。4:3 は人数によらず2列
+  padding: 56px
+  gap: 24px
+structure:
+  header:
+    type: heading
+    required: true
+    max_lines: 1
+  content:
+    required: true
+    guidance: 3〜8人の担当と氏名を、同じ大きさの顔写真で示す
+    slots: 同じ大きさの顔写真、役割 (10字以内)、氏名 (姓名の間の空白も1字と数え、3〜4人は7字以内、5人以上は9字以内)、一行の経歴 (15字以内)。3〜8人
+visual:
+  emphasis: 3〜8人の担当と氏名を、同じ大きさの顔写真で示す
+  theme_aware: true
+constraints:
+  allow_overflow: false
+  min_font_size: 20px
+renderers:
+  - html
+  - css
+  - image
+selection_rules:
+  suitable_for:
+    - 3〜8人の担当と氏名を、同じ大きさの顔写真で示す
+  unsuitable_for:
+    - 1人を詳しく紹介する (O04 を使う)
+    - 指揮命令や所属の上下関係を示す (S06 を使う)
+template: slide.md
+stylesheet: ../../themes/base.css
+preview: preview.png
+preview_theme: modern
+notes:
+  - 写真は支給素材を使い、svg を img class="face" に置き換える。人数を変えるときは li を増減するだけで並び方が変わる
+  - 顔の大きさと、視線または体の向きを全員でそろえる。切り抜きの位置は object-position で合わせる
+  - 4人の横並びでは、12〜15字の経歴が写真の幅より左右に広がる。11字以内なら写真の幅に収まる
+  - 写真がない人が混じるなら、全員の写真を外して文字だけにそろえる。人物の画像は作らない
+  - 目安より長い氏名は2行に折れ、経歴の行が隣とずれる。長い人がいるなら、全員を姓だけなどの短い表記にそろえる
+  - 見出しは1行にする。8人で見出しが2行になると、はみ出すことがある
+  - 高さは自動で本文いっぱいに広がるので、fill は付けない (付けるとはみ出すことがある)

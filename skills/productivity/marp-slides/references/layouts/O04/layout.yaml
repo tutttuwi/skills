@@ -32,7 +32,8 @@ selection_rules:
   suitable_for:
     - 話し手や担当者が誰で、題材とどう関わるかを伝える
   unsuitable_for:
-    - 経歴を網羅した一覧や、複数人の体制図を見せる
+    - 3人以上を並べて紹介する (O06 を使う)
+    - 経歴を網羅した一覧や、組織の体制図を見せる
 template: slide.md
 stylesheet: ../../themes/base.css
 preview: preview.png

@@ -1,0 +1,43 @@
+id: S16
+name: 受け渡し図
+category: structure
+purpose:
+  - 2〜3者の間で、何をどの順に受け渡すかを示す
+layout:
+  aspect_ratio: 16:9
+  columns: 1
+  arrangement: 見出しの下に横長の図
+  padding: 56px
+  gap: 24px
+structure:
+  header:
+    type: heading
+    required: true
+    max_lines: 2
+  content:
+    required: true
+    guidance: 2〜3者の間で、何をどの順に受け渡すかを示す
+    slots: 当事者 (2〜3者)、番号つきの矢印、矢印ごとに渡すものの名前 (6字以内)
+visual:
+  emphasis: 2〜3者の間で、何をどの順に受け渡すかを示す
+  theme_aware: true
+constraints:
+  allow_overflow: false
+  min_font_size: 22px
+renderers:
+  - html
+  - css
+  - svg
+selection_rules:
+  suitable_for:
+    - 2〜3者の間で、何をどの順に受け渡すかを示す
+  unsuitable_for:
+    - 4者以上のつながりを示す (S14 を使う)
+    - やり取りが5回以上続く、または応答の順序を細かく追う (F10 を使う)
+template: slide.md
+stylesheet: ../../themes/base.css
+preview: preview.png
+preview_theme: friendly
+notes:
+  - 2者だけなら右の当事者と矢印を外し、残った2者を x=2 と x=898 に置いて矢印を延ばす
+  - 文字は viewBox の幅 1100 に対して 22px 以上にする。4:3 でも 16px を下回らない

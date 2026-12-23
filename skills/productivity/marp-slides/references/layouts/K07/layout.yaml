@@ -6,7 +6,7 @@ purpose:
 layout:
   aspect_ratio: 16:9
   columns: 2
-  arrangement: 見出しの下に内容を配置
+  arrangement: 左に誤解、右に正解を並べ、記号と語で区別する
   padding: 56px
   gap: 24px
 structure:
@@ -17,7 +17,7 @@ structure:
   content:
     required: true
     guidance: つまずきやすい認識を具体例で修正する
-    slots: 学習対象、説明、例や確認事項
+    slots: 正しい理解を述べる見出し、誤解と正解の記号・語・一文、それぞれの例
 visual:
   emphasis: つまずきやすい認識を具体例で修正する
   theme_aware: true
@@ -36,3 +36,5 @@ template: slide.md
 stylesheet: ../../themes/base.css
 preview: preview.png
 preview_theme: friendly
+notes:
+  - 記号は SVG で描き、「誤解」「正解」の語を必ず添える。× や ○ の文字はフォントで形が変わるため使わない

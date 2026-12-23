@@ -15,6 +15,9 @@
 | O03 | 中表紙・章扉 | 章の切り替わりと全体の中の現在地を示す | [YAML](O03/layout.yaml) · [Markdown](O03/slide.md) · [PNG](O03/preview.png) |
 | O04 | 登壇者・人物紹介 | 話し手や担当者が誰で、題材とどう関わるかを伝える | [YAML](O04/layout.yaml) · [Markdown](O04/slide.md) · [PNG](O04/preview.png) |
 | O05 | 最終ページ | 要点と、聞き手に頼みたいこと・連絡先を残して終える | [YAML](O05/layout.yaml) · [Markdown](O05/slide.md) · [PNG](O05/preview.png) |
+| O06 | メンバー紹介 | 3〜8人の担当と氏名を、同じ大きさの顔写真で示す | [YAML](O06/layout.yaml) · [Markdown](O06/slide.md) · [PNG](O06/preview.png) |
+
+人物紹介は、1人を詳しく伝えるなら O04、3〜8人を並べるなら O06 を選ぶ。2人なら、O04 を1人1ページで使う。C11 は場面の写真を見比べる型なので、人物の一覧には使わない。
 
 ## L — 基本レイアウト
 
@@ -89,7 +92,7 @@
 | ID | フォーマット | 使いどころ | テンプレート |
 | --- | --- | --- | --- |
 | F01 | 水平ステップフロー | 少数の工程を左から右へ追う | [YAML](F01/layout.yaml) · [Markdown](F01/slide.md) · [PNG](F01/preview.png) |
-| F02 | 垂直ステップフロー | 縦方向に連続する工程を確認する | [YAML](F02/layout.yaml) · [Markdown](F02/slide.md) · [PNG](F02/preview.png) |
+| F02 | 垂直ステップフロー | 説明つきの5〜7手順を、上から順に確認する | [YAML](F02/layout.yaml) · [Markdown](F02/slide.md) · [PNG](F02/preview.png) |
 | F03 | ジグザグフロー | 多段階の工程を折り返して追う | [YAML](F03/layout.yaml) · [Markdown](F03/slide.md) · [PNG](F03/preview.png) |
 | F04 | 条件分岐フロー | 判定ごとの異なる処理を示す | [YAML](F04/layout.yaml) · [Markdown](F04/slide.md) · [PNG](F04/preview.png) |
 | F05 | 循環プロセス | 繰り返す工程を閉じた経路で示す | [YAML](F05/layout.yaml) · [Markdown](F05/slide.md) · [PNG](F05/preview.png) |
@@ -105,6 +108,8 @@
 | F15 | 矢羽根ステップ | 3〜5段階の流れと現在の段階を帯で示す | [YAML](F15/layout.yaml) · [Markdown](F15/slide.md) · [PNG](F15/preview.png) |
 | F16 | 階段ステップ | 段階を踏んで到達点に近づく様子を高さで示す | [YAML](F16/layout.yaml) · [Markdown](F16/slide.md) · [PNG](F16/preview.png) |
 | F17 | アイコン付きステップ | 少数の手順を図柄と短い動作で覚えてもらう | [YAML](F17/layout.yaml) · [Markdown](F17/slide.md) · [PNG](F17/preview.png) |
+
+手順は、短い語だけなら F01、3〜5段階を帯で横に並べるなら F15、少数の手順を図柄で覚えてもらうなら F17、説明つきの5〜7手順なら F02 を選ぶ。折り返して追う流れは F03、判定で分かれる流れは F04 にする。
 
 ## T — 時系列・計画
 
@@ -140,6 +145,9 @@
 | S13 | 氷山モデル | 観測された現象と背後の構造を分ける | [YAML](S13/layout.yaml) · [Markdown](S13/slide.md) · [PNG](S13/preview.png) |
 | S14 | エコシステム | 複数の主体の相互作用を示す | [YAML](S14/layout.yaml) · [Markdown](S14/slide.md) · [PNG](S14/preview.png) |
 | S15 | 分解・展開 | 一つの対象を構成要素へ分解する | [YAML](S15/layout.yaml) · [Markdown](S15/slide.md) · [PNG](S15/preview.png) |
+| S16 | 受け渡し図 | 2〜3者の間で、何をどの順に受け渡すかを示す | [YAML](S16/layout.yaml) · [Markdown](S16/slide.md) · [PNG](S16/preview.png) |
+
+関係者のつながりは、2〜3者が渡し合うものと順番を見せるなら S16、4者以上の関係を俯瞰するなら S14、応答の順序を細かく追うなら F10 を選ぶ。
 
 ## D — データ可視化・分析
 
@@ -240,7 +248,7 @@
 | K04 | 図解中心 | 仕組みを短い図中ラベルで説明する | [YAML](K04/layout.yaml) · [Markdown](K04/slide.md) · [PNG](K04/preview.png) |
 | K05 | 問題提示 | 答えを表示する前に考える時間を作る | [YAML](K05/layout.yaml) · [Markdown](K05/slide.md) · [PNG](K05/preview.png) |
 | K06 | 解答・解説 | 正答と判断理由を対応させる | [YAML](K06/layout.yaml) · [Markdown](K06/slide.md) · [PNG](K06/preview.png) |
-| K07 | よくある誤解 | つまずきやすい認識を具体例で修正する | [YAML](K07/layout.yaml) · [Markdown](K07/slide.md) · [PNG](K07/preview.png) |
+| K07 | よくある誤解 | つまずきやすい認識を、記号と語で誤解と正解に分けて修正する | [YAML](K07/layout.yaml) · [Markdown](K07/slide.md) · [PNG](K07/preview.png) |
 | K08 | 段階的理解 | 基礎、単純な応用、複雑な応用の順に解説する | [YAML](K08/layout.yaml) · [Markdown](K08/slide.md) · [PNG](K08/preview.png) |
 | K09 | 5W1H | 同じ事象を六つの問いから理解する | [YAML](K09/layout.yaml) · [Markdown](K09/slide.md) · [PNG](K09/preview.png) |
 | K10 | FAQ | 頻出する問いと短い答えを対応させる | [YAML](K10/layout.yaml) · [Markdown](K10/slide.md) · [PNG](K10/preview.png) |

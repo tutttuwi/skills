@@ -5,22 +5,13 @@ size: 16:9
 lang: ja
 ---
 
-## 垂直ステップフロー
+## 受付の刷新は6手順、いまは掲示の作成
 
-<div class="figure">
-<svg class="diagram" viewBox="0 0 1100 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="垂直ステップ" font-size="24">
-  <defs>
-  <marker id="f02-arrow" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
-  <path d="M0 0L8 4L0 8z" fill="var(--accent)"/>
-  </marker>
-  </defs>
-  <rect x="350" y="25" width="400" height="70" rx="8" fill="var(--surface)" stroke="var(--line)" />
-  <text x="550" y="68" fill="var(--ink)" text-anchor="middle" >資料準備</text>
-  <rect x="350" y="153" width="400" height="70" rx="8" fill="var(--surface)" stroke="var(--line)" />
-  <text x="550" y="196" fill="var(--ink)" text-anchor="middle" >設定更新</text>
-  <path d="M550 95L550 153" stroke="var(--accent)" stroke-width="3" fill="none" marker-end="url(#f02-arrow)" />
-  <rect x="350" y="281" width="400" height="70" rx="8" fill="var(--surface)" stroke="var(--line)" />
-  <text x="550" y="324" fill="var(--ink)" text-anchor="middle" >結果確認</text>
-  <path d="M550 223L550 281" stroke="var(--accent)" stroke-width="3" fill="none" marker-end="url(#f02-arrow)" />
-</svg>
-</div>
+<ol class="steps-list">
+  <li><h3>会場の下見</h3><p>入口と受付の幅を測り、列が延びる方向を決める</p></li>
+  <li><h3>登録画面の準備</h3><p>名前と人数だけを入力する画面にする</p></li>
+  <li class="current"><h3>掲示の作成<span class="badge">いま</span></h3><p>入口から3か所、進む向きを同じ高さで示す</p></li>
+  <li><h3>受付の練習</h3><p>スタッフ全員が、登録済みと当日の両方を試す</p></li>
+  <li><h3>試験運用</h3><p>1会場で待ち時間を10分おきに記録する</p></li>
+  <li><h3>結果の判断</h3><p>前回の待ち時間と比べ、全会場に広げるか決める</p></li>
+</ol>
