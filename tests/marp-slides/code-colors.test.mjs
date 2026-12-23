@@ -13,6 +13,8 @@ test('全テーマとブランドの全モードで、言語を指定したコ�
     html: '<!-- 説明 -->\n<a href="x">link</a>',
     css: '/* 説明 */\n.item { color: #fff; }',
     bash: '# 説明\nexport NAME="x" && echo $NAME',
+    ini: '; 説明\n[section]\nname = "x"',
+    markdown: '# 見出し\n\n- **項目** `code`',
   };
   const slides = Object.entries(codes).map(([language, code]) => `## 見出し\n\n\`\`\`${language}\n${code}\n\`\`\``);
   const queue = [
