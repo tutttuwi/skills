@@ -305,6 +305,58 @@ section[data-size="4:3"].cover-page { --panel: 24%; padding-inline-start: 52px; 
 section[data-size="4:3"].cover-page h1 { font-size: 52px; }
 section[data-size="4:3"].chapter h1, section[data-size="4:3"] .closing-layout h1 { font-size: 46px; }
 
+/* メンバー紹介。3〜4人は横並び、5〜8人は2列。4:3 は人数によらず2列。人数は :has() で数える */
+section .members {
+  --face: 136px;
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: space-between;
+  gap: 18px 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+section .members > li {
+  display: grid;
+  grid-template: ". ." 1fr "face role" auto "face name" auto "face bio" auto ". ." 1fr / var(--face) minmax(0, 1fr);
+  column-gap: 24px;
+  margin: 0;
+}
+section .members > li > .face { grid-row: 1 / -1; grid-column: 1; display: block; width: 100%; height: var(--face); object-fit: cover; border-radius: var(--radius); background: var(--surface); }
+section .members > li > .role { grid-area: role; margin: 0; color: var(--accent); font-size: 20px; font-weight: 700; line-height: 1.35; }
+section .members > li > h3 { grid-area: name; margin: 0; font-size: 32px; }
+section .members > li > .bio { grid-area: bio; margin: 0; font-size: 22px; line-height: 1.4; }
+section .members:has(> li:nth-child(7)) { --face: 100px; }
+section .members:has(> li:nth-child(7)) > li > h3 { font-size: 28px; }
+section .members:has(> li:nth-child(7)) > li > .bio { font-size: 20px; }
+section:not([data-size="4:3"]) .members:has(> li:nth-child(3):last-child, > li:nth-child(4):last-child):has(> li > .face) {
+  --face: 344px;
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-content: center;
+  column-gap: 56px;
+}
+section:not([data-size="4:3"]) .members:has(> li:nth-child(3):last-child, > li:nth-child(4):last-child):has(> li > .face) > li { display: block; text-align: center; }
+section:not([data-size="4:3"]) .members:has(> li:nth-child(3):last-child, > li:nth-child(4):last-child):has(> li > .face) > li > .face { margin-bottom: 16px; }
+/* 4人では、20px・15字の経歴が写真の幅より広い。列の間へ左右均等に広げ、1行に保つ */
+section:not([data-size="4:3"]) .members:has(> li:nth-child(4):last-child):has(> li > .face) { --face: 320px; column-gap: 76px; }
+section:not([data-size="4:3"]) .members:has(> li:nth-child(4):last-child):has(> li > .face) > li > .bio { margin-inline: -34px; font-size: 20px; letter-spacing: -.03em; }
+section[data-size="4:3"] .members { --face: 104px; column-gap: 28px; }
+section[data-size="4:3"] .members > li { grid-template: ". ." 1fr "face role" auto "face name" auto ". ." 1fr "bio bio" auto / var(--face) minmax(0, 1fr); column-gap: 14px; }
+section[data-size="4:3"] .members > li > .face { grid-row: 1 / 5; margin-bottom: 8px; }
+section[data-size="4:3"] .members:not(:has(> li:nth-child(5))) { --face: 176px; }
+section[data-size="4:3"] .members:not(:has(> li:nth-child(5))) > li > .bio { font-size: 24px; }
+section[data-size="4:3"] .members:has(> li:nth-child(7)) { --face: 96px; }
+section[data-size="4:3"] .members:has(> li:nth-child(7)) > li { grid-template: ". ." 1fr "face role" auto "face name" auto "face bio" auto ". ." 1fr / var(--face) minmax(0, 1fr); }
+section[data-size="4:3"] .members:has(> li:nth-child(7)) > li > .face { grid-row: 1 / -1; margin-bottom: 0; }
+/* 写真がない人が混じるときは .face をすべて外し、全員を文字だけにそろえる */
+section .members:not(:has(> li > .face)) { align-content: space-evenly; }
+section .members:not(:has(> li > .face)) > li { display: block; padding-top: 8px; border-top: 3px solid var(--accent); }
+section .members:not(:has(> li > .face)):not(:has(> li:nth-child(7))) > li > h3 { font-size: 38px; }
+section .members:not(:has(> li > .face)):not(:has(> li:nth-child(7))) > li > .bio { font-size: 26px; }
+
 /* 料金表・推奨列 */
 section .plans { flex: 0 1 auto; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 22px; align-items: center; }
 section .plan { position: relative; padding: 30px 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
@@ -371,6 +423,47 @@ section .steps-icon .icon { display: grid; place-items: center; width: 162px; he
 section .steps-icon .icon svg { width: 76px; height: 76px; }
 section .steps-icon h3 { font-size: 32px; }
 section .steps-icon .label { margin-bottom: 4px; }
+
+/* 縦の手順。5〜7行で番号・手順名・説明の左端をそろえる */
+section .steps-list { flex: 1; display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; counter-reset: steps-list; }
+section .steps-list > li {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 56px 300px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 24px;
+  margin: 0;
+  padding-inline: 20px;
+  border-radius: var(--radius);
+  counter-increment: steps-list;
+}
+section .steps-list > li::before {
+  content: counter(steps-list);
+  box-sizing: border-box;
+  width: 56px;
+  height: 56px;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 50px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+section .steps-list > li:not(:last-child)::after { content: ""; position: absolute; top: calc(50% + 28px); left: 46px; height: calc(100% - 56px); border-left: 4px solid var(--line); }
+section .steps-list > li > h3 { margin: 0; font-size: 32px; }
+section .steps-list > li > h3 > .badge { margin-inline-start: 14px; vertical-align: .16em; }
+section .steps-list > li > p { margin: 0; font-size: 27px; line-height: 1.35; }
+section .steps-list > li.current { background: var(--surface); }
+section .steps-list > li.current::before { background: var(--accent); color: var(--on-accent); }
+section[data-size="4:3"] .steps-list > li { grid-template-columns: 52px 264px minmax(0, 1fr); column-gap: 16px; padding-inline: 12px; }
+section[data-size="4:3"] .steps-list > li::before { width: 52px; height: 52px; line-height: 46px; }
+section[data-size="4:3"] .steps-list > li:not(:last-child)::after { top: calc(50% + 26px); left: 36px; height: calc(100% - 52px); }
+section[data-size="4:3"] .steps-list > li > h3 { font-size: 25px; }
+section[data-size="4:3"] .steps-list > li > h3 > .badge { margin-inline-start: 8px; padding-inline: 10px; }
+section[data-size="4:3"] .steps-list > li > p { font-size: 22px; }
 
 /* 写真。scrim は文字側だけを暗くし、被写体の明るさを残す。
    Marp は背景画像つきページを複数の層に分けるため、文字の層の背景として描く */

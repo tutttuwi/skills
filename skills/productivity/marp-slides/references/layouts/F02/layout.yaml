@@ -2,11 +2,11 @@ id: F02
 name: 垂直ステップフロー
 category: process
 purpose:
-  - 縦方向に連続する工程を確認する
+  - 説明つきの5〜7手順を、上から順に確認する
 layout:
   aspect_ratio: 16:9
-  columns: 1
-  arrangement: 見出しの下に横長の図
+  columns: 3
+  arrangement: 番号・手順名・説明の左端をそろえて縦に並べる
   padding: 56px
   gap: 24px
 structure:
@@ -16,25 +16,26 @@ structure:
     max_lines: 2
   content:
     required: true
-    guidance: 縦方向に連続する工程を確認する
-    slots: 工程・判定・状態のノードと接続方向
+    guidance: 説明つきの5〜7手順を、上から順に確認する
+    slots: 手順名 (8字以内。「いま」を付ける行は6字以内)、説明 (5・6手順は2行まで、7手順は1行)、現在の手順
 visual:
-  emphasis: 縦方向に連続する工程を確認する
+  emphasis: 説明つきの5〜7手順を、上から順に確認する
   theme_aware: true
 constraints:
   allow_overflow: false
-  min_font_size: 22px
+  min_font_size: 19px
 renderers:
   - html
   - css
-  - svg
-  - mermaid
 selection_rules:
   suitable_for:
-    - 縦方向に連続する工程を確認する
+    - 説明つきの5〜7手順を、上から順に確認する
   unsuitable_for:
-    - 順序・接続・繰り返しに意味がない
+    - 分岐や判定がある (F04 を使う)、または説明なしで折り返しながら追う (F03 を使う)
+    - 4手順以下で、横に並べても説明が収まる (F01・F15・F17 を使う)
 template: slide.md
 stylesheet: ../../themes/base.css
 preview: preview.png
 preview_theme: dark-tech
+notes:
+  - 現在地は current の色と「いま」などの語の両方で示す。示さない場合は両方を外す
