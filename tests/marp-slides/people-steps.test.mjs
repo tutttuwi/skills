@@ -13,9 +13,11 @@ const deckName = (kind, { theme, size }) => `${kind}-${theme}-${size[0]}`;
 const BIO = '全国五十会場受付運営設計担当歴'; // 全角の漢字15字
 const face = '<svg class="face" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200"/></svg>';
 const photo = `<img class="face" alt="" src="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="700"/>')}">`;
-const member = (picture) => `<li>${picture}<p class="role">受付の設計</p><h3>山田 花子</h3><p class="bio">${BIO}</p></li>`;
+// layout.yaml に書いた氏名の上限 (3〜4人は7字、5人以上は9字)
+const nameOf = (count) => '長谷川小百合子太郎'.slice(0, count <= 4 ? 7 : 9);
+const member = (picture, name) => `<li>${picture}<p class="role">受付の設計</p><h3>${name}</h3><p class="bio">${BIO}</p></li>`;
 const members = (count, picture = (index) => (index % 2 ? photo : face)) =>
-  `## 受付の改善を進める人\n\n<ul class="members">${Array.from({ length: count }, (_, index) => member(picture(index))).join('')}</ul>\n\n<p class="source note">架空</p>`;
+  `## 受付の改善を進める人\n\n<ul class="members">${Array.from({ length: count }, (_, index) => member(picture(index), nameOf(count))).join('')}</ul>\n\n<p class="source note">架空</p>`;
 
 // 4:3 のページは表示領域に合わせて拡大されるため、ページの幅で割り戻した寸法を返す
 function measureMembers() {
@@ -34,6 +36,7 @@ function measureMembers() {
       height: section.offsetHeight,
       faces: all('.face').map(box),
       texts: all(':is(.role, h3, .bio)').map((element) => ({ ...box(element), size: Number.parseFloat(getComputedStyle(element).fontSize) })),
+      names: all('h3').map((element) => ({ ...box(element), size: Number.parseFloat(getComputedStyle(element).fontSize) })),
       bios: all('.bio').map(box),
       source: box(section.querySelector('.source')),
     };
@@ -49,6 +52,7 @@ const columns = (boxes) => new Set(boxes.map(({ left, width }) => Math.round(lef
 function assertBios(page, count, name) {
   assert.equal(page.bios.length, count, name);
   for (const { size } of page.texts) assert.ok(size >= 20, `${name}: ${size}px`);
+  for (const { height, size } of page.names) assert.ok(height < size * 2, `${name}: 氏名が折れました ${height}px`);
   page.bios.forEach((bio, index) => {
     assert.ok(bio.height < 20 * 2, `${name}: 経歴が折れました ${bio.height}px`);
     assert.ok(bio.left >= 20 && bio.left + bio.width <= page.width - 20, `${name}: 端に寄りすぎました ${bio.left}`);

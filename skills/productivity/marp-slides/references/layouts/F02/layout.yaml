@@ -39,3 +39,4 @@ preview: preview.png
 preview_theme: dark-tech
 notes:
   - 現在地は current の色と「いま」などの語の両方で示す。示さない場合は両方を外す
+  - 高さは自動で本文いっぱいに広がるので、fill は付けない (付けるとはみ出すことがある)
