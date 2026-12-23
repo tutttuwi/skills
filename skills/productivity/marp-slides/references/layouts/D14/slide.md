@@ -9,7 +9,7 @@ lang: ja
 
 <div class="figure">
 <svg class="diagram" viewBox="0 0 1100 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ツリーマップ" font-size="24">
-  <rect x="90" y="25" width="644" height="189.64" fill="var(--line)" stroke="var(--line)"/>
+  <rect x="90" y="25" width="644" height="189.64" fill="color-mix(in srgb, var(--line) 50%, var(--paper))" stroke="var(--line)"/>
   <text x="412" y="128" fill="var(--ink)" text-anchor="middle">開発A 45%</text>
   <rect x="90" y="214.64" width="644" height="105.36" fill="var(--surface)" stroke="var(--line)"/>
   <text x="412" y="275" fill="var(--ink)" text-anchor="middle">開発B 25%</text>

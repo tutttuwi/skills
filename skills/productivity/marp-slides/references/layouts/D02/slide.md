@@ -36,6 +36,6 @@ lang: ja
   <text x="1004" y="112" fill="var(--ink)" text-anchor="middle" >36</text>
   <text x="780" y="113" text-anchor="middle" fill="white">完了</text>
   <rect x="625" y="155" width="57" height="39" rx="8" fill="var(--line)" stroke="var(--line)" />
-  <text x="727" y="183" fill="var(--ink)" text-anchor="middle" text-anchor="start">6 要確認</text>
+  <text x="727" y="183" fill="var(--ink)" text-anchor="start">6 要確認</text>
 </svg>
 </div><p class="source note">例示用データ（架空）</p>

@@ -5,13 +5,11 @@ size: 16:9
 lang: ja
 ---
 
-<!-- _class: "fill" -->
-
 ## 成熟度ステップ
 
-<div class="grid four stairs">
-  <article class="card"><h3>1 記録</h3></article>
-  <article class="card"><h3>2 可視化</h3></article>
-  <article class="card"><h3>3 標準化</h3></article>
-  <article class="card"><h3>4 自動化</h3></article>
-</div>
+<ol class="steps-rise">
+  <li><span class="label">レベル 1</span><h3>記録</h3><p>件数を毎日残す</p></li>
+  <li><span class="label">レベル 2</span><h3>可視化</h3><p>増減が見える</p></li>
+  <li><span class="label">レベル 3</span><h3>標準化</h3><p>手順をそろえる</p></li>
+  <li><span class="label">レベル 4</span><h3>自動化</h3><p>定型作業をなくす</p></li>
+</ol>

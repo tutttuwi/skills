@@ -32,3 +32,27 @@ jobs:
 
       - name: Test skill scripts
         run: npm test
+
+  marp-slides:
+    name: marp-slides
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm ci --prefix skills/productivity/marp-slides
+
+      - name: Check layouts, themes and brands
+        run: npm run check --prefix skills/productivity/marp-slides
+
+      # runner に入っている Chrome を使う。見つからなければテストが失敗する
+      - name: Test rendering and validation
+        run: npm run test:marp
