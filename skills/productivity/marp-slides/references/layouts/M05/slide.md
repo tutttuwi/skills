@@ -25,7 +25,7 @@ lang: ja
   <text x="980" y="103" fill="var(--ink)" text-anchor="middle" >即時移行</text>
   <rect x="880" y="250" width="200" height="70" rx="8" fill="var(--surface)" stroke="var(--line)" />
   <text x="980" y="293" fill="var(--ink)" text-anchor="middle" >変換後に移行</text>
-  <text x="765" y="125" fill="var(--ink)" text-anchor="middle" font-size="18">はい</text>
-  <text x="765" y="275" fill="var(--ink)" text-anchor="middle" font-size="18">いいえ</text>
+  <text x="765" y="118" fill="var(--ink)" text-anchor="middle" font-size="21">はい</text>
+  <text x="765" y="280" fill="var(--ink)" text-anchor="middle" font-size="21">いいえ</text>
 </svg>
 </div>

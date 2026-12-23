@@ -33,6 +33,6 @@ lang: ja
   <text x="575" y="289" fill="var(--ink)" text-anchor="middle" >11</text>
   <rect x="695" y="243" width="210" height="75" rx="8" fill="var(--accent)" stroke="var(--line)" fill-opacity="0.2"/>
   <text x="800" y="289" fill="var(--ink)" text-anchor="middle" >18</text>
-  <text x="925" y="345" fill="var(--ink)" text-anchor="middle" font-size="18">単位：件</text>
+  <text x="925" y="345" fill="var(--ink)" text-anchor="middle" font-size="21">単位：件</text>
 </svg>
 </div><p class="source note">例示用データ（架空）</p>

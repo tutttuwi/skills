@@ -1,11 +1,11 @@
 // 図の見本のうち、フォントに左右されない性質 (文字と面のコントラスト、量と高さの比例) を確かめる。
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { brandStyle, brands, contrasts, modes, resolvePalette } from '../../skills/productivity/marp-slides/scripts/design.ts';
 import { ids, layouts, themeIds } from '../../skills/productivity/marp-slides/scripts/shared.ts';
-import { inspect } from './helpers.mjs';
+import { inspect, pagesWith, validate } from './helpers.mjs';
 
 const body = (id) => readFileSync(join(layouts, id, 'slide.md'), 'utf8').split(/^---[ \t]*$/m)[2].trim();
 const palettes = [
@@ -100,4 +100,13 @@ test('T08 の段は、右へ進むほど高くなる', async () => {
     [...document.querySelectorAll('.steps-rise > li')].map((step) => step.getBoundingClientRect().top));
   assert.equal(tops.length, 4);
   for (let index = 1; index < tops.length; index++) assert.ok(tops[index] < tops[index - 1], tops.join(', '));
+});
+
+test('全見本の文字は、4:3 で表示しても 16px 以上', async () => {
+  const samples = readdirSync(layouts).filter((id) => existsSync(join(layouts, id, 'slide.md'))).sort();
+  const slides = samples.map((id) => body(id).replaceAll('../cover.svg', 'cover.svg'));
+  const { status, output } = await validate('samples-4-3', slides, { size: '4:3' });
+  assert.equal(status, 0, output);
+  assert.match(output, new RegExp(`^${samples.length}枚を検証しました`, 'm'));
+  assert.deepEqual([...new Set(pagesWith(output, '16px 未満').map((page) => samples[page - 1]))], []);
 });
