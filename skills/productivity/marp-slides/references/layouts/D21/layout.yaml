@@ -1,0 +1,44 @@
+id: D21
+name: 横棒グラフ
+category: data
+purpose:
+  - 名前の長い項目や、多めの項目を大きい順に比べる
+layout:
+  aspect_ratio: 16:9
+  columns: 1
+  arrangement: 左に右揃えの項目名、右に棒、棒の外に値を並べる
+  padding: 56px
+  gap: 24px
+structure:
+  header:
+    type: heading
+    required: true
+    max_lines: 2
+  content:
+    required: true
+    guidance: 名前の長い項目や、多めの項目を大きい順に比べる
+    slots: 要点の見出し、図の対象と単位、項目名と値、出典
+visual:
+  emphasis: 名前の長い項目や、多めの項目を大きい順に比べる
+  theme_aware: true
+constraints:
+  allow_overflow: false
+  min_font_size: 22px
+renderers:
+  - html
+  - css
+  - svg
+  - vega-lite
+selection_rules:
+  suitable_for:
+    - 名前の長い項目や、多めの項目を大きい順に比べる
+  unsuitable_for:
+    - 時系列の推移、または順序に意味がある区分
+template: slide.md
+stylesheet: ../../themes/base.css
+preview: preview.png
+preview_theme: scientific
+notes:
+  - '大きい順に並べ、最大7行にする。残りは「その他」にまとめて最後に置く'
+  - '見出しが述べる1本だけを --series-1 で塗り、残りは --series-rest にする'
+  - 'すべての値を棒の外に書き、目盛り線と軸の数字は置かない'

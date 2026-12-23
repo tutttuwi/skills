@@ -6,7 +6,7 @@ purpose:
 layout:
   aspect_ratio: 16:9
   columns: 1
-  arrangement: 見出しの下に横長の図
+  arrangement: 見出しの下に、本文領域いっぱいの図
   padding: 56px
   gap: 24px
 structure:
@@ -17,7 +17,7 @@ structure:
   content:
     required: true
     guidance: 量の合計と内訳を比較する
-    slots: 対象、値、単位、必要に応じた凡例と出典
+    slots: 要点の見出し、図の対象と単位、項目名と値、出典
 visual:
   emphasis: 量の合計と内訳を比較する
   theme_aware: true
@@ -38,3 +38,7 @@ template: slide.md
 stylesheet: ../../themes/base.css
 preview: preview.png
 preview_theme: scientific
+notes:
+  - '主役の系列の値は面の中に --on-accent で、ほかの系列の値と名前は面の外に --ink で書く'
+  - '段の間は 2px 以上空ける'
+  - '合計は棒の上に書く'

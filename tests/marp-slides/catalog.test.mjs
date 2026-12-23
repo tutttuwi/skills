@@ -37,7 +37,7 @@ test('npm run check は、見本に属性の重複があれば失敗する', asy
   assert.equal(before.status, 0, before.output);
 
   const slide = join(copy, 'references/layouts/D07/slide.md');
-  writeFileSync(slide, readFileSync(slide, 'utf8').replace('text-anchor="start"', '$& text-anchor="middle"'));
+  writeFileSync(slide, readFileSync(slide, 'utf8').replace('text-anchor="middle"', '$& text-anchor="start"'));
   const after = await check();
   assert.equal(after.status, 1, after.output);
   assert.match(after.output, /D07.*<text> の text-anchor/);

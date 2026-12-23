@@ -1,0 +1,45 @@
+id: D20
+name: 変化の注記つき棒グラフ
+category: data
+purpose:
+  - 二時点の変化を、矢印と倍率で示す
+layout:
+  aspect_ratio: 16:9
+  columns: 1
+  arrangement: 左に始点、右に終点の棒を置き、間を矢印と倍率でつなぐ
+  padding: 56px
+  gap: 24px
+structure:
+  header:
+    type: heading
+    required: true
+    max_lines: 2
+  content:
+    required: true
+    guidance: 二時点の変化を、矢印と倍率で示す
+    slots: 要点の見出し、始点と終点の値、倍率または増減、出典
+visual:
+  emphasis: 二時点の変化を、矢印と倍率で示す
+  theme_aware: true
+constraints:
+  allow_overflow: false
+  min_font_size: 22px
+renderers:
+  - html
+  - css
+  - svg
+  - vega-lite
+selection_rules:
+  suitable_for:
+    - 二時点の変化を、矢印と倍率で示す
+  unsuitable_for:
+    - 三つ以上の時点の推移、または始点が0に近く倍率が誇張になる比較
+template: slide.md
+stylesheet: ../../themes/base.css
+preview: preview.png
+preview_theme: scientific
+notes:
+  - '始点を --series-rest、終点を --series-1 で塗る'
+  - '棒は0から始め、倍率は表示した値から計算した結果と一致させる'
+  - '注記は「2倍」「+40件」「−30%」のどれか1つにする'
+  - '矢印は変化が主題なので主役の色にする'

@@ -6,7 +6,7 @@ purpose:
 layout:
   aspect_ratio: 16:9
   columns: 1
-  arrangement: 見出しの下に横長の図
+  arrangement: 見出しの下に、本文領域いっぱいの図
   padding: 56px
   gap: 24px
 structure:
@@ -17,7 +17,7 @@ structure:
   content:
     required: true
     guidance: 全体の構成比と中心指標を示す
-    slots: 対象、値、単位、必要に応じた凡例と出典
+    slots: 要点の見出し、図の対象と単位、項目名と値、出典
 visual:
   emphasis: 全体の構成比と中心指標を示す
   theme_aware: true
@@ -38,3 +38,7 @@ template: slide.md
 stylesheet: ../../themes/base.css
 preview: preview.png
 preview_theme: scientific
+notes:
+  - '主役の割合を中央に、ほかの項目と割合は面の隣に書く。凡例は置かない'
+  - '項目は4つまで。--series-2 は脇役を2段階に分ける場合だけ使う'
+  - '面の間は 2px 以上空ける'

@@ -5,36 +5,38 @@ size: 16:9
 lang: ja
 ---
 
-## 積み上げ棒グラフ
+<!-- _class: "fill" -->
+
+## 増えた14件のうち、8件は新規の申請だった
 
 <div class="figure">
-<svg class="diagram" viewBox="0 0 1100 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="積み上げ棒グラフ" font-size="24">
-  <path d="M94 300L1010 300" stroke="var(--accent)" stroke-width="3" fill="none"  opacity=".18"/>
-  <text x="64" y="306" fill="var(--ink)" text-anchor="middle" font-size="17">0</text>
-  <path d="M94 220L1010 220" stroke="var(--accent)" stroke-width="3" fill="none"  opacity=".18"/>
-  <text x="64" y="226" fill="var(--ink)" text-anchor="middle" font-size="17">12</text>
-  <path d="M94 140L1010 140" stroke="var(--accent)" stroke-width="3" fill="none"  opacity=".18"/>
-  <text x="64" y="146" fill="var(--ink)" text-anchor="middle" font-size="17">24</text>
-  <path d="M94 60L1010 60" stroke="var(--accent)" stroke-width="3" fill="none"  opacity=".18"/>
-  <text x="64" y="66" fill="var(--ink)" text-anchor="middle" font-size="17">36</text>
-  <path d="M94 40L94 300" stroke="var(--accent)" stroke-width="3" fill="none"  />
-  <path d="M94 300L1010 300" stroke="var(--accent)" stroke-width="3" fill="none"  />
-  <text x="44" y="23" fill="var(--ink)" text-anchor="middle" font-size="18">件</text>
-  <rect x="210" y="220" width="100" height="80" rx="8" fill="var(--accent)" stroke="var(--line)" />
-  <rect x="210" y="180" width="100" height="40" rx="8" fill="var(--surface)" stroke="var(--line)" />
-  <text x="260" y="167" fill="var(--ink)" text-anchor="middle" >18</text>
-  <text x="260" y="337" fill="var(--ink)" text-anchor="middle" >4月</text>
-  <rect x="495" y="180" width="100" height="120" rx="8" fill="var(--accent)" stroke="var(--line)" />
-  <rect x="495" y="126.66666666666666" width="100" height="53.333333333333336" rx="8" fill="var(--surface)" stroke="var(--line)" />
-  <text x="545" y="113.66666666666666" fill="var(--ink)" text-anchor="middle" >26</text>
-  <text x="545" y="337" fill="var(--ink)" text-anchor="middle" >5月</text>
-  <rect x="780" y="166.66666666666666" width="100" height="133.33333333333334" rx="8" fill="var(--accent)" stroke="var(--line)" />
-  <rect x="780" y="86.66666666666666" width="100" height="80" rx="8" fill="var(--surface)" stroke="var(--line)" />
-  <text x="830" y="73.66666666666666" fill="var(--ink)" text-anchor="middle" >32</text>
-  <text x="830" y="337" fill="var(--ink)" text-anchor="middle" >6月</text>
-  <rect x="666" y="0" width="19" height="15" rx="8" fill="var(--accent)" stroke="var(--line)" />
-  <text x="733" y="15" fill="var(--ink)" text-anchor="middle" font-size="16">新規</text>
-  <rect x="814" y="0" width="19" height="15" rx="8" fill="var(--surface)" stroke="var(--line)" />
-  <text x="883" y="15" fill="var(--ink)" text-anchor="middle" font-size="16">継続</text>
+<svg class="diagram" viewBox="0 0 1160 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="月別の申請件数の積み上げ棒グラフ。4月は新規12件と継続6件で計18件、5月は新規18件と継続8件で計26件、6月は新規20件と継続12件で計32件" font-size="28" fill="var(--ink)">
+  <text x="0" y="20" font-size="22" fill="var(--muted)">月別の申請件数</text>
+  <rect x="140" y="304" width="180" height="108" fill="var(--series-1)"/>
+  <rect x="140" y="250" width="180" height="51" fill="var(--series-rest)"/>
+  <text x="230" y="372" font-size="40" text-anchor="middle" font-weight="700" fill="var(--on-accent)">12</text>
+  <text x="334" y="288" font-size="32">6</text>
+  <text x="230" y="234" font-size="40" text-anchor="middle" font-weight="700">18<tspan font-size="24">件</tspan></text>
+  <text x="230" y="450" font-size="28" text-anchor="middle">4月</text>
+  <rect x="430" y="250" width="180" height="162" fill="var(--series-1)"/>
+  <rect x="430" y="178" width="180" height="69" fill="var(--series-rest)"/>
+  <text x="520" y="345" font-size="40" text-anchor="middle" font-weight="700" fill="var(--on-accent)">18</text>
+  <text x="624" y="225" font-size="32">8</text>
+  <text x="520" y="162" font-size="40" text-anchor="middle" font-weight="700">26<tspan font-size="24">件</tspan></text>
+  <text x="520" y="450" font-size="28" text-anchor="middle">5月</text>
+  <rect x="720" y="232" width="180" height="180" fill="var(--series-1)"/>
+  <rect x="720" y="124" width="180" height="105" fill="var(--series-rest)"/>
+  <text x="810" y="336" font-size="40" text-anchor="middle" font-weight="700" fill="var(--on-accent)">20</text>
+  <text x="914" y="189" font-size="32">12</text>
+  <text x="810" y="108" font-size="40" text-anchor="middle" font-weight="700">32<tspan font-size="24">件</tspan></text>
+  <text x="810" y="450" font-size="28" text-anchor="middle">6月</text>
+  <text x="124" y="285" font-size="28" text-anchor="end">継続</text>
+  <text x="124" y="368" font-size="28" text-anchor="end" font-weight="700" fill="var(--series-1)">新規</text>
+  <text x="1070" y="54" font-size="22" text-anchor="middle" fill="var(--muted)">4月からの増加</text>
+  <text x="1070" y="108" font-size="40" text-anchor="middle" font-weight="700">+14<tspan font-size="24">件</tspan></text>
+  <text x="1070" y="189" font-size="32" text-anchor="middle">+6<tspan font-size="24">件</tspan></text>
+  <text x="1070" y="342" font-size="64" text-anchor="middle" font-weight="700" fill="var(--series-1)">+8<tspan font-size="32">件</tspan></text>
+  <path d="M0 412H930" stroke="var(--ink)" stroke-width="2"/>
 </svg>
-</div><p class="source note">例示用データ（架空）</p>
+</div>
+<p class="source note">例示用データ（架空）</p>

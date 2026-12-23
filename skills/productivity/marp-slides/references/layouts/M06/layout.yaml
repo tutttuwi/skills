@@ -36,3 +36,5 @@ template: slide.md
 stylesheet: ../../themes/base.css
 preview: preview.png
 preview_theme: corporate
+notes:
+  - '数値の列は、見出しセルと数値セルの両方に class="num" を付ける'

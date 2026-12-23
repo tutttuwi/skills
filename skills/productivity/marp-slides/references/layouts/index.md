@@ -164,6 +164,10 @@
 | D17 | スパークライン | 表の中で値と短期推移を併記する | [YAML](D17/layout.yaml) · [Markdown](D17/slide.md) · [PNG](D17/preview.png) |
 | D18 | 実績・目標比較 | 実績、目標、差分を比較する | [YAML](D18/layout.yaml) · [Markdown](D18/slide.md) · [PNG](D18/preview.png) |
 | D19 | アイコングラフ | 「10人中7人」のような割合を、数えられる人数で伝える | [YAML](D19/layout.yaml) · [Markdown](D19/slide.md) · [PNG](D19/preview.png) |
+| D20 | 変化の注記つき棒グラフ | 二時点の変化を、矢印と倍率で示す | [YAML](D20/layout.yaml) · [Markdown](D20/slide.md) · [PNG](D20/preview.png) |
+| D21 | 横棒グラフ | 名前の長い項目や、多めの項目を大きい順に比べる | [YAML](D21/layout.yaml) · [Markdown](D21/slide.md) · [PNG](D21/preview.png) |
+
+棒グラフは、少ない項目の量を並べるなら D03、二時点の変化の大きさを伝えるなら D20、項目名が長いか5つ以上なら D21 を選ぶ。推移は、変化した時点を見せるなら D05、合計や規模を見せるなら D06 にする。色と値の書き方は [グラフと表](../design-rules.md#グラフと表) に従う。
 
 ## M — 戦略・意思決定
 
