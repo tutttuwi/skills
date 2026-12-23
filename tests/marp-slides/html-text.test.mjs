@@ -34,11 +34,27 @@ describe('HTML の文字の検査', { concurrency: 3 }, () => {
     '```ts\nconst value = 1;\n```',
     '<p style="font-size:12px;visibility:hidden">見えない注釈</p>',
     '<p style="font-size:12px;width:300px;transform:scale(2);transform-origin:0 0">広げた注釈</p>',
-    // 縮小が終わる前に測ると「はみ出し」のエラーになる長さ
-    `\`\`\`ts\nconst value = { ${'option: 1, '.repeat(80)} };\n\`\`\``,
     svgHtml(400, '<p style="font-size:12px;margin:0">図の中で広がる文字</p>'),
     svgHtml(2000, '<p style="font-size:24px;margin:0">図の中で縮む文字</p>'),
-  ], [1, 2, 3, 8, 10]));
+  ], [1, 2, 3, 9]));
+
+  test('検証を始めた時点でコードの自動縮小が終わっていなくても、はみ出しにしない', async () => {
+    // 縮小の処理を、validate.ts が document.fonts.ready を読んだあとの描画まで遅らせる
+    const delay = `<script>
+const measured = new Promise((resolve) => {
+  const { ready } = document.fonts;
+  Object.defineProperty(document.fonts, 'ready', { get() { resolve(); return ready; } });
+});
+const Observer = window.ResizeObserver;
+window.ResizeObserver = class extends Observer {
+  constructor(callback) { super((...args) => measured.then(() => requestAnimationFrame(() => callback(...args)))); }
+};
+</script>`;
+    const code = `\`\`\`ts\nconst value = { ${'option: 1, '.repeat(80)} };\n\`\`\``;
+    const { status, output } = await validate('html-scaling', [`${page(code)}\n\n${delay}`]);
+    assert.equal(status, 0, output);
+    assert.deepEqual(pagesWith(output, '16px 未満'), [1], output);
+  });
 
   test('背景との明暗差が足りない文字を注意し、背景が決まらない文字は対象にしない', () => expectPages('html-contrast', '明暗差', [
     '<p style="color:#ccd">薄い文字</p>',
