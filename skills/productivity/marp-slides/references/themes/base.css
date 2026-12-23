@@ -9,6 +9,11 @@ section {
   --surface: #f2f5fb;
   --line: #aebbd1;
   --radius: 12px;
+  /* グラフの系列。使い分けは design-rules.md の「グラフと表」を参照 */
+  --series-1: var(--accent);
+  --series-2: color-mix(in srgb, var(--accent) 70%, var(--paper));
+  --series-rest: color-mix(in srgb, var(--ink) 55%, var(--paper));
+  --on-accent: var(--paper);
   --heading-font: inherit;
   box-sizing: border-box;
   display: flex;
@@ -319,6 +324,7 @@ section table.compare th:first-child { text-align: left; }
 section table.compare .pick { background: var(--surface); border-inline: 4px solid var(--accent); font-weight: 700; }
 section table.compare thead .pick { background: var(--accent); color: var(--paper); }
 section table.compare tbody tr:last-child .pick { border-bottom: 4px solid var(--accent); }
+section table :is(th, td).num { text-align: right; font-variant-numeric: tabular-nums; }
 
 /* ステップ */
 section .steps-arrow, section .steps-icon { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
