@@ -13,11 +13,11 @@ const deckName = (kind, { theme, size }) => `${kind}-${theme}-${size[0]}`;
 const BIO = '全国五十会場受付運営設計担当歴'; // 全角の漢字15字
 const face = '<svg class="face" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200"/></svg>';
 const photo = `<img class="face" alt="" src="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="700"/>')}">`;
-// layout.yaml に書いた氏名の上限 (3〜4人は7字、5人以上は9字)
-const nameOf = (count) => '長谷川小百合子太郎'.slice(0, count <= 4 ? 7 : 9);
+// layout.yaml に書いた氏名の上限 (空白も数えて、3〜4人は7字、5人以上は9字)。空白のある氏名とない氏名を交互に使う
+const nameOf = (count, index) => (index % 2 ? '勅使河原 みどりこ子' : '長谷川小百合子太郎').slice(0, count <= 4 ? 7 : 9);
 const member = (picture, name) => `<li>${picture}<p class="role">受付の設計</p><h3>${name}</h3><p class="bio">${BIO}</p></li>`;
 const members = (count, picture = (index) => (index % 2 ? photo : face)) =>
-  `## 受付の改善を進める人\n\n<ul class="members">${Array.from({ length: count }, (_, index) => member(picture(index), nameOf(count))).join('')}</ul>\n\n<p class="source note">架空</p>`;
+  `## 受付の改善を進める人\n\n<ul class="members">${Array.from({ length: count }, (_, index) => member(picture(index), nameOf(count, index))).join('')}</ul>\n\n<p class="source note">架空</p>`;
 
 // 4:3 のページは表示領域に合わせて拡大されるため、ページの幅で割り戻した寸法を返す
 function measureMembers() {
