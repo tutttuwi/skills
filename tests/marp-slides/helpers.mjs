@@ -39,6 +39,12 @@ export function writeDeck(name, slides, { size = '16:9', theme = 'corporate', st
 
 export const validate = (...deck) => run(join(skill, 'scripts/validate.ts'), writeDeck(...deck));
 
+// message を含む注意が出たページの番号
+export function pagesWith(output, message) {
+  return output.split('\n').filter((line) => line.startsWith('注意 ') && line.includes(message))
+    .map((line) => Number(line.match(/(\d+)枚目/)[1]));
+}
+
 // デッキをブラウザで開き、ページ内で measure を実行した結果を返す
 export async function inspect(deck, measure) {
   const file = writeDeck(...deck);

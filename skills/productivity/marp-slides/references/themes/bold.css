@@ -2,6 +2,9 @@
 @import 'personal-base';
 
 section {
+  color-scheme: dark;
+  /* 既定の暗い側の青は、この面では 3:1 に届かない */
+  --color-prettylights-syntax-markup-heading: light-dark(#0550ae, #58a6ff);
   --paper: #251836;
   --ink: #fff9ed;
   --muted: #e2d5f2;
