@@ -3,11 +3,15 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, test } from 'node:test';
-import { layoutIds, layouts } from '../../skills/productivity/marp-slides/scripts/shared.ts';
+import { layoutIds, layouts, themeIds } from '../../skills/productivity/marp-slides/scripts/shared.ts';
 import { validate } from './helpers.mjs';
 
 const FILLER = '\n\n<div style="height:380px"></div>';
 const page = (body) => `## 見出し\n\n${body}${FILLER}`;
+// 幅 1100px に広げた、または縮めた SVG の濃い面に HTML を載せる
+const svgHtml = (width, html) => `<svg viewBox="0 0 ${width} ${width * 0.3}" width="1100" height="330" ` +
+  `xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#112233"/>` +
+  `<foreignObject width="100%" height="100%">${html}</foreignObject></svg>`;
 const TEXT_NOTE = /文字(が表示時に|と背景の明暗差|どうしが重なって|が枠から)/;
 
 function pagesWith(output, message) {
@@ -30,7 +34,11 @@ describe('HTML の文字の検査', { concurrency: 3 }, () => {
     '```ts\nconst value = 1;\n```',
     '<p style="font-size:12px;visibility:hidden">見えない注釈</p>',
     '<p style="font-size:12px;width:300px;transform:scale(2);transform-origin:0 0">広げた注釈</p>',
-  ], [1, 2, 3]));
+    // 縮小が終わる前に測ると「はみ出し」のエラーになる長さ
+    `\`\`\`ts\nconst value = { ${'option: 1, '.repeat(80)} };\n\`\`\``,
+    svgHtml(400, '<p style="font-size:12px;margin:0">図の中で広がる文字</p>'),
+    svgHtml(2000, '<p style="font-size:24px;margin:0">図の中で縮む文字</p>'),
+  ], [1, 2, 3, 8, 10]));
 
   test('背景との明暗差が足りない文字を注意し、背景が決まらない文字は対象にしない', () => expectPages('html-contrast', '明暗差', [
     '<p style="color:#ccd">薄い文字</p>',
@@ -41,12 +49,27 @@ describe('HTML の文字の検査', { concurrency: 3 }, () => {
     '<div style="background:#223"><p style="color:#fff">濃い面の白い文字</p></div>',
     '<div style="position:relative"><img src="cover.svg" style="position:absolute;width:600px;height:90px"><p style="position:relative;color:#fff">写真の上の文字</p></div>',
     '<div style="background:linear-gradient(#000,#111)"><p style="color:#fff">グラデーションの上の文字</p></div>',
-  ], [1, 2, 3, 4]));
+    svgHtml(400, '<p style="color:#fff;margin:0">濃い図形の上の文字</p>'),
+    '![bg right:30%](cover.svg)\n\n<p style="color:#ddd">画像の隣の薄い文字</p>',
+    '![bg right:30%](cover.svg)\n\n<p>画像の隣の文字</p>',
+    '![bg](cover.svg)\n\n<p style="color:#ddd">画像の上の文字</p>',
+    '<style scoped>section { --paper: #112233; --ink: #fff; }</style>\n\n![bg right:30%](cover.svg)\n\n<p>濃い背景の白い文字</p>',
+  ], [1, 2, 3, 4, 10]));
+
+  test('header と footer を付けても、同梱テーマの色のままで明暗差の注意が出ない', async () => {
+    const slides = ['<!-- header: 資料名 -->\n<!-- footer: 社外秘 -->\n\n' + page('<p>本文</p>')];
+    const outputs = await Promise.all(themeIds().map((theme) => validate(`html-header-${theme}`, slides, { theme })));
+    for (const { status, output } of outputs) {
+      assert.equal(status, 0, output);
+      assert.deepEqual(pagesWith(output, '明暗差'), [], output);
+    }
+  });
 
   test('HTML の文字どうしの重なりを注意する', () => expectPages('html-overlap', '重なっています', [
     '<p style="height:0;margin:0">一つ目の文章</p><p>二つ目の文章</p>',
     '<p>一つ目の文章</p><p>二つ目の<strong>文章</strong></p>',
     '<p style="line-height:1">詰めた一行目<br>詰めた二行目</p>',
+    '<p style="font-size:40px">今日は<ruby>承<rt>うけたまわ</rt></ruby>る内容です。</p>',
   ], [1]));
 
   test('枠や面からはみ出した文字を注意し、枠に載せた札は対象にしない', () => expectPages('html-box', '枠からはみ出して', [

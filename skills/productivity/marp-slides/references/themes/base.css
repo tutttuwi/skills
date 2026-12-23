@@ -30,6 +30,7 @@ section h2 { font-size: 42px; line-height: 1.18; margin: 0 0 26px; }
 section h3 { font-size: 28px; line-height: 1.25; margin: 0 0 12px; }
 section p { margin: 0 0 12px; }
 section small, section footer, section .source { font-size: 17px; color: var(--muted); }
+section header { color: var(--muted); }
 section a { color: var(--accent); text-decoration: underline; }
 section strong { color: var(--accent); }
 section blockquote { color: var(--ink); border-left: 5px solid var(--accent); margin: 0; }

@@ -43,8 +43,15 @@ export function inspectHtmlText(limits: Limits): string[] {
       return [...chain, slide];
     };
 
+    // 図 (スライド内の SVG) に埋め込んだ HTML
+    const embedIn = (chain: Element[]) =>
+      chain.find((element): element is SVGForeignObjectElement => element instanceof SVGForeignObjectElement);
+
     function textScale(chain: Element[]) {
-      return chain.reduce((scale, element) => {
+      const embed = embedIn(chain);
+      const matrix = embed?.getScreenCTM();
+      const embedScale = matrix ? Math.hypot(matrix.c, matrix.d) : 1;
+      return chain.slice(0, embed ? chain.indexOf(embed) : undefined).reduce((scale, element) => {
         const { transform } = getComputedStyle(element);
         const matrix = transform === 'none' ? null : new DOMMatrix(transform);
         // Marp が自動で縮めるのは、data-auto-scaling の付いた要素の中身
@@ -52,12 +59,13 @@ export function inspectHtmlText(limits: Limits): string[] {
         const fitted = content instanceof HTMLElement && content.offsetWidth
           ? content.getBoundingClientRect().width / content.offsetWidth : 1;
         return scale * (matrix ? Math.hypot(matrix.c, matrix.d) : 1) * fitted;
-      }, 1);
+      }, embedScale);
     }
 
     // 文字の下に敷かれた、祖先ではない画像や面。背景の色を決められないので、明暗差は調べない
-    const hasBackdrop = !!slide.closest('svg')?.querySelector('[data-marpit-advanced-background="background"]');
-    const layers = [...slide.querySelectorAll('*')].filter((element) => {
+    const backdrop = slide.closest('svg')?.querySelector('section[data-marpit-advanced-background="background"]');
+    const layers = [...slide.querySelectorAll('*'), ...(backdrop?.querySelectorAll('figure') ?? [])].filter((element) => {
+      if (backdrop?.contains(element)) return true;
       if (element.matches('img, video, canvas, svg')) return true;
       if (element.namespaceURI !== htmlNamespace) return false;
       const { backgroundImage, backgroundColor, position } = getComputedStyle(element);
@@ -65,14 +73,15 @@ export function inspectHtmlText(limits: Limits): string[] {
     }).map((element) => ({ element, rect: element.getBoundingClientRect() }));
 
     function contrast(chain: Element[], rect: DOMRect) {
-      if (hasBackdrop) return null;
+      if (embedIn(chain)) return null;
       const x = (rect.left + rect.right) / 2;
       const y = (rect.top + rect.bottom) / 2;
       if (layers.some(({ element, rect: layer }) => !element.contains(chain[0]) &&
           layer.left <= x && layer.right >= x && layer.top <= y && layer.bottom >= y)) return null;
       let text = rgba(getComputedStyle(chain[0]).color);
       let behind: Rgba = [0, 0, 0, 0];
-      for (const element of chain) {
+      // 背景画像のあるページでは、本文側の面が透明になり、背景側の section に色が付く
+      for (const element of backdrop ? [...chain, backdrop] : chain) {
         const { backgroundColor, backgroundImage, opacity } = getComputedStyle(element);
         if (backgroundImage !== 'none' && behind[3] < 1) return null;
         const background = rgba(backgroundColor);
@@ -102,7 +111,7 @@ export function inspectHtmlText(limits: Limits): string[] {
         new DOMRect(rect.left, (rect.top + rect.bottom) / 2 - size * 0.45, rect.width, size * 0.9));
       if (!rects.length) continue;
 
-      const block = chain.find((element) => !getComputedStyle(element).display.startsWith('inline')) ?? slide;
+      const block = chain.find((element) => !/^(inline|ruby)/.test(getComputedStyle(element).display)) ?? slide;
       const entry = blocks.get(block) ?? { rects: [], size: Infinity, low: null };
       const ratio = contrast(chain, rects[0]);
       const isLarge = size >= 24 || (size >= 18.66 && Number(fontWeight) >= 700);
