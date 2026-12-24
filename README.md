@@ -75,6 +75,7 @@ npm run link -- all                # 全 target
 - [design-fundamentals](./skills/productivity/design-fundamentals/SKILL.md): 媒体・読み手に応じて原則と出典を選び、デザイン判断に使う
 - [design-review](./skills/productivity/design-review/SKILL.md): レンダリングと測定をもとに、指摘と改善案をまとめ、依頼された修正を再検証する
 - [marp-slides](./skills/productivity/marp-slides/SKILL.md): 要件・ストーリー・ページ構成を合意してから、Marp スライドを作成・検証する
+- [mail-digest](./skills/in-progress/mail-digest/SKILL.md): Gmail の受信メールから対応が要るものを選び、別のエージェントが原文と照合したうえで、重要度つきの Excel にする (試作中)
 
 デザインのルールは [カテゴリ別索引](./skills/productivity/design-fundamentals/references/index.md)、比較と検証は [デザインスキルの検証記録](./tests/design-skills/RESULTS.md) を参照。
 
@@ -85,6 +86,7 @@ npm run link -- all                # 全 target
 | `npm run check` | 全 `SKILL.md` の frontmatter を検証 (CI でも実行) |
 | `npm run test:marp` | `marp-slides` の検証と見本のテスト。先に `npm ci --prefix skills/productivity/marp-slides` を実行する。Chrome が必要 (CI でも実行) |
 | `npm test` | スキルに同梱したスクリプトのテスト (CI でも実行) |
+| `npm run test:mail` | `mail-digest` の Excel 作成スクリプトのテスト。`uv` が必要 (CI でも実行) |
 | `npm run list` | `SKILL.md` の一覧を表示 |
 | `npm run link` | ローカルのスキルディレクトリへリンク |
 
