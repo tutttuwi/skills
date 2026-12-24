@@ -1,0 +1,3 @@
+interface:
+  display_name: "Mail Digest"
+  short_description: "Gmail から対応が要るメールを選び、重要度つきの Excel にする"

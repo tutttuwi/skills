@@ -11,6 +11,7 @@
   "scripts": {
     "test": "node --test tests/engineering-skills/*.test.mjs",
     "test:marp": "node --test tests/marp-slides/*.test.mjs",
+    "test:mail": "uv run -q --with pytest --with 'openpyxl>=3.1,<4' pytest -q -p no:cacheprovider tests/mail-digest",
     "check": "node scripts/check-frontmatter.mjs",
     "check-frontmatter": "node scripts/check-frontmatter.mjs",
     "list": "bash scripts/list-skills.sh",
