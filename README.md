@@ -75,6 +75,7 @@ npm run link -- all                # 全 target
 - [design-fundamentals](./skills/productivity/design-fundamentals/SKILL.md): 媒体・読み手に応じて原則と出典を選び、デザイン判断に使う
 - [design-review](./skills/productivity/design-review/SKILL.md): レンダリングと測定をもとに、指摘と改善案をまとめ、依頼された修正を再検証する
 - [marp-slides](./skills/productivity/marp-slides/SKILL.md): 要件・ストーリー・ページ構成を合意してから、Marp スライドを作成・検証する
+- [article-draft](./skills/in-progress/article-draft/SKILL.md): 自分の作業から技術記事の下書きを手元に作り、別のエージェントが事実と文体を確かめる。投稿はしない (試作中)
 - [mail-digest](./skills/in-progress/mail-digest/SKILL.md): Gmail の受信メールから対応が要るものを選び、別のエージェントが原文と照合したうえで、重要度つきの Excel にする (試作中)
 
 デザインのルールは [カテゴリ別索引](./skills/productivity/design-fundamentals/references/index.md)、比較と検証は [デザインスキルの検証記録](./tests/design-skills/RESULTS.md) を参照。
