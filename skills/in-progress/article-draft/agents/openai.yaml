@@ -1,0 +1,3 @@
+interface:
+  display_name: "Article Draft"
+  short_description: "自分の作業から技術記事の下書きを作り、別のエージェントが事実と文体を確かめる"
