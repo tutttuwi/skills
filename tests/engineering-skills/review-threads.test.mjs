@@ -147,6 +147,35 @@ test("GitHub: 確認できた指摘だけ解決済みにする", () => {
   assert.equal(writes[2].payload.variables.id, "T1");
 });
 
+test("GitHub: 解決する権限がなければ、返信は全部残し、解決できなかったスレッドを返す", () => {
+  const routes = {
+    ...githubRoutes({ threads: [thread("T1", "x"), thread("T2", "y")] }),
+    "mutation error": "Resource not accessible by personal access token",
+  };
+  const verified = ["T1", "T2"].map((threadId) => ({ threadId, status: "fixed", note: "確認" }));
+  const { writes, status, stdout, stderr } = post(GITHUB_PR, { ...REVIEW, round: 2, findings: [], verified }, routes);
+  assert.equal(status, 0, stderr);
+  assert.equal(writes.filter((w) => w.path.endsWith("/replies")).length, 2);
+  assert.deepEqual(JSON.parse(stdout).unresolvable, ["T1", "T2"]);
+});
+
+test("GitHub: 権限以外の理由で解決に失敗したら、エラーにする", () => {
+  const routes = { ...githubRoutes({ threads: [thread("T1", "x")] }), "mutation error": "Something went wrong" };
+  const verified = [{ threadId: "T1", status: "fixed", note: "確認" }];
+  const { status, stderr } = post(GITHUB_PR, { ...REVIEW, round: 2, findings: [], verified }, routes);
+  assert.equal(status, 1);
+  assert.match(stderr, /Something went wrong/);
+});
+
+test("GitHub: reply --resolve は、解決できなくても返信を残して結果を返す", () => {
+  const routes = { ...githubRoutes(), "mutation error": "Resource not accessible by personal access token" };
+  writeFileSync(join(dir, "body.md"), "採用しない理由");
+  const args = ["reply", "--pr", GITHUB_PR, "--thread", "T1", "--body-file", join(dir, "body.md"), "--resolve"];
+  const { status, stdout, stderr } = run(args, routes);
+  assert.equal(status, 0, stderr);
+  assert.deepEqual(JSON.parse(stdout), { replied: "T1", resolved: false });
+});
+
 test("レビュー後にコミットが増えていたら、何も投稿しない", () => {
   const { status, stderr, writes } = post(GITHUB_PR, { ...REVIEW, headSha: "old" }, githubRoutes());
   assert.equal(status, 1);

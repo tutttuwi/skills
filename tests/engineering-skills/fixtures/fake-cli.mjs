@@ -10,7 +10,11 @@ appendFileSync(process.env.FAKE_LOG, `${JSON.stringify({ method, path, payload }
 
 const routes = JSON.parse(readFileSync(process.env.FAKE_ROUTES, "utf8"));
 const key = `${method} ${path.replace(/[?&]per_page=.*$/, "")}`;
-if (key in routes) console.log(JSON.stringify(routes[key]));
+const mutationError = payload?.query?.startsWith("mutation") && routes["mutation error"];
+if (mutationError) {
+  console.error(`gh: ${mutationError}`);
+  process.exit(1);
+} else if (key in routes) console.log(JSON.stringify(routes[key]));
 else if (method === "GET") {
   console.error(`想定外の GET: ${key}`);
   process.exit(1);
