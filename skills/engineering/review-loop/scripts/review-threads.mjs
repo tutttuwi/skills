@@ -58,6 +58,17 @@ function pendingVerifications(review, threads) {
     .filter((v) => !v.isReplied || (v.status !== "not_fixed" && !v.isResolved));
 }
 
+/** GitHub は、スレッドの解決にコードの書き込み権限を求める。持たない鍵でも、返信までは進められるようにする。 */
+function tryResolve(client, threadId) {
+  try {
+    client.resolve(threadId);
+    return true;
+  } catch (error) {
+    if (!/Resource not accessible by/.test(error.message)) throw error;
+    return false;
+  }
+}
+
 function post(client, values) {
   required(values, "file");
   const review = validateReview(JSON.parse(readFileSync(values.file, "utf8")));
@@ -99,11 +110,14 @@ function post(client, values) {
     return;
   }
   client.postReview({ summary: hasSummary ? null : summaryBody(review), placed, headSha, files });
+  const unresolvable = [];
   for (const entry of verifications) {
     if (!entry.isReplied) client.reply(entry.threadId, verifyBody(entry, review.round));
-    if (entry.status !== "not_fixed" && !entry.isResolved) client.resolve(entry.threadId);
+    if (entry.status !== "not_fixed" && !entry.isResolved && !tryResolve(client, entry.threadId)) {
+      unresolvable.push(entry.threadId);
+    }
   }
-  print(result);
+  print({ ...result, unresolvable });
 }
 
 const commands = {
@@ -122,8 +136,8 @@ const commands = {
   reply(client, values) {
     required(values, "thread", "body-file");
     client.reply(values.thread, readFileSync(values["body-file"], "utf8"));
-    if (values.resolve) client.resolve(values.thread);
-    print({ replied: values.thread, resolved: Boolean(values.resolve) });
+    const resolved = Boolean(values.resolve) && tryResolve(client, values.thread);
+    print({ replied: values.thread, resolved });
   },
   resolve(client, values) {
     required(values, "thread");
