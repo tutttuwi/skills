@@ -9,7 +9,7 @@
   },
   "license": "MIT",
   "scripts": {
-    "test": "node --test tests/engineering-skills/*.test.mjs tests/office-skills/*.test.mjs",
+    "test": "node --test tests/engineering-skills/*.test.mjs tests/office-skills/*.test.mjs tests/pr-write/*.test.mjs",
     "test:marp": "node --test tests/marp-slides/*.test.mjs",
     "test:mail": "uv run -q --with pytest --with 'openpyxl>=3.1,<4' pytest -q -p no:cacheprovider tests/mail-digest",
     "test:doc": "uv run -q --with pytest --with pytest-xdist --with 'pypandoc_binary>=1.17,<2' --with 'python-docx>=1.2,<2' pytest -q -n auto -p no:cacheprovider tests/doc-draft",
