@@ -76,6 +76,7 @@ npm run link -- all                # 全 target
 - [design-review](./skills/productivity/design-review/SKILL.md): レンダリングと測定をもとに、指摘と改善案をまとめ、依頼された修正を再検証する
 - [marp-slides](./skills/productivity/marp-slides/SKILL.md): 要件・ストーリー・ページ構成を合意してから、Marp スライドを作成・検証する
 - [article-draft](./skills/in-progress/article-draft/SKILL.md): 自分の作業から技術記事の下書きを手元に作り、別のエージェントが事実と文体を確かめる。投稿はしない (試作中)
+- [doc-draft](./skills/in-progress/doc-draft/SKILL.md): 手順書、提案書、設計書、事務文書を材料から書き、別のエージェントが根拠と照合したうえで、Markdown と Word にする (試作中)
 - [mail-digest](./skills/in-progress/mail-digest/SKILL.md): Gmail の受信メールから対応が要るものを選び、別のエージェントが原文と照合したうえで、重要度つきの Excel にする (試作中)
 - [meeting-minutes](./skills/in-progress/meeting-minutes/SKILL.md): 会議の文字起こしやメモから、決定事項・TODO・未決事項を取り出し、原文と照合して議事録にする (試作中)
 - [work-report](./skills/in-progress/work-report/SKILL.md): Git・タスクノート・予定などの記録から週報・月報の下書きを作り、別のエージェントが記録と照合する。送信はしない (試作中)
@@ -90,6 +91,7 @@ npm run link -- all                # 全 target
 | `npm run test:marp` | `marp-slides` の検証と見本のテスト。先に `npm ci --prefix skills/productivity/marp-slides` を実行する。Chrome が必要 (CI でも実行) |
 | `npm test` | スキルに同梱したスクリプトのテスト (CI でも実行) |
 | `npm run test:mail` | `mail-digest` の Excel 作成スクリプトのテスト。`uv` が必要 (CI でも実行) |
+| `npm run test:doc` | `doc-draft` の検査と Word 作成のテスト。`uv` が必要 (CI でも実行) |
 | `npm run list` | `SKILL.md` の一覧を表示 |
 | `npm run link` | ローカルのスキルディレクトリへリンク |
 
