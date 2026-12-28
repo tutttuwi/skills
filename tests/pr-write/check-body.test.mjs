@@ -149,3 +149,58 @@ test("空の本文と、誤った使い方を拒む", () => {
   rejects("\n \n", /本文が空/);
   assert.equal(check("x", { host: "bitbucket" }).status, 2);
 });
+
+test("手元のパスを見つけ、ソースのパスや URL は拒まない", () => {
+  for (const path of ["/Volumes/SSD/dev/app", "/var/folders/ab/x/T/body.md", "/private/tmp/work", "C:\\Users\\taro\\app"]) {
+    rejects(`\`${path}\` で確かめた。`, /手元のパス/);
+  }
+  clean("`src/pages/Users/index.tsx` と https://example.com/api/Users/list を直す。");
+  // コンテナの中のパスかもしれないので、止めずに知らせる
+  warns("`/home/node/app` に置く。", /手元のパスなら/);
+});
+
+test("不等号を含む普通の文は、書きかけとみなさない", () => {
+  clean("応答は a <= b かつ c > d のとき返す。");
+  clean("目標は <200ms で、超過は >1s です。");
+});
+
+test("テンプレートの見出しと項目にある記入の説明は、消してよい", () => {
+  const template = "## 概要 <!-- 必須 -->\n\n## 確認\n\n- [ ] テストを足した <!-- 該当すれば -->\n";
+  clean("## 概要\n\n直した。\n\n## 確認\n\n- [x] テストを足した\n", { template });
+});
+
+test("コードとして書いた記号のあとも、続けて調べる", () => {
+  const rest = "\n\n## 確認\n\n<確かめたこと>\n";
+  for (const first of ["`<!--` の扱いを直す。", "```npm test``` を直した。", "<!-- `メモ -->概要です。"]) {
+    const { status, out } = check(`## 概要\n\n${first}${rest}`, { template: "## 概要\n\n## 確認\n" });
+    assert.equal(status, 1, out);
+    assert.match(out, /書きかけ.*<確かめたこと>/);
+    assert.match(out, /誤り 1 件/);
+  }
+});
+
+test("テンプレートとして使えないファイルを、合格にしない", () => {
+  const json = check("好きに書いた。", { template: '[{"filename": "a.md", "body": "## 概要"}]' });
+  assert.equal(json.status, 2);
+  assert.match(json.out, /JSON/);
+  warns("好きに書いた。", /見出しもチェック項目もありません/, { template: "変更の内容を書いてください\n" });
+});
+
+test("同じ見出しが 2 回あるテンプレートで、片方を消したら知らせる", () => {
+  const template = "## 画面\n\n### 変更点\n\n## API\n\n### 変更点\n";
+  const good = "## 画面\n\n### 変更点\n\n直した。\n\n## API\n\n### 変更点\n\nなし。\n";
+  clean(good, { template });
+  rejects(good.replace("### 変更点\n\nなし。", "なし。"), /見出しがありません.*変更点/, { template });
+});
+
+test("箇条書き、引用、コードで終わる行でも、文の途中の改行を知らせる", () => {
+  warns("- 二重に登録される不具合を\n  直しました。", /文の途中で改行.*1 行目/);
+  warns("> 二重に登録される不具合を\n> 直しました。", /文の途中で改行/);
+  warns("理由は設定の `timeout`\nが短いためです。", /文の途中で改行/);
+  clean("> [!NOTE]\n> 設定は変わりません。\n\n- 一つ目\n  - 二つ目");
+});
+
+test("改行が CRLF でも、同じように調べる", () => {
+  const template = "---\nname: x\n# 自動で付ける\n---\n\n## 概要\n".replaceAll("\n", "\r\n");
+  clean("## 概要\r\n\r\n直した。\r\n", { template });
+});

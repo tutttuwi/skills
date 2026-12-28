@@ -8,6 +8,17 @@ import { findErrors, findWarnings } from "./lib/rules.mjs";
 
 const HOSTS = ["github", "gitlab"];
 
+/** 改行の違いをそろえて読む。 */
+const read = (path) => readFileSync(path, "utf8").replaceAll("\r\n", "\n");
+
+function readTemplate(path) {
+  const text = read(path);
+  if (/^\s*(\[\s*(\{|\])|\{\s*")/.test(text)) {
+    throw new Error(`テンプレートが JSON のままです。中身だけを取り出して保存してください: ${path}`);
+  }
+  return text;
+}
+
 function main() {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
@@ -16,8 +27,8 @@ function main() {
   if (positionals.length !== 1 || !HOSTS.includes(values.host)) {
     throw new Error("使い方: node check-body.mjs 本文.md --host github|gitlab [--template テンプレート.md]");
   }
-  const body = readFileSync(positionals[0], "utf8");
-  const template = values.template ? readFileSync(values.template, "utf8") : "";
+  const body = read(positionals[0]);
+  const template = values.template ? readTemplate(values.template) : "";
   const errors = findErrors(body, template);
   const warnings = findWarnings(body, template, values.host);
   for (const message of errors) console.log(`誤り: ${message}`);

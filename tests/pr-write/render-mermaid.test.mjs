@@ -12,6 +12,9 @@ const FAKE_NPX = `#!${process.execPath}
 const { readFileSync, writeFileSync } = require("node:fs");
 const value = (name) => process.argv[process.argv.lastIndexOf(name) + 1];
 const text = readFileSync(value("-i"), "utf8");
+// 対象のリポジトリの .npmrc を読ませない
+if (require("node:fs").existsSync(".npmrc")) { console.error("read .npmrc"); process.exit(1); }
+if (/^>/m.test(text)) { console.error("Error: Parse error on line 1"); process.exit(1); }
 if (text.includes("BROKEN")) { console.error("Error: Parse error on line 2:\\nflowchart BROKEN\\n    at x (file:///x)"); process.exit(1); }
 if (text.includes("CRASH")) { console.error("Failed to launch the browser process"); process.exit(1); }
 writeFileSync(value("-o"), "png");
@@ -25,13 +28,14 @@ function render(body, { hasBrowser = true } = {}) {
     chmodSync(join(dir, "bin/npx"), 0o755);
     writeFileSync(join(dir, "chrome"), "");
     writeFileSync(join(dir, "body.md"), body);
+    writeFileSync(join(dir, ".npmrc"), "registry=https://example.invalid/");
     const env = {
       ...process.env,
       PATH: `${join(dir, "bin")}${delimiter}${process.env.PATH}`,
       CHROME_PATH: hasBrowser ? join(dir, "chrome") : "",
     };
     const { status, stdout, stderr } = spawnSync(
-      process.execPath, [script, join(dir, "body.md"), "--out", join(dir, "out")], { encoding: "utf8", env },
+      process.execPath, [script, join(dir, "body.md"), "--out", join(dir, "out")], { encoding: "utf8", env, cwd: dir },
     );
     const images = [1, 2].filter((n) => existsSync(join(dir, `out/diagram-${n}.png`)));
     return { status, out: stdout + stderr, images };
@@ -66,4 +70,11 @@ test("ブラウザの失敗は、図の誤りとは言わず、未確認とし�
 
 test("図がなければ、ブラウザがなくても 0 で終わる", () => {
   assert.equal(render("図のない本文", { hasBrowser: false }).status, 0);
+});
+
+test("引用の中の図は、引用の記号を除いて画像にする", () => {
+  const quoted = diagram("受付").trimEnd().split("\n").map((line) => `> ${line}`).join("\n");
+  const { status, out, images } = render(quoted);
+  assert.equal(status, 0, out);
+  assert.deepEqual(images, [1]);
 });

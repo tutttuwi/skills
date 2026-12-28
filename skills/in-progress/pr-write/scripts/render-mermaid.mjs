@@ -21,10 +21,11 @@ const BROWSERS = [
   "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
 ];
 
-function render(source, image, config) {
+function render(source, image, config, cwd) {
   const args = ["-y", "-p", PACKAGE, "mmdc", "--quiet", "-p", config, "-i", source, "-o", image, "-s", "2"];
   const options = {
-    timeout: TIMEOUT_MS, encoding: "utf8", shell: process.platform === "win32",
+    // 対象のリポジトリの .npmrc で取得先が変わらないよう、作業用の場所で動かす
+    cwd, timeout: TIMEOUT_MS, encoding: "utf8", shell: process.platform === "win32",
     env: { ...process.env, PUPPETEER_SKIP_DOWNLOAD: "1" },
   };
   return new Promise((done) => {
@@ -43,7 +44,7 @@ function syntaxError(output) {
 async function main() {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: { out: { type: "string" } } });
   if (positionals.length !== 1 || !values.out) throw new Error("使い方: node render-mermaid.mjs 本文.md --out ディレクトリ");
-  const diagrams = codeBlocks(readFileSync(positionals[0], "utf8")).filter(({ language }) => language === "mermaid");
+  const diagrams = codeBlocks(readFileSync(positionals[0], "utf8").replaceAll("\r\n", "\n")).filter(({ language }) => language === "mermaid");
   if (diagrams.length === 0) {
     console.log("図はありません");
     return 0;
@@ -63,7 +64,7 @@ async function main() {
       const image = join(out, `diagram-${index + 1}.png`);
       rmSync(image, { force: true });
       writeFileSync(source, text);
-      const { ok, output } = await render(source, image, config);
+      const { ok, output } = await render(source, image, config, work);
       const reason = ok ? null : syntaxError(output);
       if (!ok && !reason) throw new Error(`図を画像にできませんでした。見た目は未確認です\n${output.trim().slice(0, 600)}`);
       console.log(ok ? `${line} 行目の図: ${image}` : `誤り: ${line} 行目の図は表示されません\n${reason}`);

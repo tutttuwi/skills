@@ -1,5 +1,5 @@
 // 本文の決まり。findErrors は投稿してはいけない誤り、findWarnings は読みにくくなりそうな箇所。
-import { codeBlocks, headings, paragraphs, proseLines } from "./markdown.mjs";
+import { checkboxes, CODE_MARK, codeBlocks, headings, paragraphs, proseLines } from "./markdown.mjs";
 
 const MAX_SENTENCE = 100;
 const MAX_PARAGRAPH = 250;
@@ -11,7 +11,10 @@ const SECRETS = [
   /\bgh[pousr]_[A-Za-z0-9]{20,}/, /\bgithub_pat_\w{20,}/, /\bglpat-[\w-]{20,}/, /\bAKIA[0-9A-Z]{16}\b/,
   /\bxox[abprs]-[\w-]{10,}/, /\bsk-[\w-]{20,}/, /-----BEGIN [A-Z ]*PRIVATE KEY-----/,
 ];
-const LOCAL_PATH = /\/Users\/\w[^\s/`]*|[A-Z]:\\Users\\\w[^\s\\`]*|\/private\/(?:tmp|var)\/|file:\/\/\//;
+const LOCAL_PATH =
+  /(?<![\w.-])(?:\/Users\/\w[^\s/`]*|\/Volumes\/\w[^\s/`]*|\/private\/(?:tmp|var)\/|\/var\/folders\/|[A-Z]:\\Users\\\w[^\s\\`]*|file:\/\/\/)/;
+// コンテナの中のパスとしても使われるので、止めずに知らせる
+const HOME_PATH = /(?<![\w.-])\/home\/\w[^\s/`]*/;
 const HTML_TAGS = new Set(
   ("a b blockquote br code dd del details div dl dt em h1 h2 h3 h4 h5 h6 hr i img ins kbd li ol p picture pre q s samp " +
     "source span strike strong sub summary sup table tbody td tfoot th thead tr tt ul var").split(" "),
@@ -27,7 +30,7 @@ const ABBREVIATION = /(?<![\w\-/.@#])[A-Z][A-Z0-9]{1,6}s?(?![\w\-/@]|\.\w)/g;
 const ITEM_NUMBER = /^(?!P\d)[A-Z]\d+$/;
 const JAPANESE = /[ぁ-んァ-ヶ一-龠]/;
 
-const snippet = (text) => text.trim().slice(0, SNIPPET);
+const snippet = (text) => text.replaceAll(new RegExp(`${CODE_MARK}+`, "g"), "`…`").trim().slice(0, SNIPPET);
 const unique = (items) => [...new Set(items)];
 /** テンプレートの先頭の設定 (フロントマター) は本文に入れない。 */
 const withoutFrontMatter = (markdown) => markdown.replace(/^\s*---\n[\s\S]*?\n---\n/, "");
@@ -41,7 +44,8 @@ export function findErrors(body, template) {
 
 export function findWarnings(body, template, host) {
   return [
-    ...leftoverWarnings(body, template), ...emptySectionWarnings(body), ...abbreviationWarnings(body),
+    ...homePathWarnings(body), ...plainTemplateWarnings(template), ...leftoverWarnings(body, template),
+    ...emptySectionWarnings(body), ...abbreviationWarnings(body),
     ...lineBreakWarnings(body, host), ...lengthWarnings(body), ...imageWarnings(body), ...diagramWarnings(body),
   ];
 }
@@ -56,7 +60,7 @@ function secretErrors(body) {
 
 function placeholderErrors(body) {
   return proseLines(body).flatMap((line, index) =>
-    (line.match(/\{\{.*?\}\}|%\{\w+\}|<[^\sa-zA-Z/!<>][^<>\n]*>/g) ?? []).map(
+    (line.match(/\{\{.*?\}\}|%\{\w+\}|<[^\x00-\x7F][^<>\n]*>/g) ?? []).map(
       (found) => `書きかけの箇所が残っています (${index + 1} 行目): ${found}`,
     ),
   );
@@ -70,30 +74,40 @@ function vanishingTagErrors(body) {
   );
 }
 
+/** 同じものが複数あれば数も比べて、present に足りないものを返す。 */
+function lacking(expected, present, matches) {
+  const rest = [...present];
+  return expected.filter((text) => {
+    const index = rest.findIndex((item) => matches(item, text));
+    if (index >= 0) rest.splice(index, 1);
+    return index < 0;
+  });
+}
+
 function templateErrors(body, template) {
   const present = headings(body).map(({ text }) => text);
   const expected = headings(withoutFrontMatter(template)).map(({ text }) => text);
-  const missing = expected.filter((text) => !present.includes(text));
-  const kept = expected.filter((text) => present.includes(text));
-  const order = unique(present.filter((text) => kept.includes(text)));
+  const missing = lacking(expected, present, (item, text) => item === text);
+  // 項目のあとに補足を書き足すのはよい
+  const unchecked = lacking(checkboxes(withoutFrontMatter(template)), checkboxes(body), (item, text) => item.startsWith(text));
+  let position = 0;
+  for (const text of present) if (text === expected[position]) position += 1;
   return [
     ...missing.map((text) => `テンプレートの見出しがありません。該当しなければ「なし」と書いてください: ${text}`),
-    ...(order.join("\n") === unique(kept).join("\n") ? [] : ["見出しの順番がテンプレートと違います"]),
-    ...missingCheckboxes(body, template),
+    ...(missing.length === 0 && position < expected.length ? ["見出しの順番がテンプレートと違います"] : []),
+    ...unchecked.map((text) => `テンプレートのチェック項目がありません: ${snippet(text)}`),
   ];
 }
 
-function missingCheckboxes(body, template) {
-  const items = (markdown) =>
-    proseLines(markdown).flatMap((line, index) =>
-      /^\s*[-*+]\s+\[[ xX]\]/.test(line)
-        ? [markdown.split("\n")[index].replace(/^\s*[-*+]\s+\[[ xX]\]\s*/, "").trim()] : [],
-    );
-  const present = items(body);
-  return items(template)
-    // 項目のあとに補足を書き足すのはよい
-    .filter((text) => text !== "" && !present.some((item) => item.startsWith(text)))
-    .map((text) => `テンプレートのチェック項目がありません: ${snippet(text)}`);
+function homePathWarnings(body) {
+  return body.split("\n").flatMap((line, index) =>
+    HOME_PATH.test(line) ? [`手元のパスなら消してください (${index + 1} 行目): ${line.match(HOME_PATH)[0]}`] : [],
+  );
+}
+
+function plainTemplateWarnings(template) {
+  const isPlain = template.trim() !== "" && headings(template).length === 0 && checkboxes(template).length === 0;
+  return isPlain ? ["テンプレートに見出しもチェック項目もありません。中身だけを保存したファイルか確かめてください"] : [];
 }
 
 function leftoverWarnings(body, template) {
@@ -109,14 +123,14 @@ function leftoverWarnings(body, template) {
 
 function emptySectionWarnings(body) {
   const lines = proseLines(body);
-  const raw = body.split("\n");
+  const blocks = codeBlocks(body);
   const found = headings(body);
   return found.flatMap(({ level, text, line }, index) => {
     const next = found[index + 1];
-    const hasContent = lines
-      .slice(line, next ? next.line - 1 : undefined)
-      // コードだけの行も中身とみなす。コメントだけの行は中身ではない
-      .some((content, offset) => content.trim() !== "" || /^[\s>]*[`~]|`/.test(raw[line + offset].replace(/<!--.*/, "")));
+    const end = next ? next.line - 1 : lines.length;
+    const hasContent =
+      lines.slice(line, end).some((content) => content.trim() !== "") ||
+      blocks.some((block) => block.line > line && block.line <= end);
     return hasContent || (next && next.level > level) ? [] : [`見出しの中身が空です (${line} 行目): ${text}`];
   });
 }
@@ -150,8 +164,8 @@ function lineBreakWarnings(body, host) {
 
 function lengthWarnings(body) {
   const lines = proseLines(body);
-  // コードは空白になっているので、続いた空白は 1 字と数える
-  const readable = (line) => line.replace(/\]\([^)]*\)/g, "]").replace(/https?:\/\/\S+/g, "").replace(/\s+/g, " ");
+  // 文中のコードは、長さによらず 1 字と数える
+  const readable = (line) => line.replace(/\]\([^)]*\)/g, "]").replace(/https?:\/\/\S+/g, "").replaceAll(new RegExp(`${CODE_MARK}+`, "g"), CODE_MARK);
   const sentences = lines.flatMap((line, index) =>
     /^\s*\|/.test(line) || !JAPANESE.test(line)
       ? []
