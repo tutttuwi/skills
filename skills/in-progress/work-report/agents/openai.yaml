@@ -1,0 +1,3 @@
+interface:
+  display_name: "Work Report"
+  short_description: "Git・タスクノート・予定などの記録から、週報・月報の下書きを作る"
