@@ -1,0 +1,3 @@
+interface:
+  display_name: "Meeting Minutes"
+  short_description: "文字起こしやメモから、決定事項・TODO・未決事項を原文と照合して議事録にする"
