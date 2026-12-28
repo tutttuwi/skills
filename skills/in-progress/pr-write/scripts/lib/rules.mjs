@@ -5,6 +5,8 @@ const MAX_SENTENCE = 100;
 const MAX_PARAGRAPH = 250;
 const MAX_BODY = 2500;
 const MAX_DIAGRAMS = 2;
+// GitHub の図で、箱の文字が折り返される幅 (半角で数える)
+const MAX_LABEL = 14;
 const SNIPPET = 40;
 
 const SECRETS = [
@@ -194,6 +196,15 @@ function imageWarnings(body) {
   );
 }
 
+/** GitHub で単語の途中から折り返される、流れ図の箱の文字。 */
+function longLabels({ text }) {
+  if (!/^\s*(flowchart|graph)\b/m.test(text)) return [];
+  const width = (part) => [...part.trim()].reduce((sum, char) => sum + (char.charCodeAt(0) > 0xff ? 2 : 1), 0);
+  return [...text.matchAll(/[[({]"([^"]+)"[\])}]/g)]
+    .map(([, label]) => label)
+    .filter((label) => label.split(/<br\s*\/?>/i).some((part) => width(part) > MAX_LABEL && /[^\x00-\xff]/.test(part)));
+}
+
 function diagramWarnings(body) {
   const lines = body.split("\n");
   const diagrams = codeBlocks(body).filter(({ language }) => language === "mermaid");
@@ -203,5 +214,7 @@ function diagramWarnings(body) {
     ...diagrams
       .filter((diagram) => /^\s*(#|```|~~~|<)/.test(lead(diagram)))
       .map(({ line }) => `図の直前に、何の図かを説明する文がありません (${line} 行目)`),
+    ...diagrams.flatMap((diagram) =>
+      longLabels(diagram).map((label) => `箱の文字が途中で折り返されます。全角 7 字までで <br> を入れてください (${diagram.line} 行目の図): ${label}`)),
   ];
 }

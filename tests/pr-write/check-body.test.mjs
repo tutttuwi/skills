@@ -145,6 +145,15 @@ test("手元の画像、説明のない図、多すぎる図を知らせる", ()
   warns(`流れです。\n\n${diagram}\n次です。\n\n${diagram}\n次です。\n\n${diagram}`, /図が 3 個/);
 });
 
+test("流れ図の箱の文字が、GitHub で途中から折り返されるときに知らせる", () => {
+  const flow = (label) => `流れです。\n\n\`\`\`mermaid\nflowchart TD\n  A["${label}"] -- "とても長い矢印の説明です" --> B["登録"]\n\`\`\`\n`;
+  warns(flow("本文と図を調べる"), /箱の文字.*本文と図を調べる/);
+  clean(flow("本文と図を<br>調べる"));
+  // 英単語は空白で折り返されるので、途中で切れない
+  clean(flow("create the pull request"));
+  clean(flow("本文と図を<br>調べる").replace("flowchart TD", "sequenceDiagram"));
+});
+
 test("空の本文と、誤った使い方を拒む", () => {
   rejects("\n \n", /本文が空/);
   assert.equal(check("x", { host: "bitbucket" }).status, 2);
