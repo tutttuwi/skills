@@ -64,6 +64,11 @@ def _is_comment(node: Node) -> bool:
     return node["t"] == "RawBlock" and not _lost_html(node)
 
 
+def without_comments(ast: Node) -> Node:
+    """文書の先頭などにあるコメントを除く。残すと、題名が先頭でなくなり、本文の段落になる。"""
+    return {**ast, "blocks": [block for block in ast["blocks"] if not _is_comment(block)]}
+
+
 def _html_problems(ast: Node) -> list[str]:
     lost = dict.fromkeys(html for node in walk(ast["blocks"]) if (html := _lost_html(node)))
     return [
@@ -136,7 +141,7 @@ def _link_problems(ast: Node, base: Path) -> list[str]:
 
 
 def find_problems(ast: Node, base: Path) -> list[str]:
-    blocks = [block for block in ast["blocks"] if not _is_comment(block)]
+    blocks = ast["blocks"]
     if not blocks:
         return ["本文がありません"]
     return [

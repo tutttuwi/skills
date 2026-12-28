@@ -53,6 +53,12 @@ def test_converts_headings_and_joins_japanese_lines(build):
     assert paragraphs[3][1] == "本文A\n本文B"
 
 
+def test_keeps_title_after_a_leading_comment(build):
+    result, output = build("<!-- 作成メモ -->\n\n# 題名\n\n## 章\n\n本文\n")
+    assert result.returncode == 0, result.stderr
+    assert body(output)[:2] == [("Title", "題名"), ("Heading 1", "章")]
+
+
 def test_uses_a4_japanese_font_and_page_number(build):
     _, output = build("# 題名\n\n本文\n")
     document = Document(str(output))
@@ -181,6 +187,12 @@ def test_reports_missing_files(build, tmp_path):
         ("- [重要]: 期限は3月末です。\n- 次の項目", "[重要]"),
         ("1. [手順1]: サーバーを停止する。\n2. 再起動する。", "[手順1]"),
         ("> - [重要]: 期限は3月末です。", "[重要]"),
+        ("- 手順A\n\n[重要]: 期限は3月末です。\n\n- 手順B", "[重要]"),
+        ("1. 手順A\n\n[重要]: 期限は3月末です。\n\n2. 手順B", "[重要]"),
+        ("- 手順A\n\n  [重要]: 期限は3月末です。\n\n  続き", "[重要]"),
+        ("本文\n\n    code\n\n[重要]: 期限は3月末です。\n\n    code", "[重要]"),
+        ("- 手順A\n\n[^9]: 使わない\n\n- 手順B", "使わない"),
+        ("本文[^1]\n\n[^1]: 脚注\n\n    | a |\n    | --- |\n    | 1 | 消える |", "消える"),
         ("> [^1]: 使わない脚注", "使わない脚注"),
         ("添字は `a[x]` と書く。\n\n[x]: https://example.com", "[x]"),
         ("[a]\n\n[a]: https://example.com/1\n[a]: https://example.com/2", "example.com/2"),
@@ -306,6 +318,7 @@ def test_code_uses_monospace_font_and_quotes_have_a_bar(build):
         ("[公式][d]\n\n[d]: https://example.com/?a=1&amp;b=2\\_3 \"題\"", "公式"),
         ("[公式][d]\n\n1. [d]: https://example.com\n2. 項目", "公式"),
         ("本文[^1]\n\n[^1]: 脚注\n\n    ```\n    npm test\n    ```", "本文"),
+        ("[公式][d]\n\n- 項目A\n\n[d]: https://example.com \"題\"\n\n- 項目B", "公式"),
         ("副見出し\n---\n\n本文\\*です", "本文*です"),
     ],
 )

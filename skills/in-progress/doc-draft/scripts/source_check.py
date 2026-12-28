@@ -4,7 +4,8 @@
 Markdown を自前で解釈すると pandoc とずれるので、判断は pandoc に任せる。
 
 1. 各要素の位置 (sourcepos) を出させ、どの要素の範囲にも入らない文字を疑う
-2. 疑わしい文字を取り除いて読み直し、構文木が変わらなければ、もともと消えていたと分かる
+2. 疑わしい文字を別の文字に置き換えて読み直し、構文木が変わらなければ、もともと消えていたと分かる
+   (取り除くと、前後の箇条書きなどのまとまり方が変わり、消える文字を見逃す)
 """
 import re
 from collections.abc import Callable, Iterator
@@ -21,11 +22,11 @@ DEFINITION = re.compile(r"^\s*\[[^\]]+\]:\s*(\S+)\s*$")
 WORD = re.compile(r"\w|[^\x00-\x7F\s]")
 # 表の行の中では、列の区切りと、行頭の引用や箇条書きの記号だけが本文にならない
 TABLE_MARKUP = re.compile(r"^[\s>]*(?:(?:[-*+]|\d+[.)])\s)?|\|")
-# 引用と箇条書きの記号。一緒に取り除くと、空になった引用や項目が構文木から消え、消える文字を見逃す
+# 引用と箇条書きの記号。置き換えると、引用や項目でなくなってしまう
 CONTAINER = re.compile(r"^[\s>]*(?:(?:[-*+]|\d+[.)])(?:\s+|$)[\s>]*)*")
 TAB_STOP = 4
-# 定義は、行き先と題を次の行に書ける。続く行はまとめて取り除いて確かめる
-DEFINITION_LINES = 3
+# 置き換えに使う、文書にまず現れない文字。原文が同じ文字なら 2 つ目を使う
+MARKS = ("龠", "鑰")
 
 Span = tuple[int, int, int, int]
 Reader = Callable[..., Node]
@@ -65,8 +66,15 @@ def _table_rows(ast: Node) -> set[int]:
     return {n for first, _, last, _ in spans for n in range(first, last) if n != first + 1}
 
 
+def _replace(line: str, lost: str) -> str:
+    """lost に残っている文字を置き換える。記号は、記法を壊さないよう、ほかに文字がないときだけ置き換える。"""
+    is_target = WORD.match if WORD.search(lost) else str.strip
+    first, second = MARKS
+    return "".join((second if char == first else first) if is_target(rest) else char for char, rest in zip(line, lost))
+
+
 def _suspects(lines: list[str], ast: Node) -> dict[int, str]:
-    """本文になっていないかもしれない行の番号と、その文字を取り除いた行。"""
+    """本文になっていないかもしれない行の番号と、その文字を別の文字に置き換えた行。"""
     used = {unquote(target) for kind in ("Link", "Image") for target in targets(ast, kind)}
     rows = _table_rows(ast)
     found = {}
@@ -79,16 +87,8 @@ def _suspects(lines: list[str], ast: Node) -> dict[int, str]:
         if left.strip() if in_table else WORD.search(left):
             lost = left if in_table else rest
             start = CONTAINER.match(line).end()
-            kept = "".join(" " if mark.strip() else char for char, mark in zip(line[start:], lost[start:]))
-            found[number] = (line[:start] + kept).rstrip()
+            found[number] = line[:start] + _replace(line[start:], lost[start:])
     return found
-
-
-def _windows(numbers: list[int]) -> Iterator[range]:
-    """1 行ずつと、続いた行のまとまり。"""
-    known = set(numbers)
-    for size in range(1, DEFINITION_LINES + 1):
-        yield from (range(n, n + size) for n in numbers if known.issuperset(range(n, n + size)))
 
 
 def find_lost_text(markdown: str, read: Reader) -> list[str]:
@@ -100,12 +100,12 @@ def find_lost_text(markdown: str, read: Reader) -> list[str]:
         return []
     original = read("\n".join(lines))["blocks"]
 
-    def is_lost(window: range) -> bool:
-        kept = [suspects[n] if n in window else line for n, line in enumerate(lines, start=1)]
-        return read("\n".join(kept))["blocks"] == original
+    def is_lost(number: int) -> bool:
+        changed = [*lines[: number - 1], suspects[number], *lines[number:]]
+        return read("\n".join(changed))["blocks"] == original
 
-    lost = sorted({number for window in _windows(list(suspects)) if is_lost(window) for number in window})
     return [
         f"Word に出ない文字があります ({n} 行目。列の多すぎる表か、使われていない定義など): {lines[n - 1].strip()}"
-        for n in lost
+        for n in suspects
+        if is_lost(n)
     ]

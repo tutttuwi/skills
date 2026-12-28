@@ -285,7 +285,7 @@ def run(args: argparse.Namespace) -> list[str]:
         raise DocError(f"すでにあります。置き換えてよければ --overwrite を付けてください: {args.output}")
     warnings = template_warnings(args.template)
     markdown = args.source.read_text(encoding="utf-8-sig")
-    ast = read_ast(markdown)
+    ast = doc_check.without_comments(read_ast(markdown))
     base = args.source.resolve().parent
     problems = [
         *source_check.find_lost_text(markdown, read_ast),
