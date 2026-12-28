@@ -16,6 +16,10 @@ OPEN_ITEM = re.compile(r"[(（](要記入|要確認)[)）]")
 # スキーム付きの URL (https:, mailto: など)。1 文字だけのものは Windows のドライブ名
 EXTERNAL = re.compile(r"^([a-zA-Z][a-zA-Z0-9+.-]+:|//)")
 TEXT_BLOCKS = ("Para", "Plain", "Header")
+# コードブロックの言語名。c++ や objective-c を含む。app.js や js:app.js はファイル名なので含めない
+LANGUAGE = re.compile(r"[A-Za-z0-9+#_-]+")
+# 注意書きになりそこねた印。Word には文字のまま出る
+BROKEN_ALERT = re.compile(r"\[![A-Za-z]+\]")
 # 消えても困らない HTML。<br> は改行に変える
 HARMLESS_HTML = re.compile(r"<!--(?:(?!-->).)*-->|<br\s*/?>", re.DOTALL | re.IGNORECASE)
 IMAGE_SIGNATURES = (b"\x89PNG\r\n\x1a\n", b"\xff\xd8\xff", b"GIF87a", b"GIF89a")
@@ -86,11 +90,19 @@ def targets(ast: Node, kind: str) -> list[str]:
     return [node["c"][2][0] for node in walk(ast["blocks"]) if node["t"] == kind]
 
 
+def title_index(blocks: list[Node]) -> int | None:
+    """題名の位置。前に置けるのは、日付や宛先などの段落だけ。正しく書かれていなければ None。"""
+    titles = [i for i, block in enumerate(blocks) if block["t"] == "Header" and block["c"][0] == 1]
+    if len(titles) != 1 or any(block["t"] != "Para" for block in blocks[: titles[0]]):
+        return None
+    return titles[0]
+
+
 def _heading_problems(blocks: list[Node]) -> list[str]:
     headings = [(i, b["c"][0], text_of(b["c"][2])) for i, b in enumerate(blocks) if b["t"] == "Header"]
     problems = []
-    if [level for _, level, _ in headings].count(1) != 1 or blocks[0]["t"] != "Header" or blocks[0]["c"][0] != 1:
-        problems.append("題名 (# の見出し) は、文書の先頭に一つだけ書いてください")
+    if title_index(blocks) is None:
+        problems.append("題名 (# の見出し) は一つだけ書き、その前には日付や宛先などの段落だけを置いてください")
     for (_, before, _), (_, level, title) in zip(headings, headings[1:]):
         if level > before + 1:
             problems.append(f"見出しの段が飛んでいます (# {before} 個の次に {level} 個): {title}")
@@ -104,6 +116,22 @@ def _heading_problems(blocks: list[Node]) -> list[str]:
 def _table_problems(ast: Node) -> list[str]:
     broken = [text for text in block_texts(ast) if BROKEN_TABLE.search(text)]
     return [f"表になっていません (見出しと区切りの行の列数を確かめる): {text[:SNIPPET_LENGTH]}" for text in broken]
+
+
+def _alert_problems(ast: Node) -> list[str]:
+    broken = [text for text in block_texts(ast) if BROKEN_ALERT.match(text)]
+    return [
+        "注意書きになっていません (> [!NOTE] などの種類だけを 1 行に書き、文は次の行に書く。"
+        f"種類は NOTE、TIP、IMPORTANT、WARNING、CAUTION): {text[:SNIPPET_LENGTH]}" for text in broken
+    ]
+
+
+def _language_problems(ast: Node) -> list[str]:
+    names = [name for node in walk(ast["blocks"]) if node["t"] == "CodeBlock" for name in node["c"][0][1]]
+    return [
+        f"コードブロックの 1 行目に書けるのは言語名だけです。ファイル名などは Word で消えるので本文に書く: {name}"
+        for name in dict.fromkeys(names) if not LANGUAGE.fullmatch(name)
+    ]
 
 
 def _is_supported_image(path: Path) -> bool:
@@ -150,6 +178,8 @@ def find_problems(ast: Node, base: Path) -> list[str]:
         *_html_problems(ast),
         *_heading_problems(blocks),
         *_table_problems(ast),
+        *_alert_problems(ast),
+        *_language_problems(ast),
         *_image_problems(ast, base),
         *_link_problems(ast, base),
     ]

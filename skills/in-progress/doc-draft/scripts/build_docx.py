@@ -177,7 +177,7 @@ def write_default_template(path: Path) -> None:
 def used_style_ids(document: Any) -> set[str]:
     parts = [p for p in document.part.package.iter_parts() if re.fullmatch(r"/word/\w+\.xml", str(p.partname))]
     xml = "".join(p.blob.decode("utf-8") for p in parts)
-    return set(re.findall(r'<w:(?:p|r|tbl)Style w:val="([^"]+)"', xml))
+    return set(re.findall(r'<w:(?:pStyle|rStyle|tblStyle|basedOn) w:val="([^"]+)"', xml))
 
 
 def add_missing_styles(document: Any, defaults: Any) -> None:
@@ -228,20 +228,40 @@ def shade_header(row: Any) -> None:
             run.bold = True
 
 
+def style_title(ast: Node) -> tuple[Node, str]:
+    """宛先などの下にある題名を、その位置で Title スタイルの段落にする。文書の情報に入れる題名も返す。
+
+    先頭の題名は pandoc が扱うので、そのまま返す。
+    """
+    blocks = ast["blocks"]
+    index = doc_check.title_index(blocks)
+    if not index:
+        return ast, ""
+    content = blocks[index]["c"][2]
+    title = {"t": "Div", "c": [["", [], [["custom-style", "Title"]]], [{"t": "Para", "c": content}]]}
+    return {**ast, "blocks": [*blocks[:index], title, *blocks[index + 1:]]}, doc_check.text_of(content)
+
+
 def convert(ast: Node, output: Path, base: Path, template: Path | None, has_toc: bool) -> None:
     with tempfile.TemporaryDirectory() as work:
         default, built = Path(work) / "reference.docx", Path(work) / "built.docx"
         write_default_template(default)
+        styled, title = style_title(ast)
         options = [
             f"--reference-doc={template or default}", f"--resource-path={base}",
             "--shift-heading-level-by=-1", "--metadata=lang:ja-JP",
             *(["--toc", "--toc-depth=2", "--metadata=toc-title:目次"] if has_toc else []),
         ]
         pypandoc.convert_text(
-            json.dumps(adapt(ast)), "docx", format="json", outputfile=str(built), extra_args=options
+            json.dumps(adapt(styled)), "docx", format="json", outputfile=str(built), extra_args=options
         )
         document = Document(str(built))
         has_own_style = template is not None and "Table" in {style.name for style in document.styles}
+        if title:
+            document.core_properties.title = title
+            # 書式に Title がないと、pandoc は見た目の指定がないものを作る。除いて、標準のものを補わせる
+            if "Title" not in {style.name for style in Document(str(template or default)).styles}:
+                document.styles["Title"].delete()
         add_missing_styles(document, Document(str(default)))
         style_tables(document, has_own_style)
         document.save(str(built))
@@ -293,6 +313,8 @@ def run(args: argparse.Namespace) -> list[str]:
     ]
     if problems:
         raise DocError(f"{len(problems)} 件の誤りがあります。\n" + "\n".join(f"- {p}" for p in problems))
+    if args.toc and doc_check.title_index(ast["blocks"]):
+        raise DocError("題名の前に宛先などがある文書には、--toc を付けられません (目次が宛先より上に出ます)")
     convert(ast, args.output, base, args.template, args.toc)
     return [*doc_check.find_warnings(ast), *warnings]
 

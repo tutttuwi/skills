@@ -1,9 +1,10 @@
 """原文のうち、どの要素にもならずに黙って消える文字を見つける。
 
-表の列数より多いセルや、使われていない参照と脚注の定義は、pandoc が知らせずに捨てる。
+表の列数より多いセル、使われていない参照と脚注の定義、コードブロックの言語名のあとの文字は、
+pandoc が知らせずに捨てる。
 Markdown を自前で解釈すると pandoc とずれるので、判断は pandoc に任せる。
 
-1. 各要素の位置 (sourcepos) を出させ、どの要素の範囲にも入らない文字を疑う
+1. 各要素の位置 (sourcepos) を出させ、どの要素の範囲にも入らない文字を疑う。コードブロックの 1 行目は範囲に入るので、別に疑う
 2. 疑わしい文字を別の文字に置き換えて読み直し、構文木が変わらなければ、もともと消えていたと分かる
    (取り除くと、前後の箇条書きなどのまとまり方が変わり、消える文字を見逃す)
 """
@@ -24,6 +25,8 @@ WORD = re.compile(r"\w|[^\x00-\x7F\s]")
 TABLE_MARKUP = re.compile(r"^[\s>]*(?:(?:[-*+]|\d+[.)])\s)?|\|")
 # 引用と箇条書きの記号。置き換えると、引用や項目でなくなってしまう
 CONTAINER = re.compile(r"^[\s>]*(?:(?:[-*+]|\d+[.)])(?:\s+|$)[\s>]*)*")
+# コードブロックの 1 行目。言語名のあとに書いたものを疑う
+FENCE_NOTE = re.compile(r"^(.*?(?:`{3,}|~{3,})\s*[^\s`]+\s+)([^\s`][^`]*)$")
 TAB_STOP = 4
 # 置き換えに使う、文書にまず現れない文字。原文が同じ文字なら 2 つ目を使う
 MARKS = ("龠", "鑰")
@@ -91,21 +94,26 @@ def _suspects(lines: list[str], ast: Node) -> dict[int, str]:
     return found
 
 
+def _fence_notes(lines: list[str]) -> dict[int, str]:
+    matches = {number: FENCE_NOTE.match(line) for number, line in enumerate(lines, start=1)}
+    return {number: match[1] + _replace(match[2], match[2]) for number, match in matches.items() if match}
+
+
 def find_lost_text(markdown: str, read: Reader) -> list[str]:
     """read は、Markdown と、足す拡張 (省略可) を受け取って構文木を返す関数。"""
     # 位置の列は、タブを展開した幅で数えられている
     lines = [line.expandtabs(TAB_STOP) for line in markdown.split("\n")]
-    suspects = _suspects(lines, read("\n".join(lines), "+sourcepos"))
+    suspects = [*_suspects(lines, read("\n".join(lines), "+sourcepos")).items(), *_fence_notes(lines).items()]
     if not suspects:
         return []
     original = read("\n".join(lines))["blocks"]
 
-    def is_lost(number: int) -> bool:
-        changed = [*lines[: number - 1], suspects[number], *lines[number:]]
+    def is_lost(number: int, replaced: str) -> bool:
+        changed = [*lines[: number - 1], replaced, *lines[number:]]
         return read("\n".join(changed))["blocks"] == original
 
     return [
-        f"Word に出ない文字があります ({n} 行目。列の多すぎる表か、使われていない定義など): {lines[n - 1].strip()}"
-        for n in suspects
-        if is_lost(n)
+        f"Word に出ない文字があります ({number} 行目。列の多すぎる表、使われていない定義、"
+        f"コードブロックの言語名のあとの文字など): {lines[number - 1].strip()}"
+        for number in sorted({number for number, replaced in suspects if is_lost(number, replaced)})
     ]

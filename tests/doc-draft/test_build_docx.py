@@ -59,6 +59,35 @@ def test_keeps_title_after_a_leading_comment(build):
     assert body(output)[:2] == [("Title", "題名"), ("Heading 1", "章")]
 
 
+LETTER = "2026年12月29日\n\n株式会社サンプル 御中<br>\n営業部\n\n# 休業のお知らせ[^1]\n\n本文\n\n## 期間\n\n本文\n\n[^1]: 脚注\n"
+
+
+def test_puts_date_and_addressee_above_title(build):
+    result, output = build(LETTER)
+    assert result.returncode == 0, result.stderr
+    assert [text for _, text in body(output)][:3] == ["2026年12月29日", "株式会社サンプル 御中\n営業部", "休業のお知らせ"]
+    assert [style for style, _ in body(output)][2::2] == ["Title", "Heading 1"]
+    assert Document(str(output)).core_properties.title == "休業のお知らせ"
+
+
+def test_title_below_addressee_uses_style_of_template(build, tmp_path):
+    template = tmp_path / "company.docx"
+    document = Document()
+    for name in ("Title", "Body Text"):
+        document.styles[name].delete()
+    document.save(str(template))
+    result, output = build(LETTER, "--template", str(template))
+    assert result.returncode == 0, result.stderr
+    assert undefined_styles(output) == set()
+    _, usual = build("# 題名\n\n本文\n", "--template", str(template), name="usual.docx")
+    sizes = [Document(str(path)).styles["Title"].font.size for path in (output, usual)]
+    assert sizes[0] == sizes[1] is not None
+
+
+def test_rejects_table_of_contents_above_addressee(build):
+    assert_rejected(build(LETTER, "--toc"), "--toc")
+
+
 def test_uses_a4_japanese_font_and_page_number(build):
     _, output = build("# 題名\n\n本文\n")
     document = Document(str(output))
@@ -97,6 +126,11 @@ def test_rejects_unfilled_placeholders_but_not_code(build):
     [
         ("本文だけ\n", "題名"),
         ("# 一つ目\n\n本文\n\n# 二つ目\n\n本文\n", "題名"),
+        ("## 章\n\n本文\n\n# 題名\n\n本文\n", "題名"),
+        ("- 宛先\n\n# 題名\n\n本文\n", "題名"),
+        ("# 題名\n\n> [!WARNING] 本番では実行しない\n", "[!WARNING]"),
+        ("# 題名\n\n```js:app.js\nx\n```\n", "js:app.js"),
+        ("# 題名\n\n- 項目\n\n  ```compose.yml\n  x\n  ```\n", "compose.yml"),
         ("# 題名\n\n## A\n\n#### B\n\n本文\n", "飛んで"),
         ("# 題名\n\n## 空\n\n## 次\n\n本文\n", "空"),
         ("# 題名\n\n本文\n\n## 最後が空\n", "最後が空"),
@@ -183,6 +217,9 @@ def test_reports_missing_files(build, tmp_path):
         ("- 親\n\t- 子\n\n| a |\n| --- |\n|\t1\t|\t✅\t|", "✅"),
         ("[公式][d]\n\n[d]: https://example.com\n[使わない]:\nhttps://example.org", "[使わない]"),
         ("[^1]: 使わない\n\n    続き", "続き"),
+        ("```yaml title=\"compose.yml\"\nx\n```", "compose.yml"),
+        ("- 項目\n\n  ```bash 本番では実行しない\n  x\n  ```", "本番では実行しない"),
+        ("本文[^1]\n\n[^1]: 脚注\n\n    ~~~bash 本番では実行しない\n    x\n    ~~~", "本番では実行しない"),
         ("> [重要]: 期限は3月末です。", "[重要]"),
         ("- [重要]: 期限は3月末です。\n- 次の項目", "[重要]"),
         ("1. [手順1]: サーバーを停止する。\n2. 再起動する。", "[手順1]"),
@@ -319,6 +356,9 @@ def test_code_uses_monospace_font_and_quotes_have_a_bar(build):
         ("[公式][d]\n\n1. [d]: https://example.com\n2. 項目", "公式"),
         ("本文[^1]\n\n[^1]: 脚注\n\n    ```\n    npm test\n    ```", "本文"),
         ("[公式][d]\n\n- 項目A\n\n[d]: https://example.com \"題\"\n\n- 項目B", "公式"),
+        ("````markdown\n```bash 例の注記\nx\n```\n````", "```bash 例の注記\nx\n```"),
+        ("```c++\nx\n```\n\n```\ny\n```\n\n```objective-c \nz\n```", "z"),
+        ("記号は `[!NOTE]` と書く。\n\n> [!NOTE]\n> 本文", "本文"),
         ("副見出し\n---\n\n本文\\*です", "本文*です"),
     ],
 )
