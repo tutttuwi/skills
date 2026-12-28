@@ -1,0 +1,3 @@
+interface:
+  display_name: "Doc Draft"
+  short_description: "手順書・提案書・設計書・事務文書を、根拠と照合しながら Markdown と Word で作る"

@@ -1,0 +1,155 @@
+"""pandoc の構文木 (JSON) を調べ、渡してはいけない文書の誤りと、注意点を見つける。
+
+find_problems は直すまで Word にしない誤り、find_warnings は知らせるだけの注意点を返す。
+"""
+import re
+from collections import Counter
+from collections.abc import Iterator
+from pathlib import Path
+from typing import Any
+from urllib.parse import unquote
+
+Node = dict[str, Any]
+
+PLACEHOLDER = re.compile(r"\{\{.*?\}\}")
+OPEN_ITEM = re.compile(r"[(（](要記入|要確認)[)）]")
+# スキーム付きの URL (https:, mailto: など)。1 文字だけのものは Windows のドライブ名
+EXTERNAL = re.compile(r"^([a-zA-Z][a-zA-Z0-9+.-]+:|//)")
+TEXT_BLOCKS = ("Para", "Plain", "Header")
+# 消えても困らない HTML。<br> は改行に変える
+HARMLESS_HTML = re.compile(r"<!--(?:(?!-->).)*-->|<br\s*/?>", re.DOTALL | re.IGNORECASE)
+IMAGE_SIGNATURES = (b"\x89PNG\r\n\x1a\n", b"\xff\xd8\xff", b"GIF87a", b"GIF89a")
+SNIPPET_LENGTH = 40
+
+
+def walk(node: Any) -> Iterator[Node]:
+    if isinstance(node, dict):
+        if "t" in node:
+            yield node
+        for value in node.values():
+            yield from walk(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from walk(value)
+
+
+def text_of(node: Any) -> str:
+    """文字だけをつなぐ。コードと脚注は含めない (脚注の段落は walk が別に拾う)。"""
+    if isinstance(node, list):
+        return "".join(text_of(child) for child in node)
+    if not isinstance(node, dict):
+        return ""
+    kind = node.get("t")
+    if kind == "Str":
+        return node["c"]
+    if kind in ("Space", "SoftBreak", "LineBreak"):
+        return " "
+    return "" if kind in ("Code", "Note", "RawInline") else text_of(node.get("c"))
+
+
+def block_texts(ast: Node) -> list[str]:
+    return [text_of(node["c"]) for node in walk(ast["blocks"]) if node["t"] in TEXT_BLOCKS]
+
+
+def _lost_html(node: Node) -> str:
+    """Word にすると消えてしまう HTML。なければ空文字。"""
+    if node["t"] not in ("RawBlock", "RawInline"):
+        return ""
+    return HARMLESS_HTML.sub("", node["c"][1]).strip()
+
+
+def _is_comment(node: Node) -> bool:
+    return node["t"] == "RawBlock" and not _lost_html(node)
+
+
+def _html_problems(ast: Node) -> list[str]:
+    lost = dict.fromkeys(html for node in walk(ast["blocks"]) if (html := _lost_html(node)))
+    return [
+        f"HTML は Word で消えます。文字として書くなら `…` で囲んでください: {html[:SNIPPET_LENGTH]}" for html in lost
+    ]
+
+
+def _placeholder_problems(ast: Node) -> list[str]:
+    links = [unquote(target) for kind in ("Link", "Image") for target in _targets(ast, kind)]
+    found = dict.fromkeys(name for text in [*block_texts(ast), *links] for name in PLACEHOLDER.findall(text))
+    return [f"差し込みが埋まっていません (コードの説明なら `…` で囲む): {name}" for name in found]
+
+
+def _targets(ast: Node, kind: str) -> list[str]:
+    return [node["c"][2][0] for node in walk(ast["blocks"]) if node["t"] == kind]
+
+
+def _heading_problems(blocks: list[Node]) -> list[str]:
+    headings = [(i, b["c"][0], text_of(b["c"][2])) for i, b in enumerate(blocks) if b["t"] == "Header"]
+    problems = []
+    if [level for _, level, _ in headings].count(1) != 1 or blocks[0]["t"] != "Header" or blocks[0]["c"][0] != 1:
+        problems.append("題名 (# の見出し) は、文書の先頭に一つだけ書いてください")
+    for (_, before, _), (_, level, title) in zip(headings, headings[1:]):
+        if level > before + 1:
+            problems.append(f"見出しの段が飛んでいます (# {before} 個の次に {level} 個): {title}")
+    for index, level, title in headings:
+        following = blocks[index + 1] if index + 1 < len(blocks) else None
+        if following is None or (following["t"] == "Header" and following["c"][0] <= level):
+            problems.append(f"見出しの中身が空です: {title}")
+    return problems
+
+
+def _is_supported_image(path: Path) -> bool:
+    with path.open("rb") as file:
+        return file.read(8).startswith(IMAGE_SIGNATURES)
+
+
+def _image_problems(ast: Node, base: Path) -> list[str]:
+    problems = []
+    for target in _targets(ast, "Image"):
+        if EXTERNAL.match(target):
+            problems.append(f"画像は手元のファイルを指定してください: {target}")
+            continue
+        path = base / unquote(target)
+        if not path.is_file():
+            problems.append(f"画像がありません: {unquote(target)}")
+        elif not _is_supported_image(path):
+            problems.append(f"Word に入れられる画像は PNG、JPEG、GIF です: {unquote(target)}")
+    return problems
+
+
+def _link_problems(ast: Node, base: Path) -> list[str]:
+    # 題名は Word で見出しではなくなり、リンク先にできない
+    anchors = {n["c"][1][0] for n in walk(ast["blocks"]) if n["t"] == "Header" and n["c"][0] > 1}
+    problems = []
+    for target in _targets(ast, "Link"):
+        path, _, anchor = target.partition("#")
+        if EXTERNAL.match(target):
+            continue
+        if path and not (base / unquote(path)).exists():
+            problems.append(f"リンク先のファイルがありません: {unquote(target)}")
+        elif not path and unquote(anchor) not in anchors:
+            problems.append(f"リンク先の見出しがありません: #{unquote(anchor)}")
+    return problems
+
+
+def find_problems(ast: Node, base: Path) -> list[str]:
+    blocks = [block for block in ast["blocks"] if not _is_comment(block)]
+    if not blocks:
+        return ["本文がありません"]
+    return [
+        *(["先頭の YAML は使えません。題名は # の見出しに書いてください"] if ast["meta"] else []),
+        *_placeholder_problems(ast),
+        *_html_problems(ast),
+        *_heading_problems(blocks),
+        *_image_problems(ast, base),
+        *_link_problems(ast, base),
+    ]
+
+
+def find_warnings(ast: Node) -> list[str]:
+    nodes = list(walk(ast["blocks"]))
+    codes = [n["c"][1] for n in nodes if n["t"] in ("Code", "CodeBlock")]
+    open_items = Counter(name for text in [*block_texts(ast), *codes] for name in OPEN_ITEM.findall(text))
+    files = [t for t in _targets(ast, "Link") if not EXTERNAL.match(t) and not t.startswith("#")]
+    has_mermaid = any(n["t"] == "CodeBlock" and "mermaid" in n["c"][0][1] for n in nodes)
+    return [
+        *(f"{name} が {count} か所に残っています" for name, count in open_items.items()),
+        *(f"手元のファイルへのリンクは、渡した相手の Word では開けません: {unquote(t)}" for t in dict.fromkeys(files)),
+        *(["mermaid の図は Word ではコードのまま出ます。画像にして入れてください"] if has_mermaid else []),
+    ]
