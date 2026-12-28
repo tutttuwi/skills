@@ -16,10 +16,12 @@ import unicodedata
 from copy import deepcopy
 from pathlib import Path
 from typing import Any
+from zipfile import BadZipFile
 
 import pypandoc
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.opc.exceptions import PackageNotFoundError
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Mm, Pt, RGBColor
@@ -238,8 +240,18 @@ def convert(ast: Node, output: Path, base: Path, template: Path | None, has_toc:
         output.write_bytes(built.read_bytes())
 
 
+def read_ast(markdown: str, extension: str = "") -> Node:
+    return json.loads(pypandoc.convert_text(markdown, "json", format=SOURCE_FORMAT + extension))
+
+
 def template_warnings(template: Path | None) -> list[str]:
-    if template is None or len(Document(str(template)).sections) == 1:
+    if template is None:
+        return []
+    try:
+        sections = Document(str(template)).sections
+    except (ValueError, KeyError, BadZipFile, PackageNotFoundError) as error:
+        raise DocError(f"書式は、Word で開ける .docx を指定してください (.dotx は .docx で保存し直す): {template}") from error
+    if len(sections) == 1:
         return []
     return ["書式にセクションが複数あります。余白とヘッダーは一つ分だけが全体に使われます"]
 
@@ -262,14 +274,18 @@ def run(args: argparse.Namespace) -> list[str]:
         raise DocError(f"出力は .docx にしてください: {args.output}")
     if args.output.exists() and not args.overwrite:
         raise DocError(f"すでにあります。置き換えてよければ --overwrite を付けてください: {args.output}")
+    warnings = template_warnings(args.template)
     markdown = args.source.read_text(encoding="utf-8-sig")
-    ast = json.loads(pypandoc.convert_text(markdown, "json", format=SOURCE_FORMAT))
+    ast = read_ast(markdown)
     base = args.source.resolve().parent
-    problems = [*source_check.find_problems(markdown), *doc_check.find_problems(ast, base)]
+    problems = [
+        *source_check.find_lost_text(markdown, read_ast(markdown, "+sourcepos")),
+        *doc_check.find_problems(ast, base),
+    ]
     if problems:
         raise DocError(f"{len(problems)} 件の誤りがあります。\n" + "\n".join(f"- {p}" for p in problems))
     convert(ast, args.output, base, args.template, args.toc)
-    return [*doc_check.find_warnings(ast), *template_warnings(args.template)]
+    return [*doc_check.find_warnings(ast), *warnings]
 
 
 def main() -> int:

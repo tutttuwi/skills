@@ -20,6 +20,8 @@ TEXT_BLOCKS = ("Para", "Plain", "Header")
 HARMLESS_HTML = re.compile(r"<!--(?:(?!-->).)*-->|<br\s*/?>", re.DOTALL | re.IGNORECASE)
 IMAGE_SIGNATURES = (b"\x89PNG\r\n\x1a\n", b"\xff\xd8\xff", b"GIF87a", b"GIF89a")
 SNIPPET_LENGTH = 40
+# 表になりそこねた区切りの行。Word には | が並んだ文字のまま出る
+BROKEN_TABLE = re.compile(r"\|\s*:?-{3,}")
 
 
 def walk(node: Any) -> Iterator[Node]:
@@ -70,12 +72,12 @@ def _html_problems(ast: Node) -> list[str]:
 
 
 def _placeholder_problems(ast: Node) -> list[str]:
-    links = [unquote(target) for kind in ("Link", "Image") for target in _targets(ast, kind)]
+    links = [unquote(target) for kind in ("Link", "Image") for target in targets(ast, kind)]
     found = dict.fromkeys(name for text in [*block_texts(ast), *links] for name in PLACEHOLDER.findall(text))
     return [f"差し込みが埋まっていません (コードの説明なら `…` で囲む): {name}" for name in found]
 
 
-def _targets(ast: Node, kind: str) -> list[str]:
+def targets(ast: Node, kind: str) -> list[str]:
     return [node["c"][2][0] for node in walk(ast["blocks"]) if node["t"] == kind]
 
 
@@ -94,6 +96,11 @@ def _heading_problems(blocks: list[Node]) -> list[str]:
     return problems
 
 
+def _table_problems(ast: Node) -> list[str]:
+    broken = [text for text in block_texts(ast) if BROKEN_TABLE.search(text)]
+    return [f"表になっていません (見出しと区切りの行の列数を確かめる): {text[:SNIPPET_LENGTH]}" for text in broken]
+
+
 def _is_supported_image(path: Path) -> bool:
     with path.open("rb") as file:
         return file.read(8).startswith(IMAGE_SIGNATURES)
@@ -101,7 +108,7 @@ def _is_supported_image(path: Path) -> bool:
 
 def _image_problems(ast: Node, base: Path) -> list[str]:
     problems = []
-    for target in _targets(ast, "Image"):
+    for target in targets(ast, "Image"):
         if EXTERNAL.match(target):
             problems.append(f"画像は手元のファイルを指定してください: {target}")
             continue
@@ -117,7 +124,7 @@ def _link_problems(ast: Node, base: Path) -> list[str]:
     # 題名は Word で見出しではなくなり、リンク先にできない
     anchors = {n["c"][1][0] for n in walk(ast["blocks"]) if n["t"] == "Header" and n["c"][0] > 1}
     problems = []
-    for target in _targets(ast, "Link"):
+    for target in targets(ast, "Link"):
         path, _, anchor = target.partition("#")
         if EXTERNAL.match(target):
             continue
@@ -137,6 +144,7 @@ def find_problems(ast: Node, base: Path) -> list[str]:
         *_placeholder_problems(ast),
         *_html_problems(ast),
         *_heading_problems(blocks),
+        *_table_problems(ast),
         *_image_problems(ast, base),
         *_link_problems(ast, base),
     ]
@@ -146,7 +154,7 @@ def find_warnings(ast: Node) -> list[str]:
     nodes = list(walk(ast["blocks"]))
     codes = [n["c"][1] for n in nodes if n["t"] in ("Code", "CodeBlock")]
     open_items = Counter(name for text in [*block_texts(ast), *codes] for name in OPEN_ITEM.findall(text))
-    files = [t for t in _targets(ast, "Link") if not EXTERNAL.match(t) and not t.startswith("#")]
+    files = [t for t in targets(ast, "Link") if not EXTERNAL.match(t) and not t.startswith("#")]
     has_mermaid = any(n["t"] == "CodeBlock" and "mermaid" in n["c"][0][1] for n in nodes)
     return [
         *(f"{name} が {count} か所に残っています" for name, count in open_items.items()),

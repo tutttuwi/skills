@@ -3,6 +3,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from zipfile import ZipFile
 
 import pytest
 from docx import Document
@@ -167,8 +168,14 @@ def test_reports_missing_files(build, tmp_path):
         ("<table><tr><td>100円</td></tr></table>", "<table>"),
         ("<!-- a --> 重要な本文 <!-- b -->", "重要な本文"),
         ("<!-- 閉じ忘れ\n\n本文", "閉じ忘れ"),
-        ("| a | b |\n| --- | --- |\n| `ps | grep x` | 検索 |", "列"),
-        ("> | a |\n> | --- |\n> | 1 | 消える |", "列"),
+        ("| a | b |\n| --- | --- |\n| `ps | grep x` | 検索 |", "検索"),
+        ("> | a |\n> | --- |\n> | 1 | 消える |", "消える"),
+        ("1. ```bash\n   npm test\n   ```\n\n| a |\n| --- |\n| 1 | 消える |", "消える"),
+        ("```npm test``` を実行する。\n\n| a |\n| --- |\n| 1 | 消える |", "消える"),
+        ("添字は `a[x]` と書く。\n\n[x]: https://example.com", "[x]"),
+        ("[a]\n\n[a]: https://example.com/1\n[a]: https://example.com/2", "example.com/2"),
+        ("| a | b | c |\n| --- | --- |\n| 1 | 2 |", "表になっていません"),
+        ("\t- 字下げ\n\n|\ta\t|\n| --- |\n|\t1\t|\t消える\t|", "消える"),
         ("[重要]: 期限は3月末です。", "[重要]"),
         ("[^1]: 使われない脚注", "[^1]"),
         ("[申込](https://example.com/{{id}})", "{{id}}"),
@@ -269,3 +276,39 @@ def test_code_uses_monospace_font_and_quotes_have_a_bar(build):
     assert fonts_of("Source Code").get(qn("w:ascii")) == "Consolas"
     assert fonts_of("NormalTok") is None
     assert styles["Block Text"].element.pPr.find(qn("w:pBdr")) is not None
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("[重要]: 期限は 3月末 です", "[重要]: 期限は 3月末 です"),
+        ("次のとおり\n[重要]: 期限は3月末", "次のとおり [重要]: 期限は3月末"),
+        ("本文\n\n    | a |\n    | --- |\n    | 1 | 2 |\n    [x]: y", "| a |\n| --- |\n| 1 | 2 |\n[x]: y"),
+        ("10. 十番\n11. 十一番", "十番"),
+        ("- [x] 済み\n- [ ] まだ", "済み"),
+        ("[公式][doc]\n\n[doc]: <https://example.com/a%20b> \"題\"", "公式"),
+        ("行末の空白2つ  \n次の行 &amp; **太字** ~~取り消し~~ https://example.com", "行末の空白2つ\n次の行 & 太字 取り消し https://example.com"),
+        ("副見出し\n---\n\n本文\\*です", "本文*です"),
+    ],
+)
+def test_accepts_valid_markdown(build, text, expected):
+    result, output = build(f"# 題名\n\n{text}\n")
+    assert result.returncode == 0, result.stderr
+    assert expected in [content for _, content in body(output)]
+
+
+def test_accepts_table_on_the_same_line_as_bullet(build):
+    result, output = build("# 題名\r\n\r\n- | a | b |\r\n  | --- | --- |\r\n  | 1 | 2 |\r\n")
+    assert result.returncode == 0, result.stderr
+    assert Document(str(output)).tables[0].cell(1, 1).text == "2"
+
+
+def test_rejects_template_word_cannot_use_before_writing(build, tmp_path):
+    source, dotx, broken = tmp_path / "a.docx", tmp_path / "a.dotx", tmp_path / "broken.docx"
+    Document().save(str(source))
+    with ZipFile(source) as original, ZipFile(dotx, "w") as copy:
+        for name in original.namelist():
+            copy.writestr(name, original.read(name).replace(b"document.main+xml", b"template.main+xml"))
+    broken.write_text("x", encoding="utf-8")
+    for template in (dotx, broken):
+        assert_rejected(build("# 題名\n\n本文\n", "--template", str(template)), template.name)
