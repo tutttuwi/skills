@@ -239,7 +239,9 @@ def style_title(ast: Node) -> tuple[Node, str]:
         return ast, ""
     content = blocks[index]["c"][2]
     title = {"t": "Div", "c": [["", [], [["custom-style", "Title"]]], [{"t": "Para", "c": content}]]}
-    return {**ast, "blocks": [*blocks[:index], title, *blocks[index + 1:]]}, doc_check.text_of(content)
+    # text_of はコードを含めないので、文字に直してから渡す
+    plain = [{"t": "Str", "c": node["c"][1]} if node["t"] == "Code" else node for node in content]
+    return {**ast, "blocks": [*blocks[:index], title, *blocks[index + 1:]]}, doc_check.text_of(plain)
 
 
 def convert(ast: Node, output: Path, base: Path, template: Path | None, has_toc: bool) -> None:

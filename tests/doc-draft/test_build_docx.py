@@ -59,15 +59,15 @@ def test_keeps_title_after_a_leading_comment(build):
     assert body(output)[:2] == [("Title", "題名"), ("Heading 1", "章")]
 
 
-LETTER = "2026年12月29日\n\n株式会社サンプル 御中<br>\n営業部\n\n# 休業のお知らせ[^1]\n\n本文\n\n## 期間\n\n本文\n\n[^1]: 脚注\n"
+LETTER = "2026年12月29日\n\n株式会社サンプル 御中<br>\n営業部\n\n# `npm` 停止のお知らせ[^1]\n\n本文\n\n## 期間\n\n本文\n\n[^1]: 脚注\n"
 
 
 def test_puts_date_and_addressee_above_title(build):
     result, output = build(LETTER)
     assert result.returncode == 0, result.stderr
-    assert [text for _, text in body(output)][:3] == ["2026年12月29日", "株式会社サンプル 御中\n営業部", "休業のお知らせ"]
+    assert [text for _, text in body(output)][:3] == ["2026年12月29日", "株式会社サンプル 御中\n営業部", "npm 停止のお知らせ"]
     assert [style for style, _ in body(output)][2::2] == ["Title", "Heading 1"]
-    assert Document(str(output)).core_properties.title == "休業のお知らせ"
+    assert Document(str(output)).core_properties.title == "npm 停止のお知らせ"
 
 
 def test_title_below_addressee_uses_style_of_template(build, tmp_path):
@@ -218,6 +218,8 @@ def test_reports_missing_files(build, tmp_path):
         ("[公式][d]\n\n[d]: https://example.com\n[使わない]:\nhttps://example.org", "[使わない]"),
         ("[^1]: 使わない\n\n    続き", "続き"),
         ("```yaml title=\"compose.yml\"\nx\n```", "compose.yml"),
+        ("~~~bash `x` は実行しない\nx\n~~~", "`x` は実行しない"),
+        ("```npm test``` を `x` で実行 する。\n\n| a |\n| --- |\n| 1 | 消える |", "消える"),
         ("- 項目\n\n  ```bash 本番では実行しない\n  x\n  ```", "本番では実行しない"),
         ("本文[^1]\n\n[^1]: 脚注\n\n    ~~~bash 本番では実行しない\n    x\n    ~~~", "本番では実行しない"),
         ("> [重要]: 期限は3月末です。", "[重要]"),
@@ -357,6 +359,7 @@ def test_code_uses_monospace_font_and_quotes_have_a_bar(build):
         ("本文[^1]\n\n[^1]: 脚注\n\n    ```\n    npm test\n    ```", "本文"),
         ("[公式][d]\n\n- 項目A\n\n[d]: https://example.com \"題\"\n\n- 項目B", "公式"),
         ("````markdown\n```bash 例の注記\nx\n```\n````", "```bash 例の注記\nx\n```"),
+        ("```npm test``` のあとに `x` を実行 する。", "npm test のあとに x を実行 する。"),
         ("```c++\nx\n```\n\n```\ny\n```\n\n```objective-c \nz\n```", "z"),
         ("記号は `[!NOTE]` と書く。\n\n> [!NOTE]\n> 本文", "本文"),
         ("副見出し\n---\n\n本文\\*です", "本文*です"),
