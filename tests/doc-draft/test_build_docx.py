@@ -172,6 +172,11 @@ def test_reports_missing_files(build, tmp_path):
         ("> | a |\n> | --- |\n> | 1 | 消える |", "消える"),
         ("1. ```bash\n   npm test\n   ```\n\n| a |\n| --- |\n| 1 | 消える |", "消える"),
         ("```npm test``` を実行する。\n\n| a |\n| --- |\n| 1 | 消える |", "消える"),
+        ("| 機能 | 無料 |\n| --- | --- |\n| 出力 | × | ○ |", "○"),
+        ("| a |\n| --- |\n| 1 |\n| **2** | - |", "**2** | -"),
+        ("- 親\n\t- 子\n\n| a |\n| --- |\n|\t1\t|\t✅\t|", "✅"),
+        ("[公式][d]\n\n[d]: https://example.com\n[使わない]:\nhttps://example.org", "[使わない]"),
+        ("[^1]: 使わない\n\n    続き", "続き"),
         ("添字は `a[x]` と書く。\n\n[x]: https://example.com", "[x]"),
         ("[a]\n\n[a]: https://example.com/1\n[a]: https://example.com/2", "example.com/2"),
         ("| a | b | c |\n| --- | --- |\n| 1 | 2 |", "表になっていません"),
@@ -288,6 +293,12 @@ def test_code_uses_monospace_font_and_quotes_have_a_bar(build):
         ("- [x] 済み\n- [ ] まだ", "済み"),
         ("[公式][doc]\n\n[doc]: <https://example.com/a%20b> \"題\"", "公式"),
         ("行末の空白2つ  \n次の行 &amp; **太字** ~~取り消し~~ https://example.com", "行末の空白2つ\n次の行 & 太字 取り消し https://example.com"),
+        ("- 親\n\t- 子\n\n\t  続き", "子"),
+        ("-\t項目\n\n1.\t手順", "手順"),
+        ("[公式][d]\n\n[d]:\nhttps://example.com/a\n\"題\"", "公式"),
+        ("[公式][d]\n\n[d]: https://example.com/?a=1&amp;b=2\\_3 \"題\"", "公式"),
+        ("[公式][d]\n\n1. [d]: https://example.com\n2. 項目", "公式"),
+        ("本文[^1]\n\n[^1]: 脚注\n\n    ```\n    npm test\n    ```", "本文"),
         ("副見出し\n---\n\n本文\\*です", "本文*です"),
     ],
 )
@@ -312,3 +323,11 @@ def test_rejects_template_word_cannot_use_before_writing(build, tmp_path):
     broken.write_text("x", encoding="utf-8")
     for template in (dotx, broken):
         assert_rejected(build("# 題名\n\n本文\n", "--template", str(template)), template.name)
+
+
+def test_accepts_table_cells_separated_by_tabs(build):
+    text = "|\t機能\t|\t**対応**\t|\n| --- | :-: |\n|\t`a \\| b`\t|\t○\t|\n|\t\t|\t-\t|"
+    result, output = build(f"# 題名\n\n{text}\n")
+    assert result.returncode == 0, result.stderr
+    table = Document(str(output)).tables[0]
+    assert [cell.text for row in table.rows for cell in row.cells] == ["機能", "対応", "a | b", "○", "", "-"]

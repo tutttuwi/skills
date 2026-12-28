@@ -279,7 +279,7 @@ def run(args: argparse.Namespace) -> list[str]:
     ast = read_ast(markdown)
     base = args.source.resolve().parent
     problems = [
-        *source_check.find_lost_text(markdown, read_ast(markdown, "+sourcepos")),
+        *source_check.find_lost_text(markdown, read_ast),
         *doc_check.find_problems(ast, base),
     ]
     if problems:
