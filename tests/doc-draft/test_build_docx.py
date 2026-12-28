@@ -311,6 +311,12 @@ def test_defines_every_style_even_with_plain_template(build, tmp_path):
     built = Document(str(output))
     assert built.sections[0].header.paragraphs[0].text == "社外秘"
     assert "游ゴシック" not in built.styles.element.xml
+    code, usual = (Document(str(path)).styles["Source Code"] for path in (output, default))
+    assert code.font.size == usual.font.size is not None
+    assert "F5F5F5" in code.element.xml
+    # 色分けのスタイルも、使っているものは標準と同じ見た目にする
+    colors = [Document(str(path)).styles["AttributeTok"].font.color.rgb for path in (output, default)]
+    assert colors[0] == colors[1] is not None
 
 
 def test_keeps_table_style_of_template_that_has_one(build, tmp_path):

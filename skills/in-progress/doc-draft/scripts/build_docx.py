@@ -180,6 +180,13 @@ def used_style_ids(document: Any) -> set[str]:
     return set(re.findall(r'<w:(?:pStyle|rStyle|tblStyle|basedOn) w:val="([^"]+)"', xml))
 
 
+def drop_generated_styles(document: Any, template: Any) -> None:
+    """書式にない Title や Source Code を、pandoc は見た目の指定がないまま作る。除いて、標準のものを補わせる。"""
+    own = {style.name for style in template.styles}
+    for style in [style for style in document.styles if style.name not in own]:
+        style.delete()
+
+
 def add_missing_styles(document: Any, defaults: Any) -> None:
     """利用者の書式にないスタイルを標準から補う。フォントは利用者の書式に任せる。"""
     source = {style.style_id: style for style in defaults.styles}
@@ -261,9 +268,7 @@ def convert(ast: Node, output: Path, base: Path, template: Path | None, has_toc:
         has_own_style = template is not None and "Table" in {style.name for style in document.styles}
         if title:
             document.core_properties.title = title
-            # 書式に Title がないと、pandoc は見た目の指定がないものを作る。除いて、標準のものを補わせる
-            if "Title" not in {style.name for style in Document(str(template or default)).styles}:
-                document.styles["Title"].delete()
+        drop_generated_styles(document, Document(str(template or default)))
         add_missing_styles(document, Document(str(default)))
         style_tables(document, has_own_style)
         document.save(str(built))
