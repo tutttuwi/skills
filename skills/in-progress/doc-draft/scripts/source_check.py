@@ -21,6 +21,8 @@ DEFINITION = re.compile(r"^\s*\[[^\]]+\]:\s*(\S+)\s*$")
 WORD = re.compile(r"\w|[^\x00-\x7F\s]")
 # 表の行の中では、列の区切りと、行頭の引用や箇条書きの記号だけが本文にならない
 TABLE_MARKUP = re.compile(r"^[\s>]*(?:(?:[-*+]|\d+[.)])\s)?|\|")
+# 引用と箇条書きの記号。一緒に取り除くと、空になった引用や項目が構文木から消え、消える文字を見逃す
+CONTAINER = re.compile(r"^[\s>]*(?:(?:[-*+]|\d+[.)])(?:\s+|$)[\s>]*)*")
 TAB_STOP = 4
 # 定義は、行き先と題を次の行に書ける。続く行はまとめて取り除いて確かめる
 DEFINITION_LINES = 3
@@ -76,7 +78,9 @@ def _suspects(lines: list[str], ast: Node) -> dict[int, str]:
         left = (TABLE_MARKUP if in_table else MARKUP).sub(lambda match: " " * len(match.group()), rest)
         if left.strip() if in_table else WORD.search(left):
             lost = left if in_table else rest
-            found[number] = "".join(" " if mark.strip() else char for char, mark in zip(line, lost)).rstrip()
+            start = CONTAINER.match(line).end()
+            kept = "".join(" " if mark.strip() else char for char, mark in zip(line[start:], lost[start:]))
+            found[number] = (line[:start] + kept).rstrip()
     return found
 
 

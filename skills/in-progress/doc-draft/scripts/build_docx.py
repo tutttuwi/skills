@@ -93,10 +93,19 @@ def alert_to_quote(div: Node) -> Node | None:
     return {"t": "BlockQuote", "c": [label, *content]}
 
 
+def without_leading_space(nodes: list[Any]) -> list[Any]:
+    """行末の <br> のあとの改行は空白になり、次の行の頭に残るので除く。"""
+    kinds = [node.get("t") if isinstance(node, dict) else None for node in nodes]
+    return [
+        node for node, before, kind in zip(nodes, [None, *kinds], kinds)
+        if not (before == "LineBreak" and kind in ("Space", "SoftBreak"))
+    ]
+
+
 def adapt(node: Any) -> Any:
     """新しい木を返す。<br> は改行に、注意書きはラベル付きの引用に、表は幅つきにする。"""
     if isinstance(node, list):
-        return [adapt(child) for child in node]
+        return without_leading_space([adapt(child) for child in node])
     if not isinstance(node, dict):
         return node
     adapted = {key: adapt(value) for key, value in node.items()}
