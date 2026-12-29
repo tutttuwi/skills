@@ -8,14 +8,14 @@ import { fileURLToPath } from "node:url";
 
 const skill = join(dirname(fileURLToPath(import.meta.url)), "../../skills/in-progress/pr-write");
 
-function check(body, { host = "github", template } = {}) {
+function check(body, { host = "github", template, templateName = "template.md" } = {}) {
   const dir = mkdtempSync(join(tmpdir(), "pr-write-"));
   try {
     const args = [join(skill, "scripts/check-body.mjs"), join(dir, "body.md"), "--host", host];
     writeFileSync(join(dir, "body.md"), body);
     if (template !== undefined) {
-      writeFileSync(join(dir, "template.md"), template);
-      args.push("--template", join(dir, "template.md"));
+      writeFileSync(join(dir, templateName), template);
+      args.push("--template", join(dir, templateName));
     }
     const { status, stdout, stderr } = spawnSync(process.execPath, args, { encoding: "utf8" });
     return { status, out: stdout + stderr };
@@ -126,6 +126,33 @@ test("改行の扱いの違いを、投稿先に合わせて知らせる", () =>
   warns(separate, /つながって表示/, { host: "gitlab" });
   clean("不具合を直しました。\\\n設定は変わりません。", { host: "gitlab" });
   clean("- 一つ目\n- 二つ目\n\n1. 三つ目\n2. 四つ目", { host: "gitlab" });
+  // Forgejo は GitHub と同じく、改行 1 つで改行される
+  warns(wrapped, /文の途中で改行/, { host: "forgejo" });
+  clean(separate, { host: "forgejo" });
+});
+
+test("知らない投稿先は、使い方を示して 2 で終わる", () => {
+  const { status, out } = check("直した。", { host: "bitbucket" });
+  assert.equal(status, 2);
+  assert.match(out, /github\|gitlab\|forgejo/);
+});
+
+test("フォーム形式 (YAML) のテンプレートは、書き直し方を示して 2 で終わる", () => {
+  const template = "name: 変更\n# 必須\nbody:\n  - type: textarea\n    attributes:\n      label: 概要\n";
+  for (const templateName of ["pull_request_template.yaml", "pull_request_template.YML"]) {
+    const { status, out } = check("## 概要\n\n直した。", { host: "forgejo", template, templateName });
+    assert.equal(status, 2, out);
+    assert.match(out, /フォーム形式.*### /);
+  }
+});
+
+test("Forgejo のトークンを見つけ、コミットの番号は拒まない", () => {
+  const hex = "0123456789abcdef".repeat(3).slice(0, 40);
+  const { status, out } = check(`\`Authorization: token ${hex}\` を付ける。`, { host: "forgejo" });
+  assert.equal(status, 1, out);
+  assert.match(out, /秘密情報/);
+  assert.ok(!out.includes(hex));
+  clean(`${hex} で直した。`, { host: "forgejo" });
 });
 
 test("長すぎる文、段落、本文を知らせる。畳んだ部分は数えない", () => {
