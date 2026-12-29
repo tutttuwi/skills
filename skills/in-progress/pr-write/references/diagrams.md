@@ -43,4 +43,4 @@ flowchart TD
 
 `scripts/render-mermaid.mjs` が、本文の図を 1 つずつ画像にする。Node.js と Chrome (または Edge、Chromium) を使い、初回は `npx` が `@mermaid-js/mermaid-cli` を取りに行く。
 
-GitHub と GitLab が使う Mermaid の版は手元と違うことがある。新しい種類の図 (名前に `beta` が付くものなど) は避け、上の表の 4 種類を使う。
+GitHub、GitLab、Forgejo が使う Mermaid の版は手元と違うことがある。新しい種類の図 (名前に `beta` が付くものなど) は避け、上の表の 4 種類を使う。

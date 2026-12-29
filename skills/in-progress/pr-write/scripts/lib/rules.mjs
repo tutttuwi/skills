@@ -1,6 +1,8 @@
 // 本文の決まり。findErrors は投稿してはいけない誤り、findWarnings は読みにくくなりそうな箇所。
 import { checkboxes, CODE_MARK, codeBlocks, headings, paragraphs, proseLines } from "./markdown.mjs";
 
+// 改行 1 つが、そのまま改行として表示される投稿先
+const HARD_BREAK_HOSTS = new Set(["github", "forgejo"]);
 const MAX_SENTENCE = 100;
 const MAX_PARAGRAPH = 250;
 const MAX_BODY = 2500;
@@ -12,6 +14,8 @@ const SNIPPET = 40;
 const SECRETS = [
   /\bgh[pousr]_[A-Za-z0-9]{20,}/, /\bgithub_pat_\w{20,}/, /\bglpat-[\w-]{20,}/, /\bAKIA[0-9A-Z]{16}\b/,
   /\bxox[abprs]-[\w-]{10,}/, /\bsk-[\w-]{20,}/, /-----BEGIN [A-Z ]*PRIVATE KEY-----/,
+  // Forgejo のトークン。コミットの番号と同じ形なので、認証の書き方のときだけ拒む
+  /\bAuthorization:\s*(?:token|bearer)\s+[0-9a-f]{40}\b/i,
 ];
 const LOCAL_PATH =
   /(?<![\w.-])(?:\/Users\/\w[^\s/`]*|\/Volumes\/\w[^\s/`]*|\/private\/(?:tmp|var)\/|\/var\/folders\/|[A-Z]:\\Users\\\w[^\s\\`]*|file:\/\/\/)/;
@@ -152,13 +156,14 @@ function abbreviationWarnings(body) {
 }
 
 function lineBreakWarnings(body, host) {
+  const isHardBreak = HARD_BREAK_HOSTS.has(host);
   return paragraphs(body).flatMap(({ line, lines }) =>
     lines.slice(0, -1).flatMap((text, index) => {
       if (/( {2}|\\|<br\s*\/?>)$/.test(text)) return [];
       const endsSentence = /[。．.!?！？:：」）)]["'*_\s]*$/.test(text);
       const where = `(${line + index} 行目): ${snippet(text)}`;
-      if (host === "github" && !endsSentence) return [`文の途中で改行されて表示されます ${where}`];
-      if (host === "gitlab" && endsSentence) return [`次の行とつながって表示されます。分けるなら空行を入れてください ${where}`];
+      if (isHardBreak && !endsSentence) return [`文の途中で改行されて表示されます ${where}`];
+      if (!isHardBreak && endsSentence) return [`次の行とつながって表示されます。分けるなら空行を入れてください ${where}`];
       return [];
     }),
   );

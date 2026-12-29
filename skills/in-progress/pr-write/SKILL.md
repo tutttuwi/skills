@@ -1,6 +1,6 @@
 ---
 name: pr-write
-description: "Use when the user wants a pull request or merge request opened, or its title and description written or made easier to read, says things like PRを作って / MRを出して / プルリクの説明を書いて / PRの説明を読みやすくして. Follows the project's own template, or a short reviewer-first layout when there is none, explains abbreviations and jargon, adds Mermaid diagrams when they help, checks the text against the diff, and posts it. Not for implementing a ticket (use auto-implement) or reviewing a PR (use review-loop)."
+description: "Use when the user wants a pull request or merge request opened, or its title and description written or made easier to read, says things like PRを作って / MRを出して / プルリクの説明を書いて / PRの説明を読みやすくして. Follows the project's own template, or a short reviewer-first layout when there is none, explains abbreviations and jargon, adds Mermaid diagrams when they help, checks the text against the diff, and posts it to GitHub, GitLab or Forgejo. Not for implementing a ticket (use auto-implement) or reviewing a PR (use review-loop)."
 argument-hint: "[PR / MR の URL。なければ今のブランチ]"
 ---
 
@@ -14,7 +14,7 @@ PR / MR の説明文を、経緯を知らない人が一度読めば分かる形
 
 ## 手順
 
-1. **対象を決める。** リモートか URL から、GitHub か GitLab かを見分ける。
+1. **対象を決める。** リモートか URL から、GitHub、GitLab、Forgejo のどれかを見分ける。ホスト名で分からなければ、[platform.md](./references/platform.md) の「投稿先を見分ける」で確かめる。
    - PR / MR の URL を渡されたら、ベース、本文、差分をその PR / MR から取る。**今のブランチの差分を使わない。** 手順 2 の `git` は、[platform.md](./references/platform.md) の「すでにある PR / MR を読む」に読み替える。
    - 渡されなければ、今のブランチを使う。同じブランチの PR / MR がすでにあれば、新しく作らず、その説明文を直す。
    - 未コミットの変更があれば、含めるかを聞く。勝手にコミットしない。
@@ -34,7 +34,7 @@ PR / MR の説明文を、経緯を知らない人が一度読めば分かる形
 4. **書く。** `writing.md` に従い、本文を一時ファイル (リポジトリの外) に書く。図は `diagrams.md` の条件に当てはまるときだけ入れる。
 5. **調べる。** `<このスキル>` は、この `SKILL.md` があるディレクトリ。
    ```bash
-   node <このスキル>/scripts/check-body.mjs <本文.md> --host github|gitlab [--template <テンプレート.md>]
+   node <このスキル>/scripts/check-body.mjs <本文.md> --host github|gitlab|forgejo [--template <テンプレート.md>]
    node <このスキル>/scripts/render-mermaid.mjs <本文.md> --out <一時ディレクトリ>   # 図があるとき
    ```
    - 「誤り」は直す。「注意」は、読み手のためになるなら直し、そのままでよいなら残す。
