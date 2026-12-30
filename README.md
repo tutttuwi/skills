@@ -58,7 +58,6 @@ npm run link -- all                # 全 target
 ### User-invoked
 
 - [playbook-autopilot](./skills/engineering/playbook-autopilot/SKILL.md): 企画構想からリリースまでを、[pmbok-dev-playbook](https://github.com/tutttuwi/pmbok-dev-playbook) の工程とゲートに沿って、エージェントとスキルを起動しながら自動で進める
-- [put-know](./skills/productivity/put-know/SKILL.md): 会話で得た学びをナレッジとして登録する (リポジトリは PR/MR、ローカルはファイル)
 - [output-from-know](./skills/productivity/output-from-know/SKILL.md): ナレッジから記事を生成し、指定リポジトリのディレクトリへ PR/MR で出力する
 - [task-log](./skills/productivity/task-log/SKILL.md): タスクへの対応内容を、Obsidian のタスクノートに「対応記録」として追記し、意思決定を見返せるようにする
 
@@ -70,6 +69,7 @@ npm run link -- all                # 全 target
 - [playbook-setup](./skills/engineering/playbook-setup/SKILL.md): プレイブックの取得、テーラリング、工程・ゲート・作業項目の状態管理
 - [playbook-phase](./skills/engineering/playbook-phase/SKILL.md): プレイブックの一工程について、成果物の作成、レビュー、終了基準の評価までを進める
 - [playbook-gate](./skills/engineering/playbook-gate/SKILL.md): フェーズゲート G0〜G6 の根拠を別のエージェントが確認し、判定者の決定を記録する
+- [put-know](./skills/productivity/put-know/SKILL.md): 会話で得た学びをナレッジとして登録する (リポジトリは PR/MR、ローカルはファイル)。ユーザーが残すと決めたときだけ動く
 - [get-know](./skills/productivity/get-know/SKILL.md): 貯めたナレッジを検索し、前にも同じ話があったかをすぐ答える
 - [setup-know](./skills/productivity/setup-know/SKILL.md): ナレッジ系スキルの共通基盤 (保存先の設定、PR/MR での公開)
 - [design-fundamentals](./skills/productivity/design-fundamentals/SKILL.md): 媒体・読み手に応じて原則と出典を選び、デザイン判断に使う
