@@ -1,7 +1,6 @@
 ---
 name: put-know
-description: AIエージェントとの会話で得た学びを、ナレッジとして登録する (リポジトリは PR/MR、ローカルはファイル)。
-disable-model-invocation: true
+description: "Use when the user explicitly asks to save something learned in this conversation as a knowledge note, says things like この学びを残して / ナレッジに登録して, or answers 残す to a learning candidate that another skill such as auto-implement or app-improve proposed. Drafts the note, checks for duplicates, and registers it only after the user approves the full text (PR/MR for repositories, a file for local directories). Never start it on your own judgment; propose the candidate and wait for the answer."
 ---
 
 # Put Know
@@ -17,11 +16,13 @@ disable-model-invocation: true
 
 引数は `/put-know [登録先] [残したい内容のメモ]`。どちらも省略できる。
 
+始めるのは、ユーザーが残すと決めたときだけ。`/put-know` と打つ、「この学びを残して」と頼む、ほかのスキルが出した候補に「残す」と答える、のどれか。残す価値がありそうだと気づいただけなら、候補を一行で伝えて答えを待つ。
+
 ## 手順
 
 ### 1. 学びを抽出する
 
-会話を振り返り、あとで再利用できる学びを洗い出す。ユーザーが内容を指定していれば、それを優先する。
+会話を振り返り、あとで再利用できる学びを洗い出す。ユーザーが内容を指定していれば、それを優先する。ほかのスキルの候補に「残す」と答えたときは、その候補だけを扱う。
 
 残す価値があるもの:
 
